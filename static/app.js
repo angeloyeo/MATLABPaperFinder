@@ -105,12 +105,6 @@ function updateCountries() {
   $('selected-country-chips').innerHTML = [...countries].sort().map(code=>`<button type="button" data-code="${code}" aria-label="Remove ${esc(countryName(code))}">${esc(countryName(code))} ×</button>`).join('');
   $('selected-country-chips').querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>{countries.delete(button.dataset.code); const input=$('country-options').querySelector(`[value=${button.dataset.code}]`); if(input) input.checked=false; updateCountries(); changed();}));
 }
-function renderHero(rows) {
-  $('hero-papers').innerHTML=rows.slice(0,4).map(row=>{
-    const url=safeUrl(row.doi);
-    return `<article class="preview-paper"><span class="preview-type">RESEARCH ARTICLE</span><h2>${url?`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(row.title)}</a>`:esc(row.title)}</h2><p>${esc(row.publication_date.slice(0,4))} · <span>${esc((row.universities || []).slice(0,1).join(''))}</span> · ${esc(row.journal)}</p></article>`;
-  }).join('') || '<p class="preview-empty">No papers match this view. Try another search below.</p>';
-}
 function contactBlock(row) {
   const contacts=row.corresponding_authors || [];
   const names=[...new Set([...(row.corresponding_names || []),...contacts.map(c=>c.name).filter(Boolean)])];
@@ -138,7 +132,6 @@ async function search() {
     const result=await api('api/papers',{filters:f,page});
     if(version!==searchVersion) return;
     total=result.total; pageSize=result.page_size;
-    renderHero(result.papers);
     $('hero-query').value=f.query;
     $('papers').innerHTML=result.papers.map((row,i)=>card(row,(page-1)*pageSize+i+1)).join('');
     $('empty').hidden=total>0;
@@ -219,7 +212,6 @@ async function init() {
   await search();
 }
 init().catch(error=>{
-  $('hero-papers').innerHTML='<p>Recent papers could not be loaded. Please refresh the page.</p>';
   $('archive-date-coverage').textContent='Publication dates could not be loaded.';
   $('result-count').textContent='Research is temporarily unavailable';
   $('search-error').textContent=error.message; $('search-error').hidden=false;
