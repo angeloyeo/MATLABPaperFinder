@@ -11,20 +11,31 @@ async function archive() {
   });
   return archivePromise;
 }
-function matching(rows, f, latest) {
+function recentPublicationWindow(today=new Date()) {
+  const end=today.toISOString().slice(0,10);
+  const month=new Date(Date.UTC(today.getUTCFullYear(),today.getUTCMonth()-3,1));
+  const lastDay=new Date(Date.UTC(month.getUTCFullYear(),month.getUTCMonth()+1,0)).getUTCDate();
+  month.setUTCDate(Math.min(today.getUTCDate(),lastDay));
+  return {from:month.toISOString().slice(0,10),to:end};
+}
+function matching(rows, f, today=new Date()) {
   const selected=new Set(f.countries || []);
   const tokens=(f.query || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
-  let from=f.from || '';
+  let from=f.from || '', to=f.to || '';
+  if(f.view==='recent') {
+    const recent=recentPublicationWindow(today);
+    from=[from,recent.from].sort().pop();
+    to=to && to<recent.to?to:recent.to;
+  }
   if(f.rolling_days) {
-    const cutoff=new Date(); cutoff.setUTCDate(cutoff.getUTCDate()-Number(f.rolling_days));
+    const cutoff=new Date(today); cutoff.setUTCDate(cutoff.getUTCDate()-Number(f.rolling_days));
     from=[from,cutoff.toISOString().slice(0,10)].sort().pop();
   }
   const result=rows.filter(row=>{
-    if(f.view==='latest' && !latest.has(row.doi.toLowerCase())) return false;
     if(selected.size && !row.countries.some(code=>selected.has(code))) return false;
     if(f.topic && !row.fields.includes(f.topic)) return false;
     if(f.account && !row.universities.includes(f.account)) return false;
-    if((from && row.publication_date<from) || (f.to && row.publication_date>f.to)) return false;
+    if((from && row.publication_date<from) || (to && row.publication_date>to)) return false;
     const roleCountries=selected.size?selected:new Set(row.countries);
     if(f.first && !row.first_author_countries.some(code=>roleCountries.has(code))) return false;
     if(f.corresponding && !row.corresponding_author_countries.some(code=>roleCountries.has(code))) return false;
@@ -42,7 +53,7 @@ function matching(rows, f, latest) {
 async function api(path, body) {
   const data=await archive();
   if(path==='api/metadata') return data.metadata;
-  const rows=matching(data.papers,body?.filters || {},new Set(data.latest_dois.map(doi=>doi.toLowerCase())));
+  const rows=matching(data.papers,body?.filters || {});
   if(path==='api/papers') {
     const page=body.page || 1;
     return {total:rows.length,page,page_size:6,papers:rows.slice((page-1)*6,page*6)};
@@ -97,7 +108,7 @@ function summary(f) {
   if(f.rolling_days) values.push(`Rolling publication window: last ${f.rolling_days} days`);
   if(f.first) values.push('First author in selected countries');
   if(f.corresponding) values.push('Corresponding author in selected countries');
-  values.push(f.view==='latest' ? 'New in last collection' : 'All verified papers');
+  values.push(f.view==='recent' ? 'Published in the last 3 months' : 'All verified papers');
   return values.join(' · ');
 }
 function updateCountries() {
@@ -136,7 +147,7 @@ async function search() {
     $('papers').innerHTML=result.papers.map((row,i)=>card(row,(page-1)*pageSize+i+1)).join('');
     $('empty').hidden=total>0;
     $('result-count').textContent=`${total.toLocaleString()} ${total===1?'paper':'papers'} in this view`;
-    $('view-description').textContent=view==='latest'?'Newly verified in the last collection':'Verified use in accessible full text';
+    $('view-description').textContent=view==='recent'?'Published '+formatDate(recentPublicationWindow().from)+' to '+formatDate(recentPublicationWindow().to):'Verified use in accessible full text';
     $('page-info').textContent=`Page ${page} of ${Math.max(1,Math.ceil(total/pageSize))}`;
     $('previous').disabled=page<=1;
     $('next').disabled=page*pageSize>=total;
@@ -161,7 +172,7 @@ function restore(f) {
   $('rolling-days').value=String(f.rolling_days || 0);
   if(!$('rolling-days').value) $('rolling-days').value='0';
   countries=new Set((f.countries || []).filter(code=>meta.countries.some(c=>c.code===code)));
-  setView(f.view==='latest'?'latest':'all');
+  setView(['recent','latest'].includes(f.view)?'recent':'all');
 }
 async function init() {
   let restored={};
@@ -186,7 +197,7 @@ async function init() {
   updateCountries();
   $('country-search').addEventListener('input',()=>{const text=$('country-search').value.toLowerCase(); $('country-options').querySelectorAll('label').forEach(label=>label.hidden=!label.textContent.toLowerCase().includes(text) && !label.querySelector('input').value.toLowerCase().includes(text));});
   $('clear-countries').addEventListener('click',()=>{countries.clear(); $('country-options').querySelectorAll('input').forEach(input=>input.checked=false); updateCountries(); changed();});
-  document.querySelectorAll('.tab').forEach(button=>{button.addEventListener('click',()=>{setView(button.dataset.view); changed();}); button.addEventListener('keydown',event=>{if(['ArrowLeft','ArrowRight'].includes(event.key)){event.preventDefault(); setView(view==='all'?'latest':'all'); document.querySelector(`.tab[data-view=${view}]`).focus(); changed();}});});
+  document.querySelectorAll('.tab').forEach(button=>{button.addEventListener('click',()=>{setView(button.dataset.view); changed();}); button.addEventListener('keydown',event=>{if(['ArrowLeft','ArrowRight'].includes(event.key)){event.preventDefault(); setView(view==='all'?'recent':'all'); document.querySelector(`.tab[data-view=${view}]`).focus(); changed();}});});
   for(const id of ['query','account','topic','from','to','sort','rolling-days','first','corresponding']) $(id).addEventListener(id==='query'?'input':'change',changed);
   $('reset').addEventListener('click',()=>{restore({sort:'date_desc'}); $('country-options').querySelectorAll('input').forEach(input=>input.checked=false); updateCountries(); changed();});
   $('previous').addEventListener('click',()=>{page--; search();});
@@ -195,7 +206,7 @@ async function init() {
     $('export').disabled=true;
     try {
       const data=await archive();
-      const rows=matching(data.papers,filters(),new Set(data.latest_dois.map(doi=>doi.toLowerCase())));
+      const rows=matching(data.papers,filters());
       const url=URL.createObjectURL(new Blob([exportCsv(rows)],{type:'text/csv;charset=utf-8'}));
       const a=document.createElement('a'); a.href=url; a.download='pfinder-papers.csv'; document.body.append(a); a.click(); a.remove();
       setTimeout(()=>URL.revokeObjectURL(url),1000);

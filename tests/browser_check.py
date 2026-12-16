@@ -43,6 +43,20 @@ with sync_playwright() as p:
     assert page.locator('#alert-dialog').count()==0
     assert 'Email updates' not in page.locator('body').inner_text()
     dataset=page.evaluate('async () => await archive()')
+    assert page.locator('[data-view=recent]').inner_text()=='Last 3 months'
+    boundaries=page.evaluate('''() => {
+      const sample={doi:'sample',countries:[],fields:[],universities:[],authors:[],first_author_countries:[],corresponding_author_countries:[]};
+      const rows=['2026-09-15','2026-09-16','2026-12-16','2026-12-17'].map(publication_date=>({...sample,publication_date}));
+      return matching(rows,{view:'recent'},new Date('2026-12-16T12:00:00Z')).map(row=>row.publication_date).sort();
+    }''')
+    assert boundaries==['2026-09-16','2026-12-16']
+    assert page.evaluate("recentPublicationWindow(new Date('2026-05-31T12:00:00Z')).from")=='2026-02-28'
+    page.locator('[data-view=recent]').click()
+    page.wait_for_function("() => JSON.parse(sessionStorage.getItem('pfinder-filters') || '{}').view==='recent'")
+    assert page.locator('#view-description').inner_text().startswith('Published ')
+    page.locator('[data-view=all]').click()
+    page.wait_for_function("() => JSON.parse(sessionStorage.getItem('pfinder-filters') || '{}').view==='all'")
+
     assert {c['code'] for c in dataset['metadata']['countries']}=={'US','CN','JP','KR','DE','FR','IT','ES','GB'}
     page.locator('#country-summary').click()
     page.locator('#country-options input[value=US]').check()
