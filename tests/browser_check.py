@@ -15,6 +15,9 @@ with sync_playwright() as p:
     page.locator('.paper').first.wait_for()
     assert page.locator('html').get_attribute('lang')=='en'
     assert page.locator('.country-option').count()==9
+    assert 'All countries in the list' in page.locator('#country-summary').inner_text()
+    assert page.locator('#country-options small').count()==0
+    assert 'not a complete list of papers' in page.locator('.source-note').inner_text()
     assert page.locator('#topic option').count()==17
     options=page.locator('#topic option').all_text_contents()[1:]
     assert options==sorted(options, key=str.casefold)

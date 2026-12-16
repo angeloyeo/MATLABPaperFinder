@@ -90,7 +90,7 @@ function formatDate(value) {
 function filters() { return {query:$('query').value, countries:[...countries].sort(), account:$('account').value, topic:$('topic').value, from:dateToIso('from'), to:dateToIso('to'), rolling_days:Number($('rolling-days').value), first:$('first').checked, corresponding:$('corresponding').checked, sort:$('sort').value, view}; }
 function countryName(code) { return meta.countries.find(c=>c.code===code)?.name || code; }
 function summary(f) {
-  const values = [f.countries.length ? f.countries.map(countryName).join(', ') : 'All four countries', f.topic || 'All application areas'];
+  const values = [f.countries.length ? f.countries.map(countryName).join(', ') : 'All countries in the list', f.topic || 'All application areas'];
   if(f.account) values.push(f.account);
   if(f.query) values.push(`Search: ${f.query}`);
   if(f.from || f.to) values.push(`Publication dates: ${f.from || 'any'} to ${f.to || 'any'}`);
@@ -101,7 +101,7 @@ function summary(f) {
   return values.join(' · ');
 }
 function updateCountries() {
-  $('country-summary').innerHTML = `${esc(countries.size ? `${countries.size} ${countries.size===1?'country':'countries'} selected` : 'All four countries')} <span>⌄</span>`;
+  $('country-summary').innerHTML = `${esc(countries.size ? `${countries.size} ${countries.size===1?'country':'countries'} selected` : 'All countries in the list')} <span>⌄</span>`;
   $('selected-country-chips').innerHTML = [...countries].sort().map(code=>`<button type="button" data-code="${code}" aria-label="Remove ${esc(countryName(code))}">${esc(countryName(code))} ×</button>`).join('');
   $('selected-country-chips').querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>{countries.delete(button.dataset.code); const input=$('country-options').querySelector(`[value=${button.dataset.code}]`); if(input) input.checked=false; updateCountries(); changed();}));
 }
@@ -192,7 +192,7 @@ async function init() {
   $('account').innerHTML += meta.universities.map(v=>`<option>${esc(v)}</option>`).join('');
   let restored={}; try {restored=JSON.parse(new URLSearchParams(location.search).get('filters') || '{}'); if(!restored || typeof restored!=='object' || Array.isArray(restored)) restored={};} catch {}
   restore(restored);
-  $('country-options').innerHTML=meta.countries.map(c=>`<label class="country-option"><input type="checkbox" value="${c.code}" ${countries.has(c.code)?'checked':''}><span>${esc(c.name)}</span>${meta.coverage.includes(c.code)?'<small>In archive</small>':''}</label>`).join('');
+  $('country-options').innerHTML=meta.countries.map(c=>`<label class="country-option"><input type="checkbox" value="${c.code}" ${countries.has(c.code)?'checked':''}><span>${esc(c.name)}</span></label>`).join('');
   $('country-options').querySelectorAll('input').forEach(input=>input.addEventListener('change',()=>{input.checked?countries.add(input.value):countries.delete(input.value); updateCountries(); changed();}));
   updateCountries();
   $('country-search').addEventListener('input',()=>{const text=$('country-search').value.toLowerCase(); $('country-options').querySelectorAll('label').forEach(label=>label.hidden=!label.textContent.toLowerCase().includes(text) && !label.querySelector('input').value.toLowerCase().includes(text));});
