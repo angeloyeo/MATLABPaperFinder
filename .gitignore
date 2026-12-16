@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+_site/
+.env
+*.log
+*.sqlite*
+test-artifacts/
+legacy-output/
+instance/

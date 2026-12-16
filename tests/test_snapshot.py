@@ -1,0 +1,70 @@
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from blacklight.refresh_csv import refresh
+from blacklight.snapshot import ROOT, encode, read, write
+from tools.build_pages import build
+
+
+class SnapshotTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.directory = Path(self.temp.name)
+        self.rows, self.state = read()
+        write(self.directory, self.rows, self.state)
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def test_csv_roundtrip_and_manifest_hash(self):
+        rows, state = read(self.directory)
+        self.assertEqual(encode(rows), encode(self.rows))
+        (self.directory / 'papers.csv').write_bytes(encode(rows) + b'corrupt')
+        with self.assertRaises((ValueError, TypeError)):
+            read(self.directory)
+
+    def test_no_change_does_not_rewrite_snapshot(self):
+        before = {p.name: p.read_bytes() for p in self.directory.iterdir()}
+        self.assertFalse(refresh(self.directory, lambda store: {'errors': []}))
+        self.assertEqual(before, {p.name: p.read_bytes() for p in self.directory.iterdir()})
+
+    def test_primary_failure_preserves_existing_papers(self):
+        before = (self.directory / 'papers.csv').read_bytes()
+        with self.assertRaises(RuntimeError):
+            refresh(self.directory, lambda store: {'errors': ['OpenAlex search failed']})
+        self.assertEqual(before, (self.directory / 'papers.csv').read_bytes())
+
+    def test_verified_papers_survive_optional_metadata_failure(self):
+        from datetime import datetime, timezone
+        def collect(store):
+            store.save_papers([dict(self.rows[0], doi='https://doi.org/10.1234/test-paper')], datetime.now(timezone.utc))
+            return {'errors': ['Europe PMC metadata lookup partially failed']}
+        self.assertTrue(refresh(self.directory, collect))
+        rows, state = read(self.directory)
+        self.assertEqual(len(rows), len(self.rows) + 1)
+        self.assertEqual(state['collection']['errors'], [])
+        self.assertTrue(state['collection']['warnings'])
+
+    def test_static_site_keeps_subpath_assets_and_snapshot(self):
+        site = build(self.directory / 'site')
+        html = (site / 'index.html').read_text(encoding='utf-8')
+        self.assertNotIn('src="/static/', html)
+        self.assertIn('github.com/angeloyeo/MATLABPaperFinder/issues/new', html)
+        dataset = json.loads((site / 'data/papers.json').read_text(encoding='utf-8'))
+        self.assertEqual(len(dataset['papers']), len(self.rows))
+        self.assertEqual(len(dataset['metadata']['fields']), 16)
+        self.assertFalse(dataset['metadata']['alerts_available'])
+        self.assertEqual(dataset['metadata']['dataset_sha256'], self.state['dataset_sha256'])
+
+    def test_stale_refresh_never_pushes(self):
+        import os
+        from unittest.mock import patch
+        from tools import refresh_github
+        with patch.dict(os.environ, {'REFRESH_DATA': 'true'}), \
+             patch.object(refresh_github, 'refresh', return_value=True), \
+             patch.object(refresh_github, 'git', side_effect=['old', 'new']) as git:
+            with self.assertRaisesRegex(RuntimeError, 'main changed'):
+                refresh_github.main()
+            self.assertEqual(git.call_count, 2)

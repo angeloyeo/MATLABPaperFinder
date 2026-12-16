@@ -1,0 +1,51 @@
+"""Optional Playwright test against the built static site, including a URL subpath."""
+import json
+import os
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+artifacts = Path('test-artifacts')
+artifacts.mkdir(exist_ok=True)
+with sync_playwright() as p:
+    browser = p.chromium.launch(executable_path=os.environ['BROWSER_EXECUTABLE'], headless=True)
+    page = browser.new_page(viewport={'width':1440, 'height':1050})
+    errors=[]
+    page.on('pageerror', lambda error: errors.append(str(error)))
+    page.goto(os.environ.get('TEST_BASE_URL', 'http://127.0.0.1:8096/_site/'), wait_until='networkidle')
+    page.locator('.paper').first.wait_for()
+    assert page.locator('html').get_attribute('lang')=='en'
+    assert page.locator('.country-option').count()==4
+    assert page.locator('#topic option').count()==17
+    assert page.locator('#open-alerts').is_disabled()
+    dataset=page.evaluate('async () => await archive()')
+    page.locator('#country-summary').click()
+    page.locator('#country-options input[value=US]').check()
+    page.locator('#country-summary').click()
+    page.wait_for_function("() => JSON.parse(new URLSearchParams(location.search).get('filters') || '{}').countries?.includes('US')")
+    expected=sum('US' in row['countries'] for row in dataset['papers'])
+    assert page.locator('#result-count').inner_text().startswith(str(expected)+' ')
+    page.locator('#reset').click()
+    page.wait_for_function("() => JSON.parse(new URLSearchParams(location.search).get('filters') || '{}').countries?.length===0")
+    page.locator('#hero-query').fill('UAV')
+    page.locator('#hero-query').press('Enter')
+    page.wait_for_function("() => JSON.parse(new URLSearchParams(location.search).get('filters') || '{}').query==='UAV'")
+    assert page.locator('#query').input_value()=='UAV'
+    with page.expect_download() as download:
+        page.locator('#export').click()
+    path=download.value.path()
+    assert 'UAV' in Path(path).read_text(encoding='utf-8-sig')
+    page.reload(wait_until='networkidle')
+    page.locator('.paper').first.wait_for()
+    assert page.locator('#query').input_value()=='UAV'
+    page.locator('#reset').click()
+    page.wait_for_function("() => JSON.parse(new URLSearchParams(location.search).get('filters') || '{}').query===''")
+    page.locator('#about').scroll_into_view_if_needed()
+    page.wait_for_function("() => [...document.querySelectorAll('.guide-grid img')].every(img=>img.complete && img.naturalWidth>0)")
+    page.screenshot(path=str(artifacts/'desktop.png'), full_page=True)
+    for width in [768,390]:
+        page.set_viewport_size({'width':width,'height':844})
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    page.screenshot(path=str(artifacts/'mobile.png'), full_page=True)
+    assert not errors, errors
+    browser.close()
+    print('Static subpath assets, four countries, sixteen areas, hero search, CSV, URL restore and mobile: PASS')

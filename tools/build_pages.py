@@ -1,0 +1,39 @@
+"""Build the static search website from the validated CSV snapshot."""
+import json
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+from jinja2 import Environment, FileSystemLoader, select_autoescape
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from blacklight.snapshot import read
+from blacklight.filters import SEARCH_COUNTRIES, FIELDS
+
+
+def build(output=None):
+    output = Path(output or ROOT / '_site')
+    rows, state = read(ROOT / 'data')
+    output.mkdir(parents=True, exist_ok=True)
+    (output / 'data').mkdir(exist_ok=True)
+    shutil.copytree(ROOT / 'static', output / 'static', dirs_exist_ok=True)
+    environment = Environment(loader=FileSystemLoader(ROOT / 'templates'), autoescape=select_autoescape(['html']))
+    html = environment.get_template('index.html').render(csrf_token='', url_for=lambda endpoint, filename: 'static/' + filename)
+    (output / 'index.html').write_text(html, encoding='utf-8')
+    revision = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    dataset = {'papers': rows, 'latest_dois': state.get('latest_dois', []),
+               'metadata': {'countries': [{'code': code, 'name': name} for code, name in SEARCH_COUNTRIES.items()],
+                   'fields': FIELDS, 'coverage': sorted({country for row in rows for country in row['countries']}),
+                   'universities': sorted({name for row in rows for name in row['universities']}),
+                   'total': len(rows), 'alerts_available': False, 'collection': state.get('collection', {}),
+                   'source_revision': revision, 'dataset_sha256': state['dataset_sha256']}}
+    (output / 'data/papers.json').write_text(json.dumps(dataset, ensure_ascii=False), encoding='utf-8')
+    shutil.copy2(ROOT / 'data/collection.json', output / 'data/collection.json')
+    (output / '.nojekyll').touch()
+    print('Built GitHub Pages website with ' + str(len(rows)) + ' verified papers.')
+    return output
+
+
+if __name__ == '__main__':
+    build()

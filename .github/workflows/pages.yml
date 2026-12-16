@@ -1,0 +1,81 @@
+name: Refresh papers and publish Pages
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # Every day at 08:00 Asia/Seoul (23:00 UTC on the preceding day).
+    - cron: '0 23 * * *'
+  workflow_dispatch:
+    inputs:
+      refresh_data:
+        description: Collect new papers before publishing
+        type: boolean
+        default: true
+
+# Serialize collection, commits and deployment. Do not cancel a running refresh.
+concurrency:
+  group: pfinder-pages
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  refresh-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    env:
+      PAGES_URL: https://angeloyeo.github.io/MATLABPaperFinder
+      REFRESH_DATA: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh_data) }}
+      OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Test snapshot and site generation
+        run: |
+          python -m unittest discover -s tests -v
+          node --check static/app.js
+      - name: Refresh CSV and check published version
+        id: refresh
+        run: python -u tools/refresh_github.py
+      - name: Configure Pages
+        if: steps.refresh.outputs.needs_deploy == 'true'
+        uses: actions/configure-pages@v5
+      - name: Build static website
+        if: steps.refresh.outputs.needs_deploy == 'true'
+        run: python tools/build_pages.py
+      - name: Upload website
+        if: steps.refresh.outputs.needs_deploy == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Publish website
+        id: deployment
+        if: steps.refresh.outputs.needs_deploy == 'true'
+        uses: actions/deploy-pages@v4
+      - name: Verify published revision and data
+        if: steps.refresh.outputs.needs_deploy == 'true'
+        run: python -u tools/verify_pages.py
+      - name: Keep refreshed data for inspection
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: paper-snapshot
+          path: |
+            data/papers.csv
+            data/collection.json
+          retention-days: 7

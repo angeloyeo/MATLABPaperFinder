@@ -1,0 +1,194 @@
+"""Bounded public-literature search using the original BlackLight evidence parser."""
+import concurrent.futures
+import json
+import os
+import re
+import tempfile
+from datetime import timedelta
+from pathlib import Path
+from urllib.parse import urlencode, urlparse
+
+from . import legacy_monitor as legacy
+from .contacts import html_contacts, unique, xml_contacts
+from .filters import COUNTRIES, SEARCH_COUNTRIES
+from .store import get_state, load_papers, save_papers, set_state, timestamp, utcnow
+
+DEFAULT_COUNTRIES = 'US,CN,JP,KR'
+PUBLISHERS = ('pmc.ncbi.nlm.nih.gov', 'www.ncbi.nlm.nih.gov', 'www.nature.com',
+              'www.frontiersin.org', 'link.springer.com', 'www.mdpi.com',
+              'onlinelibrary.wiley.com', 'journals.plos.org', 'www.sciencedirect.com',
+              'ieeexplore.ieee.org', 'journals.sagepub.com', 'www.tandfonline.com',
+              'academic.oup.com', 'doi.org')
+
+
+def educational_countries(paper, author=None):
+    authors = [author] if author else paper.get('authorships', [])
+    return sorted({institution['country_code'] for author in authors for institution in author.get('institutions', [])
+                   if institution.get('type') == 'education' and institution.get('country_code') in COUNTRIES})
+
+
+def evidence_blocks(blocks):
+    evidence = []
+    for block in blocks:
+        if len(block) < 75 or re.search(r'^\s*\d+[.)]?\s*.*\b(?:doi|ISBN)\b', block, re.I):
+            continue
+        product = re.search(r'\b(MATLAB|Simulink)\b', block, re.I)
+        if product and re.search(r'used|using|implemented|performed|developed|processed|computed|calculat|simulat|analy[sz]|MathWorks|R20\d\d|toolbox|software', block, re.I):
+            evidence.append(block[max(0, product.start()-220):min(len(block), product.end()+450)])
+    return evidence
+
+
+def verify(paper, meta):
+    quotes, evidence_urls, checked, errors = [], [], [], []
+    corresponding_names = [a.get('author', {}).get('display_name', '') for a in paper.get('authorships', []) if a.get('is_corresponding')]
+    contacts = []
+    for url in legacy.fulltext_urls(paper, meta):
+        parsed = urlparse(url)
+        if parsed.scheme != 'https' or parsed.hostname not in PUBLISHERS:
+            continue
+        result = legacy.request(url)
+        raw = result.get('body', '')
+        contacts.extend(html_contacts(raw, corresponding_names, result.get('url', url)))
+        if result.get('error') or re.search(r'Checking your browser|Just a moment|Access Denied|Enable JavaScript and cookies', raw[:6000], re.I):
+            errors.append('Full text unavailable or blocked')
+            continue
+        parser = legacy.Paragraphs()
+        parser.feed(raw)
+        if sum(map(len, parser.blocks)) < 2500:
+            continue
+        checked.append(result['url'])
+        found = evidence_blocks(parser.blocks)
+        if found:
+            quotes.extend(found)
+            evidence_urls.append(result['url'])
+            break
+    if not quotes:
+        return None
+    authors = paper.get('authorships', [])
+    universities = sorted({i['display_name'] for a in authors for i in a.get('institutions', []) if i.get('type') == 'education'})
+    first = sorted({c for a in authors if a.get('author_position') == 'first' for c in educational_countries(paper, a)})
+    corresponding = sorted({c for a in authors if a.get('is_corresponding') for c in educational_countries(paper, a)})
+    source = (paper.get('primary_location') or {}).get('source') or {}
+    row = dict(doi=paper['doi'], title=paper.get('title', ''), publication_date=paper.get('publication_date', ''),
+                journal=source.get('display_name', ''), fields=legacy.classify(paper),
+                countries=educational_countries(paper), universities=universities,
+                authors=[a.get('author', {}).get('display_name', '') for a in authors],
+                first_author_countries=first, corresponding_author_countries=corresponding,
+                corresponding_names=corresponding_names, corresponding_authors=unique(contacts),
+                affiliations=' | '.join(sorted({s for a in authors for s in a.get('raw_affiliation_strings', [])})),
+                quotes=' | '.join(quotes), products=[p for p in ['MATLAB', 'Simulink'] if re.search(r'\b'+p+r'\b', ' '.join(quotes), re.I)],
+                evidence_urls=evidence_urls, source_url=paper.get('id', '').replace('https://openalex.org/', 'https://api.openalex.org/works/'),
+                checked_date=utcnow().date().isoformat(), source='OpenAlex metadata + accessible public full text')
+    return add_xml_contacts(row, meta)
+
+
+def add_xml_contacts(row, meta):
+    pmcid = meta.get('pmcid', '')
+    if re.fullmatch(r'PMC\d+', pmcid):
+        url = 'https://www.ebi.ac.uk/europepmc/webservices/rest/' + pmcid + '/fullTextXML'
+        response = legacy.request(url)
+        row['corresponding_authors'] = unique(row.get('corresponding_authors', []) + xml_contacts(response.get('body', ''), url))
+    row['contact_checked_date'] = utcnow().date().isoformat()
+    return row
+
+
+def refresh_contacts(engine, rows, now):
+    cutoff = (now - timedelta(days=30)).date().isoformat()
+    pending = [row for row in rows if row.get('contact_checked_date', '') < cutoff][:10]
+    if not pending:
+        return 0
+    metadata, errors = legacy.epmc_lookup(pending)
+    for row in pending:
+        for url in row.get('evidence_urls', [])[:2]:
+            if urlparse(url).hostname not in PUBLISHERS:
+                continue
+            response = legacy.request(url)
+            found = html_contacts(response.get('body', ''), row.get('corresponding_names', []), response.get('url', url))
+            row['corresponding_authors'] = unique(row.get('corresponding_authors', []) + found)
+        suffix = row['doi'].split('doi.org/')[-1].lower()
+        add_xml_contacts(row, metadata.get(suffix, {}))
+    save_papers(engine, pending, now)
+    return len(pending)
+
+
+def collect(engine, now=None, countries_override=None):
+    now = now or utcnow()
+    countries = set(countries_override or os.environ.get('COLLECT_COUNTRIES', DEFAULT_COUNTRIES).split(','))
+    countries = sorted(c.strip().upper() for c in countries if c.strip())
+    if any(c not in COUNTRIES for c in countries):
+        raise ValueError('COLLECT_COUNTRIES must use ISO 3166-1 alpha-2 country codes.')
+    countries = [country for country in countries if country in SEARCH_COUNTRIES]
+    days = int(os.environ.get('COLLECT_LOOKBACK_DAYS', '730'))
+    if not 1 <= days <= 3650:
+        raise ValueError('COLLECT_LOOKBACK_DAYS must be 1–3650.')
+    start = (now - timedelta(days=days)).date().isoformat()
+    max_pages = int(os.environ.get('COLLECT_MAX_PAGES', '2'))
+    verify_limit = int(os.environ.get('COLLECT_VERIFY_LIMIT', '100'))
+    if not 1 <= max_pages <= 10 or not 1 <= verify_limit <= 1000:
+        raise ValueError('Collection bounds are invalid.')
+    cache = Path(os.environ.get('COLLECT_CACHE_DIR', str(Path(tempfile.gettempdir()) / 'blacklight-cache')))
+    cache.mkdir(parents=True, exist_ok=True)
+    legacy.CACHE = cache
+    archived = load_papers(engine)
+    known = {r['doi'].lower() for r in archived}
+    print('Collecting papers for ' + ', '.join(countries) + '; existing verified papers: ' + str(len(archived)), flush=True)
+    candidates, errors, searches = {}, [], []
+    for country in countries:
+        for term in ['MATLAB', 'Simulink']:
+            for page in range(1, max_pages+1):
+                params = {'filter': f'authorships.countries:{country.lower()},from_publication_date:{start},to_publication_date:{now.date().isoformat()},type:article',
+                          'search': term, 'sort': 'publication_date:desc', 'per-page': 50, 'page': page}
+                if os.environ.get('OPENALEX_API_KEY'):
+                    params['api_key'] = os.environ['OPENALEX_API_KEY']
+                print(f'Searching {country} / {term} / page {page}', flush=True)
+                result = legacy.request('https://api.openalex.org/works?' + urlencode(params), cache=False)
+                if result.get('error'):
+                    errors.append(f'{country}/{term}: search failed')
+                    break
+                try:
+                    payload = json.loads(result['body'])
+                    if 'results' not in payload:
+                        raise ValueError('Missing results')
+                except (ValueError, TypeError):
+                    errors.append(f'{country}/{term}: invalid API response')
+                    break
+                results = payload['results']
+                searches.append({'country': country, 'product': term, 'page': page, 'returned': len(results), 'total': payload.get('meta', {}).get('count', 0)})
+                for p in results:
+                    if p.get('doi') and educational_countries(p) and p['doi'].lower() not in known:
+                        candidates[p['doi'].lower()] = p
+                if len(results) < 50:
+                    break
+    # Rotate unresolved candidates rather than checking the same newest papers every day.
+    attempts = get_state(engine, 'verification_attempts', {})
+    selected = sorted(candidates.values(), key=lambda p: (attempts.get(p['doi'].lower(), ''), p.get('publication_date', '')), reverse=False)[:verify_limit]
+    print('Checking full-text evidence for ' + str(len(selected)) + ' candidates.', flush=True)
+    metadata, epmc_errors = legacy.epmc_lookup(selected)
+    if epmc_errors:
+        errors.append('Europe PMC metadata lookup partially failed')
+    confirmed = []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+        futures = {pool.submit(verify, p, metadata.get(p['doi'].split('doi.org/')[-1].lower(), {})): p for p in selected}
+        for future in concurrent.futures.as_completed(futures):
+            p = futures[future]
+            attempts[p['doi'].lower()] = timestamp(now)
+            try:
+                row = future.result()
+                if row:
+                    confirmed.append(row)
+            except Exception:
+                errors.append('Full-text verification failed for a candidate')
+    added = save_papers(engine, confirmed, now)
+    contacts_refreshed = refresh_contacts(engine, archived, now)
+    report = dict(completed_at=timestamp(now), countries=countries, searches=len(searches),
+                  candidates=len(candidates), verified=len(selected), new=added, errors=errors,
+                  publication_start=start, publication_end=now.date().isoformat(),
+                  max_pages=max_pages, verification_limit=verify_limit)
+    report['contacts_refreshed'] = contacts_refreshed
+    if searches:
+        set_state(engine, 'latest_dois', [r['doi'].lower() for r in confirmed])
+        set_state(engine, 'verification_attempts', attempts)
+        set_state(engine, 'collection', report)
+    else:
+        raise RuntimeError('All OpenAlex searches failed; the existing corpus was preserved.')
+    return report
