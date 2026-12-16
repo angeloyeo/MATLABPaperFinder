@@ -14,7 +14,8 @@ with sync_playwright() as p:
     page.goto(os.environ.get('TEST_BASE_URL', 'http://127.0.0.1:8096/_site/'), wait_until='networkidle')
     page.locator('.paper').first.wait_for()
     assert 'Loading recent papers' not in page.locator('#hero-papers').inner_text()
-    assert 'Checking the archive' not in page.locator('#updated').inner_text()
+    assert page.locator('#total-stat, #updated, #search-time-note').count()==0
+    assert page.locator('#archive-date-coverage').inner_text().startswith('Verified papers published:')
     assert '?v=' in page.locator('script[src]').get_attribute('src')
     assert page.locator('html').get_attribute('lang')=='en'
     assert page.locator('.country-option').count()==9

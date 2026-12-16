@@ -172,20 +172,7 @@ function restore(f) {
 }
 async function init() {
   meta=await api('api/metadata');
-  $('total-stat').textContent=meta.total.toLocaleString();
-  const completed=meta.collection.completed_at;
-  $('collection-status').textContent=completed?'Last literature search':'Archive verification date';
-  if(completed) {
-    const date=new Date(completed);
-    $('updated').textContent=new Intl.DateTimeFormat('en-US',{dateStyle:'long',timeStyle:'short',timeZone:'UTC'}).format(date)+' UTC';
-    $('updated').dateTime=date.toISOString();
-    $('search-time-note').textContent='Requested publication window: '+formatDate(meta.collection.publication_start)+' to '+formatDate(meta.collection.publication_end)+'. Older papers are being added; coverage is partial.';
-  } else {
-    $('updated').textContent='December 14, 2026';
-    $('updated').dateTime='2026-12-14';
-    $('search-time-note').textContent='Initial archive. A scheduled literature search has not completed yet.';
-  }
-  $('archive-date-coverage').textContent=meta.archive_publication_start?'Verified archive dates: '+formatDate(meta.archive_publication_start)+' to '+formatDate(meta.archive_publication_end):'';
+  $('archive-date-coverage').textContent=meta.archive_publication_start?'Verified papers published: '+formatDate(meta.archive_publication_start)+' to '+formatDate(meta.archive_publication_end):'No verified publication dates available.';
   $('coverage-note').textContent='Search countries: '+meta.countries.map(c=>c.name).join(', ')+'. Verified archive coverage: '+(meta.coverage.map(countryName).join(', ') || 'awaiting collection')+'.';
   $('topic').innerHTML += meta.fields.map(v=>`<option>${esc(v)}</option>`).join('');
   $('account').innerHTML += meta.universities.map(v=>`<option>${esc(v)}</option>`).join('');
@@ -223,7 +210,7 @@ async function init() {
 }
 init().catch(error=>{
   $('hero-papers').innerHTML='<p>Recent papers could not be loaded. Please refresh the page.</p>';
-  $('updated').textContent='Archive information unavailable';
+  $('archive-date-coverage').textContent='Publication dates could not be loaded.';
   $('result-count').textContent='Research is temporarily unavailable';
   $('search-error').textContent=error.message; $('search-error').hidden=false;
 });
