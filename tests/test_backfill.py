@@ -12,6 +12,23 @@ from blacklight.taxonomy import FIELDS
 
 
 class BackfillTests(unittest.TestCase):
+    def test_partial_search_failure_preserves_successful_collection(self):
+        from datetime import datetime, timezone
+        from blacklight.collector import collect
+        from blacklight.snapshot import SnapshotStore
+        def request(url, **kwargs):
+            return {'error': 'unavailable'} if 'countries%3Ade' in url else {'body': '{"results": []}'}
+        with tempfile.TemporaryDirectory() as temp, \
+             patch.dict(os.environ, {'COLLECT_CACHE_DIR': temp, 'COLLECT_LOOKBACK_DAYS': '1', 'COLLECT_MAX_PAGES': '1'}), \
+             patch('blacklight.collector.legacy.request', side_effect=request), \
+             patch('blacklight.collector.legacy.epmc_lookup', return_value=({}, [])), \
+             patch('blacklight.collector.refresh_contacts', return_value=0):
+            report = collect(SnapshotStore([], {}), datetime(2026, 12, 16, tzinfo=timezone.utc), ['CN', 'DE'])
+        self.assertEqual(report['searches'], 2)
+        self.assertEqual(report['errors'], [])
+        self.assertEqual(len(report['warnings']), 2)
+        self.assertFalse(report['coverage_complete'])
+
     def test_full_backfill_covers_every_day(self):
         from datetime import date, timedelta
         windows, _ = publication_windows('2024-12-16', '2026-12-16', 3, 24)
