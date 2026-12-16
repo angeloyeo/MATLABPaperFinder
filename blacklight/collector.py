@@ -191,33 +191,42 @@ def collect(engine, now=None, countries_override=None):
     if not 1 <= window_count <= 24:
         raise ValueError('COLLECT_BACKFILL_MONTHS must be 1-24.')
     windows, next_cursor = publication_windows(start, now.date().isoformat(), int(get_state(engine, 'backfill_cursor', 0)), window_count)
-    for window_start, window_end in windows:
-        for country in countries:
-            for term in ['MATLAB', 'Simulink']:
-                for page in range(1, max_pages+1):
-                    params = {'filter': f'authorships.countries:{country.lower()},from_publication_date:{window_start},to_publication_date:{window_end},type:article',
-                              'search': term, 'sort': 'publication_date:desc', 'per-page': 50, 'page': page}
-                    if os.environ.get('OPENALEX_API_KEY'):
-                        params['api_key'] = os.environ['OPENALEX_API_KEY']
-                    print(f'Searching {window_start} to {window_end} / {country} / {term} / page {page}', flush=True)
-                    result = legacy.request('https://api.openalex.org/works?' + urlencode(params), cache=False)
-                    if result.get('error'):
-                        search_errors.append(f'{window_start}/{country}/{term}: search failed')
-                        break
-                    try:
-                        payload = json.loads(result['body'])
-                        if 'results' not in payload:
-                            raise ValueError('Missing results')
-                    except (ValueError, TypeError):
-                        search_errors.append(f'{window_start}/{country}/{term}: invalid API response')
-                        break
-                    results = payload['results']
-                    searches.append({'country': country, 'product': term, 'page': page, 'returned': len(results), 'total': payload.get('meta', {}).get('count', 0)})
-                    for p in results:
-                        if p.get('doi') and educational_countries(p) and p['doi'].lower() not in known:
-                            candidates[p['doi'].lower()] = p
-                    if len(results) < 50:
-                        break
+    def search_part(job):
+        window_start, window_end, country, term = job
+        candidates, searches, search_errors = {}, [], []
+        for page in range(1, max_pages+1):
+            params = {'filter': f'authorships.countries:{country.lower()},from_publication_date:{window_start},to_publication_date:{window_end},type:article',
+                      'search': term, 'sort': 'publication_date:desc', 'per-page': 50, 'page': page}
+            if os.environ.get('OPENALEX_API_KEY'):
+                params['api_key'] = os.environ['OPENALEX_API_KEY']
+            print(f'Searching {window_start} to {window_end} / {country} / {term} / page {page}', flush=True)
+            result = legacy.request('https://api.openalex.org/works?' + urlencode(params), cache=False)
+            if result.get('error'):
+                search_errors.append(f'{window_start}/{country}/{term}: search failed')
+                break
+            try:
+                payload = json.loads(result['body'])
+                if 'results' not in payload:
+                    raise ValueError('Missing results')
+            except (ValueError, TypeError):
+                search_errors.append(f'{window_start}/{country}/{term}: invalid API response')
+                break
+            results = payload['results']
+            searches.append({'country': country, 'product': term, 'page': page, 'returned': len(results), 'total': payload.get('meta', {}).get('count', 0)})
+            for p in results:
+                if p.get('doi') and educational_countries(p) and p['doi'].lower() not in known:
+                    candidates[p['doi'].lower()] = p
+            if len(results) < 50:
+                break
+        return candidates, searches, search_errors
+
+    jobs = [(low, high, country, term) for low, high in windows
+            for country in countries for term in ['MATLAB', 'Simulink']]
+    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+        for found, completed, failed in pool.map(search_part, jobs):
+            candidates.update(found)
+            searches.extend(completed)
+            search_errors.extend(failed)
     # Rotate unresolved candidates rather than checking the same newest papers every day.
     attempts = get_state(engine, 'verification_attempts', {})
     selected = balanced_candidates(candidates.values(), attempts, verify_limit)
