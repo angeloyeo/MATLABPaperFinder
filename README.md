@@ -46,7 +46,7 @@ The same workflow continues after its data commit, so the site contains the new 
 
 If the published source revision and CSV hash already match, deployment is skipped. If an earlier deployment failed, a later run can republish the unchanged snapshot. Source-only pushes still publish the website. Primary collection errors preserve the committed snapshot and fail the workflow. Partial Europe PMC metadata failures are warnings; every added paper still requires a verified public usage passage. No missing emails are invented.
 
-Collection is bounded: a 730-day publication window, two pages per product/country, at most 100 full-text candidates per run. This is not an exhaustive search. The existing parser/storage helpers are reused, with an in-memory snapshot adapter; there is no database connection during collection or website serving.
+Collection is bounded: a 730-day requested publication window, the latest 30 days plus three rotating older calendar months per run, two pages per product/country/window, and at most 150 full-text candidates per run. Candidates are balanced across publication months, areas and affiliation countries. GitHub Actions caches the backfill cursor and verification attempts even when the CSV is unchanged. The website distinguishes the requested window from the actual earliest/latest verified papers. Application areas are sorted A–Z; date filters use MM/DD/YYYY. This is not an exhaustive search. The existing parser/storage helpers are reused, with an in-memory snapshot adapter; there is no database connection during collection or website serving.
 
 ## Local preview
 

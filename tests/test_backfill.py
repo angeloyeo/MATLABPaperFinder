@@ -1,0 +1,43 @@
+import json
+import os
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+from blacklight.collector import publication_windows, balanced_candidates
+from blacklight.refresh_csv import refresh
+from blacklight.snapshot import read, write
+from blacklight.taxonomy import FIELDS
+
+
+class BackfillTests(unittest.TestCase):
+    def test_month_windows_rotate_and_clip(self):
+        windows, cursor = publication_windows('2024-12-16', '2026-12-16')
+        self.assertEqual(windows, [('2026-11-16', '2026-12-16'), ('2024-12-16', '2024-12-31'), ('2025-01-01', '2025-01-31'), ('2025-02-01', '2025-02-28')])
+        later, _ = publication_windows('2024-12-16', '2026-12-16', cursor)
+        self.assertEqual(later[1], ('2025-03-01', '2025-03-31'))
+        self.assertEqual(FIELDS, sorted(FIELDS, key=str.casefold))
+
+    def test_candidates_include_old_and_aerospace_groups(self):
+        papers = [dict(doi=str(i), publication_date=day, authorships=[{'institutions': [{'type': 'education', 'country_code': 'US'}]}], area=area) for i, (day, area) in enumerate([('2026-12-01', 'Other'), ('2026-12-02', 'Other'), ('2024-12-20', 'Aerospace & Defense')])]
+        with patch('blacklight.collector.legacy.classify', side_effect=lambda p: [p['area']]):
+            selected = balanced_candidates(papers, {}, 2)
+        self.assertIn(papers[2], selected)
+
+    def test_progress_saved_without_csv_change_and_preserved_on_failure(self):
+        with tempfile.TemporaryDirectory() as temp:
+            directory = Path(temp)
+            rows, state = read()
+            write(directory, rows, state)
+            checkpoint = directory / 'progress.json'
+            def collector(store):
+                store.set_state('backfill_cursor', 3)
+                return {'errors': []}
+            with patch.dict(os.environ, {'COLLECT_PROGRESS_FILE': str(checkpoint)}):
+                self.assertFalse(refresh(directory, collector))
+                self.assertEqual(json.loads(checkpoint.read_text())['backfill_cursor'], 3)
+                before = checkpoint.read_bytes()
+                with self.assertRaises(RuntimeError):
+                    refresh(directory, lambda store: {'errors': ['search failed']})
+                self.assertEqual(checkpoint.read_bytes(), before)

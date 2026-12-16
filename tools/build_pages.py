@@ -26,6 +26,8 @@ def build(output=None):
                'metadata': {'countries': [{'code': code, 'name': name} for code, name in SEARCH_COUNTRIES.items()],
                    'fields': FIELDS, 'coverage': sorted({country for row in rows for country in row['countries']}),
                    'universities': sorted({name for row in rows for name in row['universities']}),
+                   'archive_publication_start': min((row['publication_date'] for row in rows), default=''),
+                   'archive_publication_end': max((row['publication_date'] for row in rows), default=''),
                    'total': len(rows), 'alerts_available': False, 'collection': state.get('collection', {}),
                    'source_revision': revision, 'dataset_sha256': state['dataset_sha256']}}
     (output / 'data/papers.json').write_text(json.dumps(dataset, ensure_ascii=False), encoding='utf-8')

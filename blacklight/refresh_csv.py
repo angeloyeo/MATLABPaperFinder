@@ -1,11 +1,17 @@
 """Refresh the tracked CSV; errors leave the previous snapshot unchanged."""
 import json
+import os
+from pathlib import Path
 from .collector import collect
 from .snapshot import ROOT, SnapshotStore, encode, read, write
 
 
 def refresh(directory=ROOT, collector=collect):
     rows, state = read(directory)
+    progress_path = os.environ.get('COLLECT_PROGRESS_FILE')
+    if progress_path and Path(progress_path).exists():
+        progress = json.loads(Path(progress_path).read_text(encoding='utf-8'))
+        state.update({key: progress[key] for key in ['backfill_cursor', 'verification_attempts'] if key in progress})
     store = SnapshotStore(rows, state)
     report = collector(store)
     # Europe PMC enriches metadata; every published paper still requires public full-text evidence.
@@ -16,6 +22,13 @@ def refresh(directory=ROOT, collector=collect):
     print(json.dumps({'collection': report}, ensure_ascii=False), flush=True)
     if report['errors']:
         raise RuntimeError('Collection reported errors; the tracked snapshot was not changed.')
+    if progress_path:
+        progress = {key: store.state[key] for key in ['backfill_cursor', 'verification_attempts'] if key in store.state}
+        path = Path(progress_path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        staging = path.with_suffix('.tmp')
+        staging.write_text(json.dumps(progress), encoding='utf-8')
+        staging.replace(path)
     updated = store.load_papers()
     # Ignore timestamps when deciding whether substantive paper content changed.
     def content(items):

@@ -16,6 +16,20 @@ with sync_playwright() as p:
     assert page.locator('html').get_attribute('lang')=='en'
     assert page.locator('.country-option').count()==4
     assert page.locator('#topic option').count()==17
+    options=page.locator('#topic option').all_text_contents()[1:]
+    assert options==sorted(options, key=str.casefold)
+    assert page.locator('#from').get_attribute('placeholder')=='MM/DD/YYYY'
+    assert page.locator('#to').get_attribute('placeholder')=='MM/DD/YYYY'
+    page.locator('#from').fill('12/16/2024')
+    page.locator('#from').dispatch_event('change')
+    page.wait_for_function("() => JSON.parse(new URLSearchParams(location.search).get('filters') || '{}').from==='2024-12-16'")
+    page.reload(wait_until='networkidle')
+    assert page.locator('#from').input_value()=='12/16/2024'
+    page.locator('#from').fill('02/30/2025')
+    page.locator('#from').dispatch_event('change')
+    page.wait_for_function("() => !document.getElementById('search-error').hidden")
+    assert 'MM/DD/YYYY' in page.locator('#search-error').inner_text()
+    page.locator('#reset').click()
     assert page.locator('#open-alerts').is_disabled()
     dataset=page.evaluate('async () => await archive()')
     page.locator('#country-summary').click()

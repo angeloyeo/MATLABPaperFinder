@@ -19,7 +19,7 @@ PATTERNS = {
     'Aerospace & Defense': r'\b(?:aerospace|aircraft|UAV|unmanned aerial|drone|flight|aviation|satellite|spacecraft|rocket|aerodynamic\w*|missile|defen[cs]e|military|electronic warfare)\b',
     'Automotive': r'\b(?:automotive|vehicle\w*|automobile\w*|electric vehicle\w*|powertrain|ADAS|driving|car.following)\b',
 }
-FIELDS = list(PATTERNS)
+FIELDS = sorted(PATTERNS, key=str.casefold)
 LEGACY_FIELDS = {'Aerospace': 'Aerospace & Defense', 'Defense': 'Aerospace & Defense',
                  'AI': 'AI & Statistics', 'Data Science': 'AI & Statistics', 'Medical': ''}
 

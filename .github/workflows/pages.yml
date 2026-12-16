@@ -33,6 +33,7 @@ jobs:
     env:
       PAGES_URL: https://angeloyeo.github.io/MATLABPaperFinder
       REFRESH_DATA: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh_data) }}
+      COLLECT_PROGRESS_FILE: .cache/collection-progress.json
       OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
     steps:
       - uses: actions/checkout@v4
@@ -49,6 +50,14 @@ jobs:
         run: |
           python -m unittest discover -s tests -v
           node --check static/app.js
+      - name: Restore collection progress
+        if: env.REFRESH_DATA == 'true'
+        uses: actions/cache@v4
+        with:
+          path: .cache/collection-progress.json
+          key: paper-progress-${{ github.repository }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            paper-progress-${{ github.repository }}-
       - name: Refresh CSV and check published version
         id: refresh
         run: python -u tools/refresh_github.py

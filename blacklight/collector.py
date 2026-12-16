@@ -4,7 +4,7 @@ import json
 import os
 import re
 import tempfile
-from datetime import timedelta
+from datetime import date, timedelta
 from pathlib import Path
 from urllib.parse import urlencode, urlparse
 
@@ -111,6 +111,51 @@ def refresh_contacts(engine, rows, now):
     return len(pending)
 
 
+def publication_windows(start, end, cursor=0, count=3):
+    """Always check recent papers, plus rotating monthly slices of older dates."""
+    start, end = date.fromisoformat(start), date.fromisoformat(end)
+    recent_start = max(start, end - timedelta(days=30))
+    months = []
+    month = start.replace(day=1)
+    while month < recent_start:
+        next_month = date(month.year + (month.month == 12), month.month % 12 + 1, 1)
+        low, high = max(start, month), min(recent_start - timedelta(days=1), next_month - timedelta(days=1))
+        if low <= high:
+            months.append((low.isoformat(), high.isoformat()))
+        month = next_month
+    recent = (recent_start.isoformat(), end.isoformat())
+    if not months:
+        return [recent], 0
+    chosen = [months[(cursor + index) % len(months)] for index in range(min(count, len(months)))]
+    return [recent, *chosen], (cursor + len(chosen)) % len(months)
+
+
+def balanced_candidates(candidates, attempts, limit):
+    """Give dates, application areas and affiliation countries a chance each run."""
+    groups = {}
+    for paper in candidates:
+        fields = legacy.classify(paper)
+        area = 'Aerospace & Defense' if 'Aerospace & Defense' in fields else (fields[0] if fields else 'Other')
+        country = educational_countries(paper)[0]
+        groups.setdefault((paper.get('publication_date', '')[:7], area, country), []).append(paper)
+    for group in groups.values():
+        group.sort(key=lambda paper: (attempts.get(paper['doi'].lower(), ''), paper.get('publication_date', ''), paper['doi']))
+    selected = []
+    index = 0
+    while len(selected) < limit:
+        added = False
+        for key in sorted(groups):
+            if index < len(groups[key]):
+                selected.append(groups[key][index])
+                added = True
+                if len(selected) == limit:
+                    break
+        if not added:
+            break
+        index += 1
+    return selected
+
+
 def collect(engine, now=None, countries_override=None):
     now = now or utcnow()
     countries = set(countries_override or os.environ.get('COLLECT_COUNTRIES', DEFAULT_COUNTRIES).split(','))
@@ -123,7 +168,7 @@ def collect(engine, now=None, countries_override=None):
         raise ValueError('COLLECT_LOOKBACK_DAYS must be 1–3650.')
     start = (now - timedelta(days=days)).date().isoformat()
     max_pages = int(os.environ.get('COLLECT_MAX_PAGES', '2'))
-    verify_limit = int(os.environ.get('COLLECT_VERIFY_LIMIT', '100'))
+    verify_limit = int(os.environ.get('COLLECT_VERIFY_LIMIT', '150'))
     if not 1 <= max_pages <= 10 or not 1 <= verify_limit <= 1000:
         raise ValueError('Collection bounds are invalid.')
     cache = Path(os.environ.get('COLLECT_CACHE_DIR', str(Path(tempfile.gettempdir()) / 'blacklight-cache')))
@@ -133,35 +178,40 @@ def collect(engine, now=None, countries_override=None):
     known = {r['doi'].lower() for r in archived}
     print('Collecting papers for ' + ', '.join(countries) + '; existing verified papers: ' + str(len(archived)), flush=True)
     candidates, errors, searches = {}, [], []
-    for country in countries:
-        for term in ['MATLAB', 'Simulink']:
-            for page in range(1, max_pages+1):
-                params = {'filter': f'authorships.countries:{country.lower()},from_publication_date:{start},to_publication_date:{now.date().isoformat()},type:article',
-                          'search': term, 'sort': 'publication_date:desc', 'per-page': 50, 'page': page}
-                if os.environ.get('OPENALEX_API_KEY'):
-                    params['api_key'] = os.environ['OPENALEX_API_KEY']
-                print(f'Searching {country} / {term} / page {page}', flush=True)
-                result = legacy.request('https://api.openalex.org/works?' + urlencode(params), cache=False)
-                if result.get('error'):
-                    errors.append(f'{country}/{term}: search failed')
-                    break
-                try:
-                    payload = json.loads(result['body'])
-                    if 'results' not in payload:
-                        raise ValueError('Missing results')
-                except (ValueError, TypeError):
-                    errors.append(f'{country}/{term}: invalid API response')
-                    break
-                results = payload['results']
-                searches.append({'country': country, 'product': term, 'page': page, 'returned': len(results), 'total': payload.get('meta', {}).get('count', 0)})
-                for p in results:
-                    if p.get('doi') and educational_countries(p) and p['doi'].lower() not in known:
-                        candidates[p['doi'].lower()] = p
-                if len(results) < 50:
-                    break
+    window_count = int(os.environ.get('COLLECT_BACKFILL_MONTHS', '3'))
+    if not 1 <= window_count <= 24:
+        raise ValueError('COLLECT_BACKFILL_MONTHS must be 1-24.')
+    windows, next_cursor = publication_windows(start, now.date().isoformat(), int(get_state(engine, 'backfill_cursor', 0)), window_count)
+    for window_start, window_end in windows:
+        for country in countries:
+            for term in ['MATLAB', 'Simulink']:
+                for page in range(1, max_pages+1):
+                    params = {'filter': f'authorships.countries:{country.lower()},from_publication_date:{window_start},to_publication_date:{window_end},type:article',
+                              'search': term, 'sort': 'publication_date:desc', 'per-page': 50, 'page': page}
+                    if os.environ.get('OPENALEX_API_KEY'):
+                        params['api_key'] = os.environ['OPENALEX_API_KEY']
+                    print(f'Searching {window_start} to {window_end} / {country} / {term} / page {page}', flush=True)
+                    result = legacy.request('https://api.openalex.org/works?' + urlencode(params), cache=False)
+                    if result.get('error'):
+                        errors.append(f'{country}/{term}: search failed')
+                        break
+                    try:
+                        payload = json.loads(result['body'])
+                        if 'results' not in payload:
+                            raise ValueError('Missing results')
+                    except (ValueError, TypeError):
+                        errors.append(f'{country}/{term}: invalid API response')
+                        break
+                    results = payload['results']
+                    searches.append({'country': country, 'product': term, 'page': page, 'returned': len(results), 'total': payload.get('meta', {}).get('count', 0)})
+                    for p in results:
+                        if p.get('doi') and educational_countries(p) and p['doi'].lower() not in known:
+                            candidates[p['doi'].lower()] = p
+                    if len(results) < 50:
+                        break
     # Rotate unresolved candidates rather than checking the same newest papers every day.
     attempts = get_state(engine, 'verification_attempts', {})
-    selected = sorted(candidates.values(), key=lambda p: (attempts.get(p['doi'].lower(), ''), p.get('publication_date', '')), reverse=False)[:verify_limit]
+    selected = balanced_candidates(candidates.values(), attempts, verify_limit)
     print('Checking full-text evidence for ' + str(len(selected)) + ' candidates.', flush=True)
     metadata, epmc_errors = legacy.epmc_lookup(selected)
     if epmc_errors:
@@ -183,9 +233,11 @@ def collect(engine, now=None, countries_override=None):
     report = dict(completed_at=timestamp(now), countries=countries, searches=len(searches),
                   candidates=len(candidates), verified=len(selected), new=added, errors=errors,
                   publication_start=start, publication_end=now.date().isoformat(),
-                  max_pages=max_pages, verification_limit=verify_limit)
+                  max_pages=max_pages, verification_limit=verify_limit, searched_windows=windows,
+                  backfill_next_cursor=next_cursor, coverage_complete=False)
     report['contacts_refreshed'] = contacts_refreshed
     if searches:
+        set_state(engine, 'backfill_cursor', next_cursor)
         set_state(engine, 'latest_dois', [r['doi'].lower() for r in confirmed])
         set_state(engine, 'verification_attempts', attempts)
         set_state(engine, 'collection', report)

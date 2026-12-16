@@ -66,7 +66,29 @@ function exportCsv(rows) {
 }
 
 function toast(message) { $('toast').textContent = message; $('toast').classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>$('toast').classList.remove('show'),5000); }
-function filters() { return {query:$('query').value, countries:[...countries].sort(), account:$('account').value, topic:$('topic').value, from:$('from').value, to:$('to').value, rolling_days:Number($('rolling-days').value), first:$('first').checked, corresponding:$('corresponding').checked, sort:$('sort').value, view}; }
+function dateToIso(id) {
+  const input=$(id), value=input.value.trim();
+  input.setCustomValidity('');
+  if(!value) return '';
+  const match=/^(\d{2})\/(\d{2})\/(\d{4})$/.exec(value);
+  if(match) {
+    const [,month,day,year]=match;
+    const iso=`${year}-${month}-${day}`;
+    const date=new Date(iso+'T00:00:00Z');
+    if(Number(year)>=1000 && !Number.isNaN(date.getTime()) && date.toISOString().slice(0,10)===iso) return iso;
+  }
+  input.setCustomValidity('Enter a valid date as MM/DD/YYYY.');
+  throw new Error('Enter a valid publication date as MM/DD/YYYY.');
+}
+function dateToInput(value) {
+  return /^\d{4}-\d{2}-\d{2}$/.test(value || '')?`${value.slice(5,7)}/${value.slice(8,10)}/${value.slice(0,4)}`:'';
+}
+function formatDate(value) {
+  if(!value) return '';
+  return new Intl.DateTimeFormat('en-US',{dateStyle:'long',timeZone:'UTC'}).format(new Date(value+'T00:00:00Z'));
+}
+
+function filters() { return {query:$('query').value, countries:[...countries].sort(), account:$('account').value, topic:$('topic').value, from:dateToIso('from'), to:dateToIso('to'), rolling_days:Number($('rolling-days').value), first:$('first').checked, corresponding:$('corresponding').checked, sort:$('sort').value, view}; }
 function countryName(code) { return meta.countries.find(c=>c.code===code)?.name || code; }
 function summary(f) {
   const values = [f.countries.length ? f.countries.map(countryName).join(', ') : 'All four countries', f.topic || 'All application areas'];
@@ -105,7 +127,7 @@ function card(row, index) {
   const doi=safeUrl(row.doi);
   const evidence=(row.evidence_urls || []).map(safeUrl).filter(Boolean);
   const correspondence=contactBlock(row);
-  return `<article class="paper"><div class="paper-top"><div><h2 class="paper-title">${doi?`<a href="${esc(doi)}" target="_blank" rel="noopener noreferrer">${esc(row.title)}</a>`:esc(row.title)}</h2><div class="paper-meta">${esc(row.publication_date)} · ${esc(row.journal)}</div></div><span class="paper-number">${String(index).padStart(2,'0')}</span></div><div class="paper-chips">${(row.products || []).map(p=>`<span class="chip product">${esc(p)}</span>`).join('')}${(row.fields || []).map(p=>`<span class="chip">${esc(p)}</span>`).join('')}${(row.countries || []).map(p=>`<span class="chip">${esc(countryName(p))}</span>`).join('')}</div><div class="universities">${esc((row.universities || []).join(' · '))}</div><p class="authors">${esc((row.authors || []).join(', '))}</p>${correspondence}<blockquote class="quote"><span class="quote-label">VERIFIED USAGE CONTEXT</span>${esc(row.quotes)}</blockquote><div class="paper-links">${doi?`<a href="${esc(doi)}" target="_blank" rel="noopener noreferrer">Read paper ↗</a>`:''}${evidence.length?`<a href="${esc(evidence[0])}" target="_blank" rel="noopener noreferrer">View evidence ↗</a>`:''}<span class="verified">✓ Full-text usage verified</span></div><details><summary>Affiliations & verification details</summary><p>${esc(row.affiliations)}<br><br>Checked: ${esc(row.checked_date)} · ${esc(row.source)}<br>First-author university countries: ${esc((row.first_author_countries || []).map(countryName).join(', ') || 'Not established')}<br>Corresponding-author university countries: ${esc((row.corresponding_author_countries || []).map(countryName).join(', ') || 'Not established')}</p></details></article>`;
+  return `<article class="paper"><div class="paper-top"><div><h2 class="paper-title">${doi?`<a href="${esc(doi)}" target="_blank" rel="noopener noreferrer">${esc(row.title)}</a>`:esc(row.title)}</h2><div class="paper-meta">${esc(formatDate(row.publication_date))} · ${esc(row.journal)}</div></div><span class="paper-number">${String(index).padStart(2,'0')}</span></div><div class="paper-chips">${(row.products || []).map(p=>`<span class="chip product">${esc(p)}</span>`).join('')}${(row.fields || []).map(p=>`<span class="chip">${esc(p)}</span>`).join('')}${(row.countries || []).map(p=>`<span class="chip">${esc(countryName(p))}</span>`).join('')}</div><div class="universities">${esc((row.universities || []).join(' · '))}</div><p class="authors">${esc((row.authors || []).join(', '))}</p>${correspondence}<blockquote class="quote"><span class="quote-label">VERIFIED USAGE CONTEXT</span>${esc(row.quotes)}</blockquote><div class="paper-links">${doi?`<a href="${esc(doi)}" target="_blank" rel="noopener noreferrer">Read paper ↗</a>`:''}${evidence.length?`<a href="${esc(evidence[0])}" target="_blank" rel="noopener noreferrer">View evidence ↗</a>`:''}<span class="verified">✓ Full-text usage verified</span></div><details><summary>Affiliations & verification details</summary><p>${esc(row.affiliations)}<br><br>Checked: ${esc(row.checked_date)} · ${esc(row.source)}<br>First-author university countries: ${esc((row.first_author_countries || []).map(countryName).join(', ') || 'Not established')}<br>Corresponding-author university countries: ${esc((row.corresponding_author_countries || []).map(countryName).join(', ') || 'Not established')}</p></details></article>`;
 }
 async function search() {
   const version=++searchVersion;
@@ -113,6 +135,7 @@ async function search() {
   $('result-count').textContent='Finding papers…';
   try {
     const f=filters();
+    if(f.from && f.to && f.from>f.to) throw new Error('Publication date from must be on or before publication date to.');
     const result=await api('api/papers',{filters:f,page});
     if(version!==searchVersion) return;
     total=result.total; pageSize=result.page_size;
@@ -140,7 +163,8 @@ function setView(value) {
   document.querySelectorAll('.tab').forEach(button=>{button.classList.toggle('active',button.dataset.view===view); button.setAttribute('aria-selected',String(button.dataset.view===view));});
 }
 function restore(f) {
-  for(const id of ['query','account','topic','from','to','sort']) $(id).value=typeof f[id]==='string'?f[id]:(id==='sort'?'date_desc':'');
+  for(const id of ['query','account','topic','sort']) $(id).value=typeof f[id]==='string'?f[id]:(id==='sort'?'date_desc':'');
+  for(const id of ['from','to']) {$(id).value=dateToInput(f[id]); $(id).setCustomValidity('');}
   for(const id of ['first','corresponding']) $(id).checked=f[id]===true;
   $('rolling-days').value=String(f.rolling_days || 0);
   if(!$('rolling-days').value) $('rolling-days').value='0';
@@ -155,14 +179,15 @@ async function init() {
   $('collection-status').textContent=completed?'Last literature search':'Archive verification date';
   if(completed) {
     const date=new Date(completed);
-    $('updated').textContent=new Intl.DateTimeFormat('en-GB',{dateStyle:'long',timeStyle:'short',timeZone:'UTC'}).format(date)+' UTC';
+    $('updated').textContent=new Intl.DateTimeFormat('en-US',{dateStyle:'long',timeStyle:'short',timeZone:'UTC'}).format(date)+' UTC';
     $('updated').dateTime=date.toISOString();
-    $('search-time-note').textContent='Latest completed collection · publication search '+meta.collection.publication_start+' to '+meta.collection.publication_end;
+    $('search-time-note').textContent='Requested publication window: '+formatDate(meta.collection.publication_start)+' to '+formatDate(meta.collection.publication_end)+'. Older papers are being added; coverage is partial.';
   } else {
-    $('updated').textContent='14 December 2026';
+    $('updated').textContent='December 14, 2026';
     $('updated').dateTime='2026-12-14';
     $('search-time-note').textContent='Initial archive. A scheduled literature search has not completed yet.';
   }
+  $('archive-date-coverage').textContent=meta.archive_publication_start?'Verified archive dates: '+formatDate(meta.archive_publication_start)+' to '+formatDate(meta.archive_publication_end):'';
   $('coverage-note').textContent='Search countries: United States, China, Japan and South Korea. Verified archive coverage: '+(meta.coverage.map(countryName).join(', ') || 'awaiting collection')+'.';
   $('topic').innerHTML += meta.fields.map(v=>`<option>${esc(v)}</option>`).join('');
   $('account').innerHTML += meta.universities.map(v=>`<option>${esc(v)}</option>`).join('');
