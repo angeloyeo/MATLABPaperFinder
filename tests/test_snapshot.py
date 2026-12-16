@@ -51,6 +51,9 @@ class SnapshotTests(unittest.TestCase):
         site = build(self.directory / 'site')
         html = (site / 'index.html').read_text(encoding='utf-8')
         self.assertNotIn('src="/static/', html)
+        import hashlib
+        version = hashlib.sha256((ROOT.parent / 'static/app.js').read_bytes()).hexdigest()[:16]
+        self.assertIn('static/app.js?v=' + version, html)
         self.assertIn('github.com/angeloyeo/MATLABPaperFinder/issues/new', html)
         dataset = json.loads((site / 'data/papers.json').read_text(encoding='utf-8'))
         self.assertEqual(len(dataset['papers']), len(self.rows))

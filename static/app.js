@@ -221,4 +221,9 @@ async function init() {
   document.querySelectorAll('[data-action]').forEach(button=>button.addEventListener('click',()=>$('export').click()));
   await search();
 }
-init().catch(error=>{$('result-count').textContent='Research is temporarily unavailable'; $('search-error').textContent=error.message; $('search-error').hidden=false;});
+init().catch(error=>{
+  $('hero-papers').innerHTML='<p>Recent papers could not be loaded. Please refresh the page.</p>';
+  $('updated').textContent='Archive information unavailable';
+  $('result-count').textContent='Research is temporarily unavailable';
+  $('search-error').textContent=error.message; $('search-error').hidden=false;
+});

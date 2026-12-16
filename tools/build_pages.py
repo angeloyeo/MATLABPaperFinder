@@ -1,5 +1,6 @@
 """Build the static search website from the validated CSV snapshot."""
 import json
+import hashlib
 import shutil
 import subprocess
 import sys
@@ -19,7 +20,10 @@ def build(output=None):
     (output / 'data').mkdir(exist_ok=True)
     shutil.copytree(ROOT / 'static', output / 'static', dirs_exist_ok=True)
     environment = Environment(loader=FileSystemLoader(ROOT / 'templates'), autoescape=select_autoescape(['html']))
-    html = environment.get_template('index.html').render(csrf_token='', url_for=lambda endpoint, filename: 'static/' + filename)
+    def asset_url(endpoint, filename):
+        version = hashlib.sha256((ROOT / 'static' / filename).read_bytes()).hexdigest()[:16]
+        return 'static/' + filename + '?v=' + version
+    html = environment.get_template('index.html').render(csrf_token='', url_for=asset_url)
     (output / 'index.html').write_text(html, encoding='utf-8')
     revision = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     dataset = {'papers': rows, 'latest_dois': state.get('latest_dois', []),
