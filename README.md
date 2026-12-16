@@ -11,7 +11,7 @@ PFinder is a searchable archive of academic papers that explicitly mention MATLA
 - Explore papers from China, France, Germany, Italy, Japan, South Korea, Spain, the United Kingdom, and the United States.
 - Read usage quotations and follow links to the original sources.
 - View corresponding-author contact information when publicly verified.
-- Export matching papers as CSV or share a search using its URL.
+- Export matching papers as CSV.
 
 The archive is updated through recurring literature searches. RSS updates are planned for a future release.
 

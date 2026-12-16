@@ -29,7 +29,7 @@ with sync_playwright() as p:
     assert page.locator('#to').get_attribute('placeholder')=='MM/DD/YYYY'
     page.locator('#from').fill('12/16/2024')
     page.locator('#from').dispatch_event('change')
-    page.wait_for_function("() => JSON.parse(new URLSearchParams(location.search).get('filters') || '{}').from==='2024-12-16'")
+    page.wait_for_function("() => JSON.parse(sessionStorage.getItem('pfinder-filters') || '{}').from==='2024-12-16'")
     page.reload(wait_until='networkidle')
     assert page.locator('#from').input_value()=='12/16/2024'
     page.locator('#from').fill('02/30/2025')
@@ -46,14 +46,14 @@ with sync_playwright() as p:
     page.locator('#country-summary').click()
     page.locator('#country-options input[value=US]').check()
     page.locator('#country-summary').click()
-    page.wait_for_function("() => JSON.parse(new URLSearchParams(location.search).get('filters') || '{}').countries?.includes('US')")
+    page.wait_for_function("() => JSON.parse(sessionStorage.getItem('pfinder-filters') || '{}').countries?.includes('US')")
     expected=sum('US' in row['countries'] for row in dataset['papers'])
     assert page.locator('#result-count').inner_text().startswith(str(expected)+' ')
     page.locator('#reset').click()
-    page.wait_for_function("() => JSON.parse(new URLSearchParams(location.search).get('filters') || '{}').countries?.length===0")
+    page.wait_for_function("() => JSON.parse(sessionStorage.getItem('pfinder-filters') || '{}').countries?.length===0")
     page.locator('#hero-query').fill('UAV')
     page.locator('#hero-query').press('Enter')
-    page.wait_for_function("() => JSON.parse(new URLSearchParams(location.search).get('filters') || '{}').query==='UAV'")
+    page.wait_for_function("() => JSON.parse(sessionStorage.getItem('pfinder-filters') || '{}').query==='UAV'")
     assert page.locator('#query').input_value()=='UAV'
     with page.expect_download() as download:
         page.locator('#export').click()
@@ -63,7 +63,10 @@ with sync_playwright() as p:
     page.locator('.paper').first.wait_for()
     assert page.locator('#query').input_value()=='UAV'
     page.locator('#reset').click()
-    page.wait_for_function("() => JSON.parse(new URLSearchParams(location.search).get('filters') || '{}').query===''")
+    page.wait_for_function("() => JSON.parse(sessionStorage.getItem('pfinder-filters') || '{}').query===''")
+    assert page.evaluate('location.search')==''
+    page.locator('nav a[href="#about"]').click()
+    assert page.evaluate('location.hash')==''
     page.locator('#about').scroll_into_view_if_needed()
     page.wait_for_function("() => [...document.querySelectorAll('.guide-grid img')].every(img=>img.complete && img.naturalWidth>0)")
     page.screenshot(path=str(artifacts/'desktop.png'), full_page=True)
@@ -73,4 +76,4 @@ with sync_playwright() as p:
     page.screenshot(path=str(artifacts/'mobile.png'), full_page=True)
     assert not errors, errors
     browser.close()
-    print('Static subpath assets, nine countries, sixteen areas, hero search, CSV, URL restore and mobile: PASS')
+    print('Static subpath assets, nine countries, sixteen areas, hero search, CSV, clean URL, tab filter restore and mobile: PASS')

@@ -147,7 +147,7 @@ async function search() {
     $('page-info').textContent=`Page ${page} of ${Math.max(1,Math.ceil(total/pageSize))}`;
     $('previous').disabled=page<=1;
     $('next').disabled=page*pageSize>=total;
-    history.replaceState(null,'','?'+new URLSearchParams({filters:JSON.stringify(f)}));
+    try {sessionStorage.setItem('pfinder-filters',JSON.stringify(f));} catch {}
   } catch(error) {
     if(version!==searchVersion) return;
     $('search-error').textContent=error.message;
@@ -171,12 +171,22 @@ function restore(f) {
   setView(f.view==='latest'?'latest':'all');
 }
 async function init() {
+  let restored={};
+  try {
+    const previous=new URLSearchParams(location.search).get('filters');
+    restored=JSON.parse(previous || sessionStorage.getItem('pfinder-filters') || '{}');
+    if(!restored || typeof restored!=='object' || Array.isArray(restored)) restored={};
+  } catch {}
+  history.replaceState(null,'',location.pathname);
+  document.querySelectorAll('a[href^="#"]').forEach(link=>link.addEventListener('click',event=>{
+    const target=document.getElementById(link.getAttribute('href').slice(1));
+    if(target) {event.preventDefault(); target.scrollIntoView({behavior:'smooth'});}
+  }));
   meta=await api('api/metadata');
   $('archive-date-coverage').textContent=meta.archive_publication_start?'Verified papers published: '+formatDate(meta.archive_publication_start)+' to '+formatDate(meta.archive_publication_end):'No verified publication dates available.';
   $('coverage-note').textContent='Search countries: '+meta.countries.map(c=>c.name).join(', ')+'. Verified archive coverage: '+(meta.coverage.map(countryName).join(', ') || 'awaiting collection')+'.';
   $('topic').innerHTML += meta.fields.map(v=>`<option>${esc(v)}</option>`).join('');
   $('account').innerHTML += meta.universities.map(v=>`<option>${esc(v)}</option>`).join('');
-  let restored={}; try {restored=JSON.parse(new URLSearchParams(location.search).get('filters') || '{}'); if(!restored || typeof restored!=='object' || Array.isArray(restored)) restored={};} catch {}
   restore(restored);
   $('country-options').innerHTML=meta.countries.map(c=>`<label class="country-option"><input type="checkbox" value="${c.code}" ${countries.has(c.code)?'checked':''}><span>${esc(c.name)}</span></label>`).join('');
   $('country-options').querySelectorAll('input').forEach(input=>input.addEventListener('change',()=>{input.checked?countries.add(input.value):countries.delete(input.value); updateCountries(); changed();}));
