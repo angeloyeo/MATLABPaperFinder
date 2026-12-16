@@ -13,7 +13,7 @@ on:
         type: boolean
         default: true
       full_backfill:
-        description: Search every month in the two-year window (takes longer)
+        description: Search every month from January 2021 (takes longer)
         type: boolean
         default: false
 
@@ -38,7 +38,8 @@ jobs:
       PAGES_URL: https://angeloyeo.github.io/MATLABPaperFinder
       REFRESH_DATA: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh_data) }}
       COLLECT_PROGRESS_FILE: .cache/collection-progress.json
-      COLLECT_BACKFILL_MONTHS: ${{ inputs.full_backfill && '24' || '3' }}
+      COLLECT_PUBLICATION_START: '2021-01-01'
+      COLLECT_BACKFILL_MONTHS: ${{ inputs.full_backfill && '120' || '3' }}
       COLLECT_VERIFY_LIMIT: ${{ inputs.full_backfill && '300' || '150' }}
       OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
     steps:

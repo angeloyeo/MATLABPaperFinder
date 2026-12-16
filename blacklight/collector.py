@@ -165,6 +165,22 @@ def balanced_candidates(candidates, attempts, limit):
     return selected
 
 
+def publication_start(now):
+    configured = os.environ.get('COLLECT_PUBLICATION_START')
+    if configured:
+        start = date.fromisoformat(configured)
+    elif 'COLLECT_LOOKBACK_DAYS' in os.environ:
+        days = int(os.environ['COLLECT_LOOKBACK_DAYS'])
+        if not 1 <= days <= 3650:
+            raise ValueError('COLLECT_LOOKBACK_DAYS must be 1–3650.')
+        start = (now - timedelta(days=days)).date()
+    else:
+        start = date(2021, 1, 1)
+    if start > now.date():
+        raise ValueError('Collection start must not be after today.')
+    return start.isoformat()
+
+
 def collect(engine, now=None, countries_override=None):
     now = now or utcnow()
     countries = set(countries_override or os.environ.get('COLLECT_COUNTRIES', DEFAULT_COUNTRIES).split(','))
@@ -172,10 +188,7 @@ def collect(engine, now=None, countries_override=None):
     if any(c not in COUNTRIES for c in countries):
         raise ValueError('COLLECT_COUNTRIES must use ISO 3166-1 alpha-2 country codes.')
     countries = [country for country in countries if country in SEARCH_COUNTRIES]
-    days = int(os.environ.get('COLLECT_LOOKBACK_DAYS', '730'))
-    if not 1 <= days <= 3650:
-        raise ValueError('COLLECT_LOOKBACK_DAYS must be 1–3650.')
-    start = (now - timedelta(days=days)).date().isoformat()
+    start = publication_start(now)
     max_pages = int(os.environ.get('COLLECT_MAX_PAGES', '2'))
     verify_limit = int(os.environ.get('COLLECT_VERIFY_LIMIT', '150'))
     if not 1 <= max_pages <= 10 or not 1 <= verify_limit <= 1000:
@@ -188,9 +201,12 @@ def collect(engine, now=None, countries_override=None):
     print('Collecting papers for ' + ', '.join(countries) + '; existing verified papers: ' + str(len(archived)), flush=True)
     candidates, errors, searches, search_errors = {}, [], [], []
     window_count = int(os.environ.get('COLLECT_BACKFILL_MONTHS', '3'))
-    if not 1 <= window_count <= 24:
-        raise ValueError('COLLECT_BACKFILL_MONTHS must be 1-24.')
-    windows, next_cursor = publication_windows(start, now.date().isoformat(), int(get_state(engine, 'backfill_cursor', 0)), window_count)
+    if not 1 <= window_count <= 120:
+        raise ValueError('COLLECT_BACKFILL_MONTHS must be 1-120.')
+    previous_start = get_state(engine, 'backfill_publication_start',
+                               get_state(engine, 'collection', {}).get('publication_start'))
+    cursor = int(get_state(engine, 'backfill_cursor', 0)) if previous_start == start else 0
+    windows, next_cursor = publication_windows(start, now.date().isoformat(), cursor, window_count)
     def search_part(job):
         window_start, window_end, country, term = job
         candidates, searches, search_errors = {}, [], []
@@ -256,6 +272,7 @@ def collect(engine, now=None, countries_override=None):
                   warnings=search_errors)
     report['contacts_refreshed'] = contacts_refreshed
     if searches:
+        set_state(engine, 'backfill_publication_start', start)
         set_state(engine, 'backfill_cursor', next_cursor)
         set_state(engine, 'latest_dois', [r['doi'].lower() for r in confirmed])
         set_state(engine, 'verification_attempts', attempts)

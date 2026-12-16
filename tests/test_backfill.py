@@ -12,6 +12,30 @@ from blacklight.taxonomy import FIELDS
 
 
 class BackfillTests(unittest.TestCase):
+    def test_fixed_start_and_expanded_monthly_window(self):
+        from datetime import datetime, timezone
+        from blacklight.collector import publication_start
+        with patch.dict(os.environ, {'COLLECT_PUBLICATION_START': '2021-01-01'}):
+            self.assertEqual(publication_start(datetime(2026, 12, 16, tzinfo=timezone.utc)), '2021-01-01')
+        windows, _ = publication_windows('2021-01-01', '2026-12-16', 0, 120)
+        self.assertEqual(sorted(windows)[0], ('2021-01-01', '2021-01-31'))
+        self.assertEqual(len(windows), 72)
+
+    def test_expanded_start_resets_old_backfill_cursor(self):
+        from datetime import datetime, timezone
+        from blacklight.collector import collect
+        from blacklight.snapshot import SnapshotStore
+        state = {'backfill_cursor': 12, 'backfill_publication_start': '2024-12-16'}
+        with tempfile.TemporaryDirectory() as temp, \
+             patch.dict(os.environ, {'COLLECT_CACHE_DIR': temp, 'COLLECT_PUBLICATION_START': '2021-01-01'}), \
+             patch('blacklight.collector.legacy.request', return_value={'body': '{"results": []}'}), \
+             patch('blacklight.collector.legacy.epmc_lookup', return_value=({}, [])), \
+             patch('blacklight.collector.refresh_contacts', return_value=0):
+            store = SnapshotStore([], state)
+            report = collect(store, datetime(2026, 12, 16, tzinfo=timezone.utc), ['US'])
+        self.assertEqual(report['searched_windows'][1], ('2021-01-01', '2021-01-31'))
+        self.assertEqual(store.state['backfill_publication_start'], '2021-01-01')
+
     def test_partial_search_failure_preserves_successful_collection(self):
         from datetime import datetime, timezone
         from blacklight.collector import collect
@@ -19,7 +43,7 @@ class BackfillTests(unittest.TestCase):
         def request(url, **kwargs):
             return {'error': 'unavailable'} if 'countries%3Ade' in url else {'body': '{"results": []}'}
         with tempfile.TemporaryDirectory() as temp, \
-             patch.dict(os.environ, {'COLLECT_CACHE_DIR': temp, 'COLLECT_LOOKBACK_DAYS': '1', 'COLLECT_MAX_PAGES': '1'}), \
+             patch.dict(os.environ, {'COLLECT_CACHE_DIR': temp, 'COLLECT_LOOKBACK_DAYS': '1', 'COLLECT_PUBLICATION_START': '2026-12-15', 'COLLECT_MAX_PAGES': '1'}), \
              patch('blacklight.collector.legacy.request', side_effect=request), \
              patch('blacklight.collector.legacy.epmc_lookup', return_value=({}, [])), \
              patch('blacklight.collector.refresh_contacts', return_value=0):
