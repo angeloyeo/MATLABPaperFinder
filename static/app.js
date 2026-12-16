@@ -2,7 +2,7 @@ const $ = id => document.getElementById(id);
 const esc = value => String(value || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function safeUrl(value) { try { const u = new URL(value); return ['https:', 'http:'].includes(u.protocol) ? u.href : ''; } catch { return ''; } }
 const csrf = document.querySelector('meta[name=csrf-token]').content;
-let meta, page = 1, view = 'all', countries = new Set(), total = 0, alertFilters, searchVersion = 0, pageSize = 6, debounce, toastTimer;
+let meta, page = 1, view = 'all', countries = new Set(), total = 0, searchVersion = 0, pageSize = 6, debounce, toastTimer;
 let archivePromise;
 async function archive() {
   if(!archivePromise) archivePromise=fetch('data/papers.json').then(async response=>{
@@ -47,8 +47,7 @@ async function api(path, body) {
     const page=body.page || 1;
     return {total:rows.length,page,page_size:6,papers:rows.slice((page-1)*6,page*6)};
   }
-  if(path==='api/alerts/preview') return {total:rows.length,papers:rows.slice(0,5)};
-  throw new Error('Email alerts are planned for a later release.');
+  throw new Error('This feature is not available.');
 }
 function exportCsv(rows) {
   const columns=['doi','title','publication_date','journal','countries','universities','authors','fields','products','corresponding_contacts','quotes','evidence_urls','checked_date'];
@@ -98,7 +97,7 @@ function summary(f) {
   if(f.rolling_days) values.push(`Rolling publication window: last ${f.rolling_days} days`);
   if(f.first) values.push('First author in selected countries');
   if(f.corresponding) values.push('Corresponding author in selected countries');
-  values.push(f.view==='latest' ? 'New in last collection (email: new discoveries since the last digest)' : 'All verified papers (email: new discoveries since the last digest)');
+  values.push(f.view==='latest' ? 'New in last collection' : 'All verified papers');
   return values.join(' · ');
 }
 function updateCountries() {
@@ -214,29 +213,13 @@ async function init() {
     } catch(error) {toast(error.message);} finally {$('export').disabled=false;}
 
   });
-  $('open-alerts').addEventListener('click',()=>{
-    if(!meta.alerts_available) return;
-    alertFilters=filters(); $('saved-filter-summary').textContent=summary(alertFilters); $('preview-results').textContent='See which papers currently match your saved filters.';
-    $('alert-status').textContent=meta.alerts_available?'':'Email alerts are not available yet. You can preview this view while delivery is being connected.';
-    $('subscribe').disabled=!meta.alerts_available; $('alert-dialog').showModal();
-  });
-  for(const id of ['close-alerts','cancel-alerts']) $(id).addEventListener('click',()=>$('alert-dialog').close());
-  $('cadence').addEventListener('change',()=>$('custom-days-label').hidden=$('cadence').value!=='custom');
-  $('preview-alert').addEventListener('click',async()=>{
-    $('preview-alert').disabled=true;
-    try {const result=await api('api/alerts/preview',{filters:alertFilters}); $('preview-results').innerHTML=`${result.total} papers currently match. Digests include only newly verified matches.<ul>${result.papers.map(p=>`<li>${esc(p.title)}</li>`).join('')}</ul>`;} catch(error){$('preview-results').textContent=error.message;} finally {$('preview-alert').disabled=false;}
-  });
-  $('alert-form').addEventListener('submit',async event=>{
-    event.preventDefault(); $('subscribe').disabled=true;
-    try {const result=await api('api/alerts',{email:$('email').value,consent:$('consent').checked,filters:alertFilters,schedule:{cadence:$('cadence').value,days:Number($('custom-days').value),timezone:$('timezone').value,time:$('delivery-time').value}}); $('alert-status').textContent=result.message; $('alert-form').reset();} catch(error){$('alert-status').textContent=error.message;} finally {$('subscribe').disabled=!meta.alerts_available;}
-  });
   $('hero-search').addEventListener('submit', event=>{
     event.preventDefault();
     $('query').value=$('hero-query').value;
     page=1; clearTimeout(debounce); search();
     $('research').scrollIntoView({behavior:'smooth',block:'start'});
   });
-  document.querySelectorAll('[data-action]').forEach(button=>button.addEventListener('click',()=>$(button.dataset.action==='export'?'export':'open-alerts').click()));
+  document.querySelectorAll('[data-action]').forEach(button=>button.addEventListener('click',()=>$('export').click()));
   await search();
 }
 init().catch(error=>{$('result-count').textContent='Research is temporarily unavailable'; $('search-error').textContent=error.message; $('search-error').hidden=false;});

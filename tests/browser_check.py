@@ -30,7 +30,10 @@ with sync_playwright() as p:
     page.wait_for_function("() => !document.getElementById('search-error').hidden")
     assert 'MM/DD/YYYY' in page.locator('#search-error').inner_text()
     page.locator('#reset').click()
-    assert page.locator('#open-alerts').is_disabled()
+    assert page.locator('#rss-updates').is_disabled()
+    assert page.locator('.header-help a').first.get_attribute('href')=='mailto:angeloyeo@gmail.com'
+    assert page.locator('#alert-dialog').count()==0
+    assert 'Email updates' not in page.locator('body').inner_text()
     dataset=page.evaluate('async () => await archive()')
     page.locator('#country-summary').click()
     page.locator('#country-options input[value=US]').check()

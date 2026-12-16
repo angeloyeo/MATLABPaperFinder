@@ -13,7 +13,7 @@ Website: https://angeloyeo.github.io/MATLABPaperFinder/
 - Export the current view as CSV or share its URL.
 - Last published collection time and new-in-last-collection view.
 
-Email subscriptions are deferred. The initial GitHub snapshot contains 54 verified papers from the existing PFinder archive. Country coverage depends on successful public full-text verification and is not guaranteed to be evenly distributed.
+RSS updates are planned for a future release. The initial GitHub snapshot contains 54 verified papers from the existing PFinder archive. Country coverage depends on successful public full-text verification and is not guaranteed to be evenly distributed.
 
 ## Enable GitHub Pages
 
