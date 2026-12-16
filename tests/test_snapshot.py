@@ -9,6 +9,13 @@ from tools.build_pages import build
 
 
 class SnapshotTests(unittest.TestCase):
+    def test_embedded_line_breaks_match_git_line_endings(self):
+        row = dict(self.rows[0], quotes=self.rows[0]['quotes'] + '\r\nSecond paragraph\rThird paragraph')
+        self.assertNotIn(b'\r', encode([row]))
+        write(self.directory, [row], self.state)
+        rows, state = read(self.directory)
+        self.assertIn('\nSecond paragraph\nThird paragraph', rows[0]['quotes'])
+
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.directory = Path(self.temp.name)

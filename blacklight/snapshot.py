@@ -24,7 +24,7 @@ def encode(rows):
         values = {key: row.get(key, '') for key in COLUMNS}
         values.update({key: json.dumps(row.get(key, []), ensure_ascii=False, separators=(',', ':')) for key in LISTS})
         writer.writerow(values)
-    return output.getvalue().encode('utf-8')
+    return output.getvalue().replace('\r\n', '\n').replace('\r', '\n').encode('utf-8')
 
 
 def read(directory=ROOT):
