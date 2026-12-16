@@ -34,6 +34,7 @@ function matching(rows, f, today=new Date()) {
   const result=rows.filter(row=>{
     if(selected.size && !row.countries.some(code=>selected.has(code))) return false;
     if(f.topic && !row.fields.includes(f.topic)) return false;
+    if(f.product && !(row.products || []).includes(f.product)) return false;
     if(f.account && !row.universities.includes(f.account)) return false;
     if((from && row.publication_date<from) || (to && row.publication_date>to)) return false;
     const roleCountries=selected.size?selected:new Set(row.countries);
@@ -98,10 +99,11 @@ function formatDate(value) {
   return new Intl.DateTimeFormat('en-US',{dateStyle:'long',timeZone:'UTC'}).format(new Date(value+'T00:00:00Z'));
 }
 
-function filters() { return {query:$('query').value, countries:[...countries].sort(), account:$('account').value, topic:$('topic').value, from:dateToIso('from'), to:dateToIso('to'), rolling_days:Number($('rolling-days').value), first:$('first').checked, corresponding:$('corresponding').checked, sort:$('sort').value, view}; }
+function filters() { return {query:$('query').value, countries:[...countries].sort(), account:$('account').value, topic:$('topic').value, product:$('product').value, from:dateToIso('from'), to:dateToIso('to'), rolling_days:Number($('rolling-days').value), first:$('first').checked, corresponding:$('corresponding').checked, sort:$('sort').value, view}; }
 function countryName(code) { return meta.countries.find(c=>c.code===code)?.name || code; }
 function summary(f) {
   const values = [f.countries.length ? f.countries.map(countryName).join(', ') : 'All countries in the list', f.topic || 'All application areas'];
+  if(f.product) values.push(f.product);
   if(f.account) values.push(f.account);
   if(f.query) values.push(`Search: ${f.query}`);
   if(f.from || f.to) values.push(`Publication dates: ${f.from || 'any'} to ${f.to || 'any'}`);
@@ -166,7 +168,7 @@ function setView(value) {
   document.querySelectorAll('.tab').forEach(button=>{button.classList.toggle('active',button.dataset.view===view); button.setAttribute('aria-selected',String(button.dataset.view===view));});
 }
 function restore(f) {
-  for(const id of ['query','account','topic','sort']) $(id).value=typeof f[id]==='string'?f[id]:(id==='sort'?'date_desc':'');
+  for(const id of ['query','account','topic','product','sort']) $(id).value=typeof f[id]==='string'?f[id]:(id==='sort'?'date_desc':'');
   for(const id of ['from','to']) {$(id).value=dateToInput(f[id]); $(id).setCustomValidity('');}
   for(const id of ['first','corresponding']) $(id).checked=f[id]===true;
   $('rolling-days').value=String(f.rolling_days || 0);
@@ -198,7 +200,7 @@ async function init() {
   $('country-search').addEventListener('input',()=>{const text=$('country-search').value.toLowerCase(); $('country-options').querySelectorAll('label').forEach(label=>label.hidden=!label.textContent.toLowerCase().includes(text) && !label.querySelector('input').value.toLowerCase().includes(text));});
   $('clear-countries').addEventListener('click',()=>{countries.clear(); $('country-options').querySelectorAll('input').forEach(input=>input.checked=false); updateCountries(); changed();});
   document.querySelectorAll('.tab').forEach(button=>{button.addEventListener('click',()=>{setView(button.dataset.view); changed();}); button.addEventListener('keydown',event=>{if(['ArrowLeft','ArrowRight'].includes(event.key)){event.preventDefault(); setView(view==='all'?'recent':'all'); document.querySelector(`.tab[data-view=${view}]`).focus(); changed();}});});
-  for(const id of ['query','account','topic','from','to','sort','rolling-days','first','corresponding']) $(id).addEventListener(id==='query'?'input':'change',changed);
+  for(const id of ['query','account','topic','product','from','to','sort','rolling-days','first','corresponding']) $(id).addEventListener(id==='query'?'input':'change',changed);
   $('reset').addEventListener('click',()=>{restore({sort:'date_desc'}); $('country-options').querySelectorAll('input').forEach(input=>input.checked=false); updateCountries(); changed();});
   $('previous').addEventListener('click',()=>{page--; search();});
   $('next').addEventListener('click',()=>{page++; search();});

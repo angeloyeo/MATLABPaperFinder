@@ -7,7 +7,7 @@ PFinder is a searchable archive of academic papers that explicitly mention MATLA
 ## Features
 
 - Search titles, authors, universities, and software usage passages.
-- Filter by university affiliation country, application area, publication date, and author role.
+- Filter by product (MATLAB or Simulink), university affiliation country, application area, publication date, and author role.
 - Explore papers from China, France, Germany, Italy, Japan, South Korea, Spain, the United Kingdom, and the United States.
 - Read usage quotations and follow links to the original sources.
 - View corresponding-author contact information when publicly verified.

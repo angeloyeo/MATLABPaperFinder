@@ -22,6 +22,9 @@ def validate_filters(data):
     topic = normalize_topic(data.get('topic', ''))
     if topic not in ['', *FIELDS]:
         raise ValueError('Choose a supported application area.')
+    product = data.get('product', '')
+    if product not in ['', 'MATLAB', 'Simulink']:
+        raise ValueError('Choose a supported product.')
     start, end = data.get('from', ''), data.get('to', '')
     for value in (start, end):
         if not isinstance(value, str):
@@ -43,7 +46,7 @@ def validate_filters(data):
     if sort not in ['date_desc', 'date_asc', 'seen_desc', 'title']:
         raise ValueError('Choose a supported sort order.')
     return dict(countries=sorted(set(countries)), query=query.strip(), account=account,
-                topic=topic, product='', **{'from': start, 'to': end},
+                topic=topic, product=product, **{'from': start, 'to': end},
                 rolling_days=days, first=first, corresponding=corresponding, view=view, sort=sort)
 
 
@@ -59,6 +62,8 @@ def matching(rows, filters, today=None):
         if selected and not selected.intersection(row.get('countries', [])):
             continue
         if normalize_topic(filters['topic']) and normalize_topic(filters['topic']) not in row.get('fields', []):
+            continue
+        if filters.get('product') and filters['product'] not in row.get('products', []):
             continue
         if filters['account'] and filters['account'] not in row.get('universities', []):
             continue

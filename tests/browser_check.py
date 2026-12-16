@@ -43,6 +43,26 @@ with sync_playwright() as p:
     assert page.locator('#alert-dialog').count()==0
     assert 'Email updates' not in page.locator('body').inner_text()
     dataset=page.evaluate('async () => await archive()')
+    assert page.locator('#product option').all_text_contents()==['All products','MATLAB','Simulink']
+    for product in ['MATLAB','Simulink']:
+        page.locator('#product').select_option(product)
+        expected_product=sum(product in row['products'] for row in dataset['papers'])
+        page.wait_for_function("expected => document.getElementById('result-count').textContent.startsWith(Number(expected).toLocaleString()+' ')", arg=expected_product)
+        page.wait_for_function("product => JSON.parse(sessionStorage.getItem('pfinder-filters') || '{}').product===product", arg=product)
+    page.reload(wait_until='networkidle')
+    page.locator('.paper').first.wait_for()
+    assert page.locator('#product').input_value()=='Simulink'
+    with page.expect_download() as product_download:
+        page.locator('#export').click()
+    import csv
+    with Path(product_download.value.path()).open(encoding='utf-8-sig', newline='') as stream:
+        exported=list(csv.DictReader(stream))
+    assert len(exported)==expected_product
+    assert all('Simulink' in row['products'].split('; ') for row in exported)
+    page.locator('#reset').click()
+    page.wait_for_function("() => JSON.parse(sessionStorage.getItem('pfinder-filters') || '{}').product===''")
+    assert page.locator('#product').input_value()==''
+
     assert page.locator('[data-view=recent]').inner_text()=='Last 3 months'
     boundaries=page.evaluate('''() => {
       const sample={doi:'sample',countries:[],fields:[],universities:[],authors:[],first_author_countries:[],corresponding_author_countries:[]};
