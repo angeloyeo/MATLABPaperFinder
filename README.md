@@ -6,7 +6,7 @@ Website: https://angeloyeo.github.io/MATLABPaperFinder/
 
 ## Search features
 
-- University affiliation countries: United States, China, Japan and South Korea.
+- University affiliation countries: China, France, Germany, Italy, Japan, South Korea, Spain, United Kingdom and United States.
 - Sixteen application areas, publication periods, university and author-role filters.
 - Search titles, authors, institutions and verified usage passages.
 - Public source links and corresponding-author names/emails when verifiable.
@@ -62,3 +62,5 @@ Open http://localhost:8080/. `data/papers.csv` uses JSON within list-valued CSV 
 For a collection-only experiment, run `python -m blacklight.refresh_csv`. This updates local snapshot files on success but does not commit or publish them.
 
 Optional Playwright checks are in `tests/browser_check.py`; Playwright is not a runtime dependency.
+
+For a broader manual collection, enable **Search every month in the two-year window** in Actions. This searches all monthly slices and verifies up to 300 candidates; public full-text access and page limits still make coverage partial.

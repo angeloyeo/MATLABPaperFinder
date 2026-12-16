@@ -3,7 +3,10 @@ from datetime import date, timedelta
 import pycountry
 
 COUNTRIES = {c.alpha_2: c.name for c in pycountry.countries}
-SEARCH_COUNTRIES = {'US': 'United States', 'CN': 'China', 'JP': 'Japan', 'KR': 'South Korea'}
+SEARCH_COUNTRIES = dict(sorted({'US': 'United States', 'CN': 'China', 'JP': 'Japan',
+                               'KR': 'South Korea', 'DE': 'Germany', 'FR': 'France',
+                               'IT': 'Italy', 'ES': 'Spain', 'GB': 'United Kingdom'}.items(),
+                              key=lambda item: item[1]))
 from .taxonomy import FIELDS, normalize_topic
 
 

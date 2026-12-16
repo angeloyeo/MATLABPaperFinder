@@ -187,7 +187,7 @@ async function init() {
     $('search-time-note').textContent='Initial archive. A scheduled literature search has not completed yet.';
   }
   $('archive-date-coverage').textContent=meta.archive_publication_start?'Verified archive dates: '+formatDate(meta.archive_publication_start)+' to '+formatDate(meta.archive_publication_end):'';
-  $('coverage-note').textContent='Search countries: United States, China, Japan and South Korea. Verified archive coverage: '+(meta.coverage.map(countryName).join(', ') || 'awaiting collection')+'.';
+  $('coverage-note').textContent='Search countries: '+meta.countries.map(c=>c.name).join(', ')+'. Verified archive coverage: '+(meta.coverage.map(countryName).join(', ') || 'awaiting collection')+'.';
   $('topic').innerHTML += meta.fields.map(v=>`<option>${esc(v)}</option>`).join('');
   $('account').innerHTML += meta.universities.map(v=>`<option>${esc(v)}</option>`).join('');
   let restored={}; try {restored=JSON.parse(new URLSearchParams(location.search).get('filters') || '{}'); if(!restored || typeof restored!=='object' || Array.isArray(restored)) restored={};} catch {}

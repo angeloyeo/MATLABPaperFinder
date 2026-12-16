@@ -14,7 +14,7 @@ with sync_playwright() as p:
     page.goto(os.environ.get('TEST_BASE_URL', 'http://127.0.0.1:8096/_site/'), wait_until='networkidle')
     page.locator('.paper').first.wait_for()
     assert page.locator('html').get_attribute('lang')=='en'
-    assert page.locator('.country-option').count()==4
+    assert page.locator('.country-option').count()==9
     assert page.locator('#topic option').count()==17
     options=page.locator('#topic option').all_text_contents()[1:]
     assert options==sorted(options, key=str.casefold)
@@ -35,6 +35,7 @@ with sync_playwright() as p:
     assert page.locator('#alert-dialog').count()==0
     assert 'Email updates' not in page.locator('body').inner_text()
     dataset=page.evaluate('async () => await archive()')
+    assert {c['code'] for c in dataset['metadata']['countries']}=={'US','CN','JP','KR','DE','FR','IT','ES','GB'}
     page.locator('#country-summary').click()
     page.locator('#country-options input[value=US]').check()
     page.locator('#country-summary').click()
@@ -65,4 +66,4 @@ with sync_playwright() as p:
     page.screenshot(path=str(artifacts/'mobile.png'), full_page=True)
     assert not errors, errors
     browser.close()
-    print('Static subpath assets, four countries, sixteen areas, hero search, CSV, URL restore and mobile: PASS')
+    print('Static subpath assets, nine countries, sixteen areas, hero search, CSV, URL restore and mobile: PASS')

@@ -12,6 +12,21 @@ from blacklight.taxonomy import FIELDS
 
 
 class BackfillTests(unittest.TestCase):
+    def test_full_backfill_covers_every_day(self):
+        from datetime import date, timedelta
+        windows, _ = publication_windows('2024-12-16', '2026-12-16', 3, 24)
+        ordered = sorted(windows)
+        self.assertEqual(ordered[0][0], '2024-12-16')
+        self.assertEqual(ordered[-1][1], '2026-12-16')
+        for previous, following in zip(ordered, ordered[1:]):
+            self.assertEqual(date.fromisoformat(previous[1]) + timedelta(days=1), date.fromisoformat(following[0]))
+
+    def test_candidate_limit_is_shared_across_months(self):
+        papers = [dict(doi=str(i), publication_date=day, authorships=[{'institutions': [{'type': 'education', 'country_code': 'DE'}]}], area=area) for i, (day, area) in enumerate([('2024-12-20', 'Aerospace & Defense'), ('2024-12-21', 'Other'), ('2025-06-20', 'Other')])]
+        with patch('blacklight.collector.legacy.classify', side_effect=lambda p: [p['area']]):
+            selected = balanced_candidates(papers, {}, 2)
+        self.assertIn(papers[2], selected)
+
     def test_month_windows_rotate_and_clip(self):
         windows, cursor = publication_windows('2024-12-16', '2026-12-16')
         self.assertEqual(windows, [('2026-11-16', '2026-12-16'), ('2024-12-16', '2024-12-31'), ('2025-01-01', '2025-01-31'), ('2025-02-01', '2025-02-28')])

@@ -13,7 +13,7 @@ from .contacts import html_contacts, unique, xml_contacts
 from .filters import COUNTRIES, SEARCH_COUNTRIES
 from .store import get_state, load_papers, save_papers, set_state, timestamp, utcnow
 
-DEFAULT_COUNTRIES = 'US,CN,JP,KR'
+DEFAULT_COUNTRIES = ','.join(SEARCH_COUNTRIES)
 PUBLISHERS = ('pmc.ncbi.nlm.nih.gov', 'www.ncbi.nlm.nih.gov', 'www.nature.com',
               'www.frontiersin.org', 'link.springer.com', 'www.mdpi.com',
               'onlinelibrary.wiley.com', 'journals.plos.org', 'www.sciencedirect.com',
@@ -140,13 +140,22 @@ def balanced_candidates(candidates, attempts, limit):
         groups.setdefault((paper.get('publication_date', '')[:7], area, country), []).append(paper)
     for group in groups.values():
         group.sort(key=lambda paper: (attempts.get(paper['doi'].lower(), ''), paper.get('publication_date', ''), paper['doi']))
+    # Interleave areas inside each month/country, then interleave those buckets.
+    # A broad run must not spend its entire limit on the earliest month.
+    buckets = {}
+    for month, area, country in sorted(groups):
+        buckets.setdefault((month, country), []).append(groups[(month, area, country)])
+    queues = []
+    for area_groups in buckets.values():
+        queues.append([group[index] for index in range(max(map(len, area_groups)))
+                       for group in area_groups if index < len(group)])
     selected = []
     index = 0
     while len(selected) < limit:
         added = False
-        for key in sorted(groups):
-            if index < len(groups[key]):
-                selected.append(groups[key][index])
+        for queue in queues:
+            if index < len(queue):
+                selected.append(queue[index])
                 added = True
                 if len(selected) == limit:
                     break
