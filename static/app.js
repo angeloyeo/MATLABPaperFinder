@@ -173,7 +173,6 @@ function restore(f) {
 async function init() {
   meta=await api('api/metadata');
   $('total-stat').textContent=meta.total.toLocaleString();
-  $('country-stat').textContent=meta.coverage.filter(c=>meta.countries.some(item=>item.code===c)).length;
   const completed=meta.collection.completed_at;
   $('collection-status').textContent=completed?'Last literature search':'Archive verification date';
   if(completed) {
