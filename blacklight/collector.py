@@ -189,6 +189,9 @@ def collect(engine, now=None, countries_override=None):
         raise ValueError('COLLECT_COUNTRIES must use ISO 3166-1 alpha-2 country codes.')
     countries = [country for country in countries if country in SEARCH_COUNTRIES]
     start = publication_start(now)
+    end = os.environ.get('COLLECT_PUBLICATION_END', now.date().isoformat())
+    if not date.fromisoformat(start) <= date.fromisoformat(end) <= now.date():
+        raise ValueError('Collection end must be between its start and today.')
     max_pages = int(os.environ.get('COLLECT_MAX_PAGES', '2'))
     verify_limit = int(os.environ.get('COLLECT_VERIFY_LIMIT', '150'))
     if not 1 <= max_pages <= 10 or not 1 <= verify_limit <= 1000:
@@ -206,7 +209,7 @@ def collect(engine, now=None, countries_override=None):
     previous_start = get_state(engine, 'backfill_publication_start',
                                get_state(engine, 'collection', {}).get('publication_start'))
     cursor = int(get_state(engine, 'backfill_cursor', 0)) if previous_start == start else 0
-    windows, next_cursor = publication_windows(start, now.date().isoformat(), cursor, window_count)
+    windows, next_cursor = publication_windows(start, end, cursor, window_count)
     def search_part(job):
         window_start, window_end, country, term = job
         candidates, searches, search_errors = {}, [], []
@@ -228,7 +231,7 @@ def collect(engine, now=None, countries_override=None):
                 search_errors.append(f'{window_start}/{country}/{term}: invalid API response')
                 break
             results = payload['results']
-            searches.append({'country': country, 'product': term, 'page': page, 'returned': len(results), 'total': payload.get('meta', {}).get('count', 0)})
+            searches.append({'country': country, 'product': term, 'page': page, 'returned': len(results), 'total': payload.get('meta', {}).get('count', 0), 'publication_start': window_start, 'publication_end': window_end})
             for p in results:
                 if p.get('doi') and educational_countries(p) and p['doi'].lower() not in known:
                     candidates[p['doi'].lower()] = p
@@ -236,8 +239,9 @@ def collect(engine, now=None, countries_override=None):
                 break
         return candidates, searches, search_errors
 
+    query_countries = ['|'.join(countries)] if os.environ.get('COLLECT_GROUP_COUNTRIES') == '1' else countries
     jobs = [(low, high, country, term) for low, high in windows
-            for country in countries for term in ['MATLAB', 'Simulink']]
+            for country in query_countries for term in ['MATLAB', 'Simulink']]
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
         for found, completed, failed in pool.map(search_part, jobs):
             candidates.update(found)
@@ -251,9 +255,12 @@ def collect(engine, now=None, countries_override=None):
     if epmc_errors:
         errors.append('Europe PMC metadata lookup partially failed')
     confirmed = []
-    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+    workers = int(os.environ.get('COLLECT_VERIFY_WORKERS', '4'))
+    if not 1 <= workers <= 16:
+        raise ValueError('COLLECT_VERIFY_WORKERS must be 1-16.')
+    with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
         futures = {pool.submit(verify, p, metadata.get(p['doi'].split('doi.org/')[-1].lower(), {})): p for p in selected}
-        for future in concurrent.futures.as_completed(futures):
+        for completed, future in enumerate(concurrent.futures.as_completed(futures), 1):
             p = futures[future]
             attempts[p['doi'].lower()] = timestamp(now)
             try:
@@ -262,14 +269,17 @@ def collect(engine, now=None, countries_override=None):
                     confirmed.append(row)
             except Exception:
                 errors.append('Full-text verification failed for a candidate')
+            if completed % 25 == 0:
+                print(f'Verified {completed}/{len(selected)} candidates; confirmed: {len(confirmed)}', flush=True)
     added = save_papers(engine, confirmed, now)
-    contacts_refreshed = refresh_contacts(engine, archived, now)
+    contacts_refreshed = refresh_contacts(engine, archived, now) if os.environ.get('COLLECT_REFRESH_CONTACTS', '1') == '1' else 0
     report = dict(completed_at=timestamp(now), countries=countries, searches=len(searches),
                   candidates=len(candidates), verified=len(selected), new=added, errors=errors,
-                  publication_start=start, publication_end=now.date().isoformat(),
+                  publication_start=start, publication_end=end,
                   max_pages=max_pages, verification_limit=verify_limit, searched_windows=windows,
                   backfill_next_cursor=next_cursor, coverage_complete=False,
                   warnings=search_errors)
+    report['successful_windows'] = sorted({(search['publication_start'], search['publication_end']) for search in searches})
     report['contacts_refreshed'] = contacts_refreshed
     if searches:
         set_state(engine, 'backfill_publication_start', start)
