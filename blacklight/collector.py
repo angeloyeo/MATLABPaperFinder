@@ -186,7 +186,7 @@ def collect(engine, now=None, countries_override=None):
     archived = load_papers(engine)
     known = {r['doi'].lower() for r in archived}
     print('Collecting papers for ' + ', '.join(countries) + '; existing verified papers: ' + str(len(archived)), flush=True)
-    candidates, errors, searches = {}, [], []
+    candidates, errors, searches, search_errors = {}, [], [], []
     window_count = int(os.environ.get('COLLECT_BACKFILL_MONTHS', '3'))
     if not 1 <= window_count <= 24:
         raise ValueError('COLLECT_BACKFILL_MONTHS must be 1-24.')
@@ -202,14 +202,14 @@ def collect(engine, now=None, countries_override=None):
                     print(f'Searching {window_start} to {window_end} / {country} / {term} / page {page}', flush=True)
                     result = legacy.request('https://api.openalex.org/works?' + urlencode(params), cache=False)
                     if result.get('error'):
-                        errors.append(f'{country}/{term}: search failed')
+                        search_errors.append(f'{window_start}/{country}/{term}: search failed')
                         break
                     try:
                         payload = json.loads(result['body'])
                         if 'results' not in payload:
                             raise ValueError('Missing results')
                     except (ValueError, TypeError):
-                        errors.append(f'{country}/{term}: invalid API response')
+                        search_errors.append(f'{window_start}/{country}/{term}: invalid API response')
                         break
                     results = payload['results']
                     searches.append({'country': country, 'product': term, 'page': page, 'returned': len(results), 'total': payload.get('meta', {}).get('count', 0)})
@@ -243,7 +243,8 @@ def collect(engine, now=None, countries_override=None):
                   candidates=len(candidates), verified=len(selected), new=added, errors=errors,
                   publication_start=start, publication_end=now.date().isoformat(),
                   max_pages=max_pages, verification_limit=verify_limit, searched_windows=windows,
-                  backfill_next_cursor=next_cursor, coverage_complete=False)
+                  backfill_next_cursor=next_cursor, coverage_complete=False,
+                  warnings=search_errors)
     report['contacts_refreshed'] = contacts_refreshed
     if searches:
         set_state(engine, 'backfill_cursor', next_cursor)
