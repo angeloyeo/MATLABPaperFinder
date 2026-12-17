@@ -237,3 +237,5 @@ dialog::backdrop { background:#0006; }
 #rss-dialog::backdrop { background:rgba(0,0,0,.4); }
 #rss-dialog input { width:100%; box-sizing:border-box; margin:12px 0; padding:12px; }
 #rss-dialog .view-actions { flex-wrap:wrap; gap:8px; }
+
+img.brand-symbol { object-fit:contain; background:transparent; }
