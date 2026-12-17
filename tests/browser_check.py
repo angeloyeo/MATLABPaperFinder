@@ -17,6 +17,8 @@ with sync_playwright() as p:
     assert page.locator('#papers .paper').count()==page.locator('.paper').count()
     assert page.locator('#total-stat, #updated, #search-time-note').count()==0
     assert page.locator('#archive-date-coverage').inner_text().startswith('Verified papers published:')
+    assert page.locator('#last-refreshed').inner_text().startswith('Last refreshed:')
+    assert page.locator('#last-refreshed').inner_text().endswith('KST')
     assert '?v=' in page.locator('script[src]').first.get_attribute('src')
     assert page.locator('html').get_attribute('lang')=='en'
     assert page.locator('.country-option').count()==13

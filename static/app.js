@@ -173,6 +173,8 @@ async function init() {
     if(target) {event.preventDefault(); target.scrollIntoView({behavior:'smooth'});}
   }));
   meta=await api('api/metadata');
+  const completed=new Date(meta.collection?.completed_at || '');
+  $('last-refreshed').textContent=Number.isNaN(completed.getTime())?'Last refreshed: not available.':'Last refreshed: '+new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Seoul',year:'numeric',month:'long',day:'numeric',hour:'numeric',minute:'2-digit',hour12:true}).format(completed)+' KST';
   $('archive-date-coverage').textContent=meta.archive_publication_start?'Verified papers published: '+formatDate(meta.archive_publication_start)+' to '+formatDate(meta.archive_publication_end):'No verified publication dates available.';
   $('coverage-note').textContent='Search countries: '+meta.countries.map(c=>c.name).join(', ')+'. Verified archive coverage: '+(meta.coverage.map(countryName).join(', ') || 'awaiting collection')+'.';
   $('topic').innerHTML += meta.fields.map(v=>`<option>${esc(v)}</option>`).join('');
@@ -218,6 +220,7 @@ async function init() {
 }
 init().catch(error=>{
   $('archive-date-coverage').textContent='Publication dates could not be loaded.';
+  $('last-refreshed').textContent='Last refresh time could not be loaded.';
   $('result-count').textContent='Research is temporarily unavailable';
   $('search-error').textContent=error.message; $('search-error').hidden=false;
 });
