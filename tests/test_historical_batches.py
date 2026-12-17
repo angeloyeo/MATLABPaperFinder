@@ -22,7 +22,7 @@ class HistoricalBatchTests(unittest.TestCase):
             self.assertEqual(date.fromisoformat(previous['end']) + timedelta(days=1), date.fromisoformat(following['start']))
 
     def test_quarters_cover_every_remaining_day(self):
-        batches = periods(date(2026, 12, 16))
+        batches = periods(date(2026, 12, 16), date(2021, 4, 1))
         self.assertEqual(len(batches), 23)
         self.assertEqual(batches[0]['start'], '2021-04-01')
         self.assertEqual(batches[-1]['end'], '2026-12-16')
