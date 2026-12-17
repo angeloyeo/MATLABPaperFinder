@@ -52,6 +52,8 @@ jobs:
           node-version: '22'
       - name: Test RSS and shared filters
         run: node --test rss/test/*.test.mjs
+      - name: Test daily refresh fallback
+        run: node --test scheduler/test/*.test.mjs
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'

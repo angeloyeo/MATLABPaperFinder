@@ -10,3 +10,5 @@ instance/
 .cache/
 rss/node_modules/
 rss/.wrangler/
+scheduler/node_modules/
+scheduler/.wrangler/
