@@ -110,9 +110,12 @@ jobs:
       - run: python tools/build_pages.py
       - uses: actions/upload-pages-artifact@v3
         with:
+          name: github-pages-${{ github.run_attempt }}
           path: _site
       - uses: actions/deploy-pages@v4
         id: deployment
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
       - run: python tools/verify_pages.py
       - name: Mark periods needing retry
         if: steps.merge.outputs.incomplete == 'true'
