@@ -4,8 +4,8 @@ on:
   push:
     branches: [main]
   schedule:
-    # Every day at 08:00 Asia/Seoul (23:00 UTC on the preceding day).
-    - cron: '0 23 * * *'
+    # Every day at 04:00 Asia/Seoul (19:00 UTC on the preceding day).
+    - cron: '0 19 * * *'
   workflow_dispatch:
     inputs:
       refresh_data:
