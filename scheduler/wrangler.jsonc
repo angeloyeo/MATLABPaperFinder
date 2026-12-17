@@ -5,5 +5,5 @@
   "compatibility_date":"2026-12-01",
   "workers_dev":true,
   "observability":{"enabled":true},
-  "triggers":{"crons":[]}
+  "triggers":{"crons":["0 19 * * *","15 19 * * *","30 19 * * *"]}
 }
