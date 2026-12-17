@@ -7,7 +7,7 @@ SEARCH_COUNTRIES = dict(sorted({'US': 'United States', 'CN': 'China', 'JP': 'Jap
                                'KR': 'South Korea', 'DE': 'Germany', 'FR': 'France',
                                'IT': 'Italy', 'ES': 'Spain', 'GB': 'United Kingdom',
                                'SG': 'Singapore', 'TH': 'Thailand', 'AU': 'Australia',
-                               'NZ': 'New Zealand'}.items(),
+                               'NZ': 'New Zealand', 'IN': 'India'}.items(),
                               key=lambda item: item[1]))
 from .taxonomy import FIELDS, normalize_topic
 

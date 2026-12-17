@@ -21,7 +21,7 @@ with sync_playwright() as p:
     assert page.locator('#last-refreshed').inner_text().endswith('KST')
     assert '?v=' in page.locator('script[src]').first.get_attribute('src')
     assert page.locator('html').get_attribute('lang')=='en'
-    assert page.locator('.country-option').count()==13
+    assert page.locator('.country-option').count()==14
     assert 'All countries in the list' in page.locator('#country-summary').inner_text()
     assert page.locator('#country-options small').count()==0
     assert 'not a complete list of papers' in page.locator('.source-note').inner_text()
@@ -131,4 +131,4 @@ with sync_playwright() as p:
     page.screenshot(path=str(artifacts/'mobile.png'), full_page=True)
     assert not errors, errors
     browser.close()
-    print('Static subpath assets, thirteen countries, sixteen areas, hero search, CSV, clean URL, tab filter restore and mobile: PASS')
+    print('Static subpath assets, fourteen countries, sixteen areas, hero search, CSV, clean URL, tab filter restore and mobile: PASS')
