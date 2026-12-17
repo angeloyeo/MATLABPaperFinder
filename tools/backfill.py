@@ -14,9 +14,11 @@ from blacklight.snapshot import SnapshotStore, read, write
 from blacklight.institutions import combine_countries
 
 
-def periods(end=None):
-    end = end or datetime.now(timezone.utc).date()
-    start = date(2021, 4, 1)
+def periods(end=None, start=None):
+    end = end or date.fromisoformat(os.environ.get('BACKFILL_END') or datetime.now(timezone.utc).date().isoformat())
+    start = start or date.fromisoformat(os.environ.get('BACKFILL_START') or '2021-04-01')
+    if start > end or start.day != 1 or start.month not in (1, 4, 7, 10):
+        raise ValueError('Backfill start must be a quarter boundary on or before the end date.')
     output = []
     while start <= end:
         next_start = date(start.year + (start.month == 10), (start.month + 2) % 12 + 1, 1)
@@ -103,6 +105,7 @@ if __name__ == '__main__':
         matrix = json.dumps({'include': periods()})
         print(matrix)
         output('matrix', matrix)
+        output('end', periods()[-1]['end'])
     elif command == 'collect':
         if not collect_period(sys.argv[2]):
             raise SystemExit(1)

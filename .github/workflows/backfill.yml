@@ -2,6 +2,17 @@ name: Collect remaining historical papers
 
 on:
   workflow_dispatch:
+    inputs:
+      countries:
+        description: 'Country codes separated by commas (empty means all supported countries)'
+        default: ''
+      start_date:
+        description: 'First quarter start date'
+        default: '2021-01-01'
+
+env:
+  BACKFILL_START: ${{ inputs.start_date || '2021-01-01' }}
+  COLLECT_COUNTRIES: ${{ inputs.countries || 'AU,CN,FR,DE,IT,JP,NZ,SG,KR,ES,TH,GB,US' }}
 
 concurrency:
   group: pfinder-pages
@@ -15,6 +26,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
+      end: ${{ steps.plan.outputs.end }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -92,6 +104,8 @@ jobs:
       - name: Merge and commit verified papers
         id: merge
         run: python tools/backfill.py merge _backfill-downloads
+        env:
+          BACKFILL_END: ${{ needs.plan.outputs.end }}
       - uses: actions/configure-pages@v5
       - run: python tools/build_pages.py
       - uses: actions/upload-pages-artifact@v3

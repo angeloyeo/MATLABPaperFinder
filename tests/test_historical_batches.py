@@ -13,6 +13,14 @@ from tools.backfill import merge, periods
 
 
 class HistoricalBatchTests(unittest.TestCase):
+    def test_new_countries_cover_all_quarters_since_january_2021(self):
+        batches = periods(date(2026, 12, 17), date(2021, 1, 1))
+        self.assertEqual(len(batches), 24)
+        self.assertEqual(batches[0]['start'], '2021-01-01')
+        self.assertEqual(batches[-1]['end'], '2026-12-17')
+        for previous, following in zip(batches, batches[1:]):
+            self.assertEqual(date.fromisoformat(previous['end']) + timedelta(days=1), date.fromisoformat(following['start']))
+
     def test_quarters_cover_every_remaining_day(self):
         batches = periods(date(2026, 12, 16))
         self.assertEqual(len(batches), 23)
