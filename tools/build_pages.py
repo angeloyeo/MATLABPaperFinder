@@ -30,6 +30,7 @@ def build(output=None):
                'metadata': {'countries': [{'code': code, 'name': name} for code, name in SEARCH_COUNTRIES.items()],
                    'fields': FIELDS, 'coverage': sorted({country for row in rows for country in row['countries']}),
                    'universities': sorted({name for row in rows for name in row['universities']}),
+                   'university_countries': state.get('university_countries', {}),
                    'archive_publication_start': min((row['publication_date'] for row in rows), default=''),
                    'archive_publication_end': max((row['publication_date'] for row in rows), default=''),
                    'total': len(rows), 'alerts_available': False, 'collection': state.get('collection', {}),

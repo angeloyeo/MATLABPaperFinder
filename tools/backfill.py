@@ -11,6 +11,7 @@ sys.path.insert(0, str(ROOT))
 from blacklight.collector import collect
 from blacklight.refresh_csv import refresh
 from blacklight.snapshot import SnapshotStore, read, write
+from blacklight.institutions import combine_countries
 
 
 def periods(end=None):
@@ -68,6 +69,8 @@ def merge(directory, destination=None, expected=None):
         incoming, incoming_state = read(report_path.parent)
         store.save_papers([row for row in incoming if row['doi'].lower() not in known], now)
         attempts.update(incoming_state.get('verification_attempts', {}))
+        store.state['university_countries'] = combine_countries(
+            store.state.get('university_countries', {}), incoming_state.get('university_countries', {}))
         reports.append(report)
     if not reports:
         raise RuntimeError('No validated backfill snapshots were downloaded.')

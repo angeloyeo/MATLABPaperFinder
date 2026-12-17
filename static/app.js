@@ -5,7 +5,7 @@ const csrf = document.querySelector('meta[name=csrf-token]').content;
 let meta, page = 1, view = 'all', countries = new Set(), total = 0, searchVersion = 0, pageSize = 6, debounce, toastTimer;
 let archivePromise;
 async function archive() {
-  if(!archivePromise) archivePromise=fetch('data/papers.json').then(async response=>{
+  if(!archivePromise) archivePromise=fetch('data/papers.json',{cache:'no-cache'}).then(async response=>{
     if(!response.ok) throw new Error('The paper archive could not be loaded. Please try again.');
     return response.json();
   });
@@ -113,7 +113,16 @@ function summary(f) {
   values.push(f.view==='recent' ? 'Published in the last 3 months' : 'All verified papers');
   return values.join(' · ');
 }
+function updateUniversities() {
+  const select=$('account'), previous=select.value;
+  const names=meta.universities.filter(name=>!countries.size ||
+    (meta.university_countries?.[name] || []).some(country=>countries.has(country)));
+  select.innerHTML='<option value="">'+(names.length?'All universities':'No universities in selected countries')+'</option>'+names.map(name=>`<option value="${esc(name)}">${esc(name)}</option>`).join('');
+  select.value=names.includes(previous)?previous:'';
+  select.disabled=names.length===0;
+}
 function updateCountries() {
+  updateUniversities();
   $('country-summary').innerHTML = `${esc(countries.size ? `${countries.size} ${countries.size===1?'country':'countries'} selected` : 'All countries in the list')} <span>⌄</span>`;
   $('selected-country-chips').innerHTML = [...countries].sort().map(code=>`<button type="button" data-code="${code}" aria-label="Remove ${esc(countryName(code))}">${esc(countryName(code))} ×</button>`).join('');
   $('selected-country-chips').querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>{countries.delete(button.dataset.code); const input=$('country-options').querySelector(`[value=${button.dataset.code}]`); if(input) input.checked=false; updateCountries(); changed();}));

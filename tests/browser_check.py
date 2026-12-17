@@ -19,7 +19,7 @@ with sync_playwright() as p:
     assert page.locator('#archive-date-coverage').inner_text().startswith('Verified papers published:')
     assert '?v=' in page.locator('script[src]').get_attribute('src')
     assert page.locator('html').get_attribute('lang')=='en'
-    assert page.locator('.country-option').count()==9
+    assert page.locator('.country-option').count()==13
     assert 'All countries in the list' in page.locator('#country-summary').inner_text()
     assert page.locator('#country-options small').count()==0
     assert 'not a complete list of papers' in page.locator('.source-note').inner_text()
@@ -77,13 +77,31 @@ with sync_playwright() as p:
     page.locator('[data-view=all]').click()
     page.wait_for_function("() => JSON.parse(sessionStorage.getItem('pfinder-filters') || '{}').view==='all'")
 
-    assert {c['code'] for c in dataset['metadata']['countries']}=={'US','CN','JP','KR','DE','FR','IT','ES','GB'}
+    assert {c['code'] for c in dataset['metadata']['countries']}=={'US','CN','JP','KR','DE','FR','IT','ES','GB','SG','TH','AU','NZ'}
     page.locator('#country-summary').click()
     page.locator('#country-options input[value=US]').check()
     page.locator('#country-summary').click()
     page.wait_for_function("() => JSON.parse(sessionStorage.getItem('pfinder-filters') || '{}').countries?.includes('US')")
     expected=sum('US' in row['countries'] for row in dataset['papers'])
     assert page.locator('#result-count').inner_text().startswith(str(expected)+' ')
+    mapping=dataset['metadata']['university_countries']
+    expected_us=[name for name in dataset['metadata']['universities'] if 'US' in mapping.get(name, [])]
+    assert page.locator('#account option').all_text_contents()==['All universities', *expected_us]
+    school=next(name for name in expected_us if 'JP' not in mapping[name])
+    page.locator('#account').select_option(school)
+    page.locator('#country-summary').click()
+    page.locator('#country-options input[value=JP]').check()
+    expected_union=[name for name in dataset['metadata']['universities'] if {'US','JP'}.intersection(mapping.get(name, []))]
+    assert page.locator('#account option').all_text_contents()==['All universities', *expected_union]
+    assert page.locator('#account').input_value()==school
+    page.locator('#country-options input[value=US]').uncheck()
+    assert page.locator('#account').input_value()==''
+    expected_jp=[name for name in dataset['metadata']['universities'] if 'JP' in mapping.get(name, [])]
+    assert page.locator('#account option').all_text_contents()==['All universities', *expected_jp]
+    page.locator('#country-options input[value=JP]').uncheck()
+    assert page.locator('#account option').all_text_contents()==['All universities', *dataset['metadata']['universities']]
+    page.locator('#country-summary').click()
+
     page.locator('#reset').click()
     page.wait_for_function("() => JSON.parse(sessionStorage.getItem('pfinder-filters') || '{}').countries?.length===0")
     page.locator('#hero-query').fill('UAV')
@@ -111,4 +129,4 @@ with sync_playwright() as p:
     page.screenshot(path=str(artifacts/'mobile.png'), full_page=True)
     assert not errors, errors
     browser.close()
-    print('Static subpath assets, nine countries, sixteen areas, hero search, CSV, clean URL, tab filter restore and mobile: PASS')
+    print('Static subpath assets, thirteen countries, sixteen areas, hero search, CSV, clean URL, tab filter restore and mobile: PASS')

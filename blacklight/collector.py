@@ -11,6 +11,7 @@ from urllib.parse import urlencode, urlparse
 from . import legacy_monitor as legacy
 from .contacts import html_contacts, unique, xml_contacts
 from .filters import COUNTRIES, SEARCH_COUNTRIES
+from .institutions import university_countries, combine_countries
 from .store import get_state, load_papers, save_papers, set_state, timestamp, utcnow
 
 DEFAULT_COUNTRIES = ','.join(SEARCH_COUNTRIES)
@@ -282,6 +283,8 @@ def collect(engine, now=None, countries_override=None):
     report['successful_windows'] = sorted({(search['publication_start'], search['publication_end']) for search in searches})
     report['contacts_refreshed'] = contacts_refreshed
     if searches:
+        set_state(engine, 'university_countries', combine_countries(
+            get_state(engine, 'university_countries', {}), university_countries(candidates.values())))
         set_state(engine, 'backfill_publication_start', start)
         set_state(engine, 'backfill_cursor', next_cursor)
         set_state(engine, 'latest_dois', [r['doi'].lower() for r in confirmed])

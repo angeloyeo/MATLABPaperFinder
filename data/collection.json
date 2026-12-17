@@ -271,6 +271,5348 @@
     "https://doi.org/10.1016/j.brs.2021.03.011",
     "https://doi.org/10.1371/journal.pbio.3004106"
   ],
+  "university_countries": {
+    "ABES Engineering College": [
+      "IN"
+    ],
+    "Aalborg University": [
+      "DK"
+    ],
+    "Aalto University": [
+      "FI"
+    ],
+    "Aarhus University": [
+      "DK"
+    ],
+    "Abdelmalek Essaâdi University": [
+      "MA"
+    ],
+    "Aberystwyth University": [
+      "GB"
+    ],
+    "Abia State Polytechnic": [
+      "NG"
+    ],
+    "Abu Dhabi University": [
+      "AE"
+    ],
+    "Abubakar Tafawa Balewa University": [
+      "NG"
+    ],
+    "Accra Technical University": [
+      "GH"
+    ],
+    "Acıbadem University": [
+      "TR"
+    ],
+    "Adama Science and Technology University": [
+      "ET"
+    ],
+    "Addis Ababa Science and Technology University": [
+      "ET"
+    ],
+    "Addis Ababa University": [
+      "ET"
+    ],
+    "Aditya Institute of Technology and Management": [
+      "IN"
+    ],
+    "Aditya University": [
+      "IN"
+    ],
+    "Admiral Makarov National University of Shipbuilding": [
+      "UA"
+    ],
+    "Afe Babalola University": [
+      "NG"
+    ],
+    "Aga Khan University Nairobi": [
+      "KE"
+    ],
+    "AgroParisTech": [
+      "FR"
+    ],
+    "Ahlia University": [
+      "BH"
+    ],
+    "Ahmadu Bello University": [
+      "NG"
+    ],
+    "Ahmed Draia University": [
+      "DZ"
+    ],
+    "Ain Shams University": [
+      "EG"
+    ],
+    "Aix-Marseille Université": [
+      "FR"
+    ],
+    "Ajou University": [
+      "KR"
+    ],
+    "Aksum University": [
+      "ET"
+    ],
+    "Al Baha University": [
+      "SA"
+    ],
+    "Al-Ahliyya Amman University": [
+      "JO"
+    ],
+    "Al-Ayen Iraqi University": [
+      "IQ"
+    ],
+    "Al-Furat Al-Awsat Technical University": [
+      "IQ"
+    ],
+    "Al-Mustaqbal University": [
+      "IQ"
+    ],
+    "Al-Quds University": [
+      "PS"
+    ],
+    "Al-Rafidain University": [
+      "IQ"
+    ],
+    "Al-Razi University": [
+      "YE"
+    ],
+    "Alagappa University": [
+      "IN"
+    ],
+    "Alberoni University": [
+      "AF"
+    ],
+    "Albert Einstein College of Medicine": [
+      "US"
+    ],
+    "Alexandria University": [
+      "EG"
+    ],
+    "Aligarh Muslim University": [
+      "IN"
+    ],
+    "Aljanad University for Science and Technology": [
+      "YE"
+    ],
+    "All India Institute of Medical Sciences": [
+      "IN"
+    ],
+    "Alma Mater Europaea": [
+      "SI"
+    ],
+    "American River College": [
+      "US"
+    ],
+    "American University in Cairo": [
+      "EG"
+    ],
+    "American University of the Middle East": [
+      "KW"
+    ],
+    "Amirkabir University of Technology": [
+      "IR"
+    ],
+    "Amity University": [
+      "IN"
+    ],
+    "Amrita Vishwa Vidyapeetham": [
+      "IN"
+    ],
+    "An-Najah National University": [
+      "PS"
+    ],
+    "Angel Kanchev University of Ruse": [
+      "BG"
+    ],
+    "Anglia Ruskin University": [
+      "GB"
+    ],
+    "Anhui Agricultural University": [
+      "CN"
+    ],
+    "Anna University, Chennai": [
+      "IN"
+    ],
+    "Anqing Normal University": [
+      "CN"
+    ],
+    "Ansbach University of Applied Sciences": [
+      "DE"
+    ],
+    "Anurag University": [
+      "IN"
+    ],
+    "Aoyama Gakuin University": [
+      "JP"
+    ],
+    "Applied Science Private University": [
+      "JO"
+    ],
+    "Arab Academy for Science, Technology, and Maritime Transport": [
+      "EG"
+    ],
+    "Arba Minch University": [
+      "ET"
+    ],
+    "Aristotle University of Thessaloniki": [
+      "GR"
+    ],
+    "Arizona State University": [
+      "US"
+    ],
+    "Army Medical University": [
+      "CN"
+    ],
+    "Arsi University": [
+      "ET"
+    ],
+    "Arts et Métiers": [
+      "FR"
+    ],
+    "Asahikawa Medical University": [
+      "JP"
+    ],
+    "Aschaffenburg University of Applied Sciences": [
+      "DE"
+    ],
+    "Assiut University": [
+      "EG"
+    ],
+    "Aston University": [
+      "GB"
+    ],
+    "Aswan University": [
+      "EG"
+    ],
+    "Atlantic Technological University": [
+      "IE"
+    ],
+    "Auburn University": [
+      "US"
+    ],
+    "Auckland University of Technology": [
+      "NZ"
+    ],
+    "Aurel Vlaicu University of Arad": [
+      "RO"
+    ],
+    "Australian Catholic University": [
+      "AU"
+    ],
+    "Australian National University": [
+      "AU"
+    ],
+    "Autonomous University of Tamaulipas": [
+      "MX"
+    ],
+    "BOKU University": [
+      "AT"
+    ],
+    "Babeș-Bolyai University": [
+      "RO"
+    ],
+    "Bahauddin Zakariya University": [
+      "PK"
+    ],
+    "Bahir Dar University": [
+      "ET"
+    ],
+    "Banaras Hindu University": [
+      "IN"
+    ],
+    "Bandung Institute of Technology": [
+      "ID"
+    ],
+    "Bangabasi Evening College": [
+      "IN"
+    ],
+    "Bangladesh University of Engineering and Technology": [
+      "BD"
+    ],
+    "Bangladesh University of Textiles": [
+      "BD"
+    ],
+    "Bangor University": [
+      "GB"
+    ],
+    "Barcelona Institute of Science and Technology": [
+      "ES"
+    ],
+    "Batman University": [
+      "TR"
+    ],
+    "Bayero University Kano": [
+      "NG"
+    ],
+    "Baylor College of Medicine": [
+      "US"
+    ],
+    "Beibu Gulf University": [
+      "CN"
+    ],
+    "Beihang University": [
+      "CN"
+    ],
+    "Beijing Forestry University": [
+      "CN"
+    ],
+    "Beijing Institute of Technology": [
+      "CN"
+    ],
+    "Beijing Language and Culture University": [
+      "CN"
+    ],
+    "Beijing Normal University": [
+      "CN"
+    ],
+    "Beijing Technology and Business University": [
+      "CN"
+    ],
+    "Beijing University of Posts and Telecommunications": [
+      "CN"
+    ],
+    "Beijing University of Technology": [
+      "CN"
+    ],
+    "Ben-Gurion University of the Negev": [
+      "IL"
+    ],
+    "Benazir Bhutto Shaheed University Lyari": [
+      "PK"
+    ],
+    "Benha University": [
+      "EG"
+    ],
+    "Beni-Suef University": [
+      "EG"
+    ],
+    "Bern University of Applied Sciences": [
+      "CH"
+    ],
+    "Bilkent University": [
+      "TR"
+    ],
+    "Binghamton University": [
+      "US"
+    ],
+    "Birla Institute of Technology, Mesra": [
+      "IN"
+    ],
+    "Biruni University": [
+      "TR"
+    ],
+    "Bitlis Eren University": [
+      "TR"
+    ],
+    "Boise State University": [
+      "US"
+    ],
+    "Boston College": [
+      "US"
+    ],
+    "Boston University": [
+      "US"
+    ],
+    "Botswana International University of Science and Technology": [
+      "BW"
+    ],
+    "Bournemouth University": [
+      "GB"
+    ],
+    "Bowling Green State University": [
+      "US"
+    ],
+    "Brandeis University": [
+      "US"
+    ],
+    "Brandenburg University of Technology Cottbus-Senftenberg": [
+      "DE"
+    ],
+    "Brigham Young University": [
+      "US"
+    ],
+    "British University in Egypt": [
+      "EG"
+    ],
+    "Brno University of Technology": [
+      "CZ"
+    ],
+    "Brock University": [
+      "CA"
+    ],
+    "Brooklyn College": [
+      "US"
+    ],
+    "Brown University": [
+      "US"
+    ],
+    "Brunel University of London": [
+      "GB"
+    ],
+    "Bu-Ali Sina University": [
+      "IR"
+    ],
+    "Budapest University of Technology and Economics": [
+      "HU"
+    ],
+    "Buraydah Colleges": [
+      "SA"
+    ],
+    "Bursa Uludağ Üni̇versi̇tesi̇": [
+      "TR"
+    ],
+    "CECOS University": [
+      "PK"
+    ],
+    "CHA University": [
+      "KR"
+    ],
+    "COER University": [
+      "IN"
+    ],
+    "COMSATS University Islamabad": [
+      "PK"
+    ],
+    "CUNEF Universidad": [
+      "ES"
+    ],
+    "CY Cergy Paris Université": [
+      "FR"
+    ],
+    "Cairo University": [
+      "EG"
+    ],
+    "Cal Poly Humboldt": [
+      "US"
+    ],
+    "California Institute of Technology": [
+      "US"
+    ],
+    "California State University Los Angeles": [
+      "US"
+    ],
+    "California State University, Chico": [
+      "US"
+    ],
+    "California State University, Fresno": [
+      "US"
+    ],
+    "California State University, Sacramento": [
+      "US"
+    ],
+    "Canadian University of Dubai": [
+      "AE"
+    ],
+    "Capital Medical University": [
+      "CN"
+    ],
+    "Capital University": [
+      "EG"
+    ],
+    "Cardiff Metropolitan University": [
+      "GB"
+    ],
+    "Cardiff University": [
+      "GB"
+    ],
+    "Carl von Ossietzky Universität Oldenburg": [
+      "DE"
+    ],
+    "Carleton University": [
+      "CA"
+    ],
+    "Carnegie Mellon University": [
+      "US"
+    ],
+    "Carol Davila University of Medicine and Pharmacy": [
+      "RO"
+    ],
+    "Case Western Reserve University": [
+      "US"
+    ],
+    "Catholic University of Central Africa": [
+      "CM"
+    ],
+    "Catholic University of Korea": [
+      "KR"
+    ],
+    "Center for Academic Research and Training in Anthropogeny": [
+      "US"
+    ],
+    "Center for Behavioral Brain Sciences": [
+      "DE"
+    ],
+    "Center for Excellence in Brain Science and Intelligence Technology": [
+      "CN"
+    ],
+    "Center for Life Sciences": [
+      "CN"
+    ],
+    "Central European Institute of Technology": [
+      "CZ"
+    ],
+    "Central South University": [
+      "CN"
+    ],
+    "Central Washington University": [
+      "US"
+    ],
+    "Centrale Lille Institut": [
+      "FR"
+    ],
+    "Centrale Méditerranée": [
+      "FR"
+    ],
+    "Centre universitaire Salhi Ahmed - Naama": [
+      "DZ"
+    ],
+    "Centro ALGORITMI": [
+      "PT"
+    ],
+    "Centro Universitário FEI": [
+      "BR"
+    ],
+    "Centurion University of Technology and Management": [
+      "IN"
+    ],
+    "Chaitanya Bharathi Institute of Technology": [
+      "IN"
+    ],
+    "Chalmers University of Technology": [
+      "SE"
+    ],
+    "Chandigarh University": [
+      "IN"
+    ],
+    "Chang'an University": [
+      "CN"
+    ],
+    "Changzhou Institute of Mechatronic Technology": [
+      "CN"
+    ],
+    "Chapman University": [
+      "US"
+    ],
+    "Charles University": [
+      "CZ"
+    ],
+    "Chattogram Veterinary and Animal Sciences University": [
+      "BD"
+    ],
+    "Chemnitz University of Technology": [
+      "DE"
+    ],
+    "Chengdu University of Information Technology": [
+      "CN"
+    ],
+    "Chiang Mai University": [
+      "TH"
+    ],
+    "China Agricultural University": [
+      "CN"
+    ],
+    "China Medical University": [
+      "TW"
+    ],
+    "China University of Geosciences": [
+      "CN"
+    ],
+    "China University of Geosciences (Beijing)": [
+      "CN"
+    ],
+    "China University of Mining and Technology": [
+      "CN"
+    ],
+    "China University of Petroleum, East China": [
+      "CN"
+    ],
+    "Chinese Academy of Medical Sciences & Peking Union Medical College": [
+      "CN"
+    ],
+    "Chinese University of Hong Kong": [
+      "HK"
+    ],
+    "Chinju National University of Education": [
+      "KR"
+    ],
+    "Chitkara University": [
+      "IN"
+    ],
+    "Chittagong Independent University": [
+      "BD"
+    ],
+    "Chongqing Chemical Industry Vocational College": [
+      "CN"
+    ],
+    "Chongqing College of Mobile Communication": [
+      "CN"
+    ],
+    "Chongqing University": [
+      "CN"
+    ],
+    "Chonnam National University": [
+      "KR"
+    ],
+    "Chosun University": [
+      "KR"
+    ],
+    "Christian-Albrechts-Universität zu Kiel": [
+      "DE"
+    ],
+    "Chulalongkorn University": [
+      "TH"
+    ],
+    "Chung-Ang University": [
+      "KR"
+    ],
+    "Chungnam National University": [
+      "KR"
+    ],
+    "Chuo University": [
+      "JP"
+    ],
+    "City College of New York": [
+      "US"
+    ],
+    "City University of Hong Kong": [
+      "HK"
+    ],
+    "City University of New York": [
+      "US"
+    ],
+    "City, University of London": [
+      "GB"
+    ],
+    "Civil Aviation Flight University of China": [
+      "CN"
+    ],
+    "Clarkson University": [
+      "US"
+    ],
+    "Clausthal University of Technology": [
+      "DE"
+    ],
+    "Clemson University": [
+      "US"
+    ],
+    "Clermont Auvergne INP": [
+      "FR"
+    ],
+    "College of Science and Technology - University of Rwanda": [
+      "RW"
+    ],
+    "Collège de France": [
+      "FR"
+    ],
+    "Colorado State University": [
+      "US"
+    ],
+    "Columbia University": [
+      "US"
+    ],
+    "Comilla University": [
+      "BD"
+    ],
+    "Concordia University": [
+      "CA"
+    ],
+    "Conservatoire National des Arts et Métiers": [
+      "FR"
+    ],
+    "Cornell University": [
+      "US"
+    ],
+    "Corporación Universitaria Rafael Nuñez": [
+      "CO"
+    ],
+    "Courant Institute School of Mathematics, Computing, and Data Science": [
+      "US"
+    ],
+    "Covenant University": [
+      "NG"
+    ],
+    "Coventry University": [
+      "GB"
+    ],
+    "Cranfield University": [
+      "GB"
+    ],
+    "Curtin University": [
+      "AU"
+    ],
+    "Cyprus University of Technology": [
+      "CY"
+    ],
+    "Czech Technical University in Prague": [
+      "CZ"
+    ],
+    "Czech University of Life Sciences Prague": [
+      "CZ"
+    ],
+    "Daegu Catholic University": [
+      "KR"
+    ],
+    "Daegu Gyeongbuk Institute of Science and Technology": [
+      "KR"
+    ],
+    "Daejeon University": [
+      "KR"
+    ],
+    "Daelim University College": [
+      "KR"
+    ],
+    "Dalhousie University": [
+      "CA"
+    ],
+    "Dalian University of Technology": [
+      "CN"
+    ],
+    "Dankook University": [
+      "KR"
+    ],
+    "Danube Private University": [
+      "AT"
+    ],
+    "Dartmouth College": [
+      "US"
+    ],
+    "Deakin University": [
+      "AU"
+    ],
+    "Debre Berhan University": [
+      "ET"
+    ],
+    "Debre Markos University": [
+      "ET"
+    ],
+    "Deggendorf Institute of Technology": [
+      "DE"
+    ],
+    "Delft University of Technology": [
+      "NL"
+    ],
+    "Delhi Technological University": [
+      "IN"
+    ],
+    "Delta University for Science and Technology": [
+      "EG"
+    ],
+    "Dezhou University": [
+      "CN"
+    ],
+    "Dhaka University of Engineering & Technology": [
+      "BD"
+    ],
+    "Dortmund University of Applied Sciences and Arts": [
+      "DE"
+    ],
+    "Doshisha University": [
+      "JP"
+    ],
+    "Doğuş University": [
+      "TR"
+    ],
+    "Dr. B.C. Roy Engineering College": [
+      "IN"
+    ],
+    "Duke University": [
+      "US"
+    ],
+    "Duke-NUS Medical School": [
+      "SG"
+    ],
+    "Durban University of Technology": [
+      "ZA"
+    ],
+    "Duy Tan University": [
+      "VN"
+    ],
+    "ENSIT": [
+      "TN"
+    ],
+    "ESPCI Paris": [
+      "FR"
+    ],
+    "ESTA Ecole Supérieure des Technologies et des Affaires": [
+      "FR"
+    ],
+    "ETH Zurich": [
+      "CH"
+    ],
+    "East China Normal University": [
+      "CN"
+    ],
+    "East China University of Science and Technology": [
+      "CN"
+    ],
+    "East Tennessee State University": [
+      "US"
+    ],
+    "Eastern Institute of Technology, Ningbo": [
+      "CN"
+    ],
+    "Eastern Kentucky University": [
+      "US"
+    ],
+    "Eastern Michigan University": [
+      "US"
+    ],
+    "Ecole Nationale Polytechnique de Constantine": [
+      "DZ"
+    ],
+    "Ecole Nationale d'Ingénieurs de Monastir": [
+      "TN"
+    ],
+    "Edinburgh Napier University": [
+      "GB"
+    ],
+    "Egypt-Japan University of Science and Technology": [
+      "EG"
+    ],
+    "Egyptian Chinese University": [
+      "EG"
+    ],
+    "Egyptian Russian University": [
+      "EG"
+    ],
+    "Eindhoven University of Technology": [
+      "NL"
+    ],
+    "Ekiti State University": [
+      "NG"
+    ],
+    "Emory University": [
+      "US"
+    ],
+    "Escuela Colombiana de Carreras Industriales": [
+      "CO"
+    ],
+    "Escuela Superior Politecnica del Litoral": [
+      "EC"
+    ],
+    "Eskisehir Technical University": [
+      "TR"
+    ],
+    "Europa-Universität Flensburg": [
+      "DE"
+    ],
+    "European University of Bangladesh": [
+      "BD"
+    ],
+    "Eötvös Loránd University": [
+      "HU"
+    ],
+    "FH Aachen": [
+      "DE"
+    ],
+    "Faculdade de Ciências Médicas da Santa Casa de São Paulo": [
+      "BR"
+    ],
+    "Fairleigh Dickinson University": [
+      "US"
+    ],
+    "Federal Polytechnic, Mubi": [
+      "NG"
+    ],
+    "Federal University of Petroleum Resource Effurun": [
+      "NG"
+    ],
+    "Federal University of Technology Minna": [
+      "NG"
+    ],
+    "Federation University": [
+      "AU"
+    ],
+    "Ferdowsi University of Mashhad": [
+      "IR"
+    ],
+    "Flinders University": [
+      "AU"
+    ],
+    "Florida A&M University - Florida State University College of Engineering": [
+      "US"
+    ],
+    "Florida Atlantic University": [
+      "US"
+    ],
+    "Florida Gulf Coast University": [
+      "US"
+    ],
+    "Florida Institute of Technology": [
+      "US"
+    ],
+    "Florida International University": [
+      "US"
+    ],
+    "Florida State University": [
+      "US"
+    ],
+    "Franklin & Marshall College": [
+      "US"
+    ],
+    "Free University of Bozen-Bolzano": [
+      "IT"
+    ],
+    "Freie Universität Berlin": [
+      "DE"
+    ],
+    "Friedrich Schiller University Jena": [
+      "DE"
+    ],
+    "Friedrich-Alexander-Universität Erlangen-Nürnberg": [
+      "DE"
+    ],
+    "Fudan University": [
+      "CN"
+    ],
+    "Fujita Health University": [
+      "JP"
+    ],
+    "Fukushima Medical University": [
+      "JP"
+    ],
+    "Fundación Universitaria Juan de Castellanos": [
+      "CO"
+    ],
+    "Future University in Egypt": [
+      "EG"
+    ],
+    "Fırat University": [
+      "TR"
+    ],
+    "GITAM University": [
+      "IN"
+    ],
+    "GLA University": [
+      "IN"
+    ],
+    "GM University Davanagere Karnataka": [
+      "IN"
+    ],
+    "Gachon University": [
+      "KR"
+    ],
+    "Galgotias College of Engineering & Technology": [
+      "IN"
+    ],
+    "Gandhi Institute for Technological Advancement": [
+      "IN"
+    ],
+    "Gdańsk University of Technology": [
+      "PL"
+    ],
+    "Gebze Technical University": [
+      "TR"
+    ],
+    "Gembloux Agro-Bio Tech": [
+      "BE"
+    ],
+    "Georg Simon Ohm University of Applied Sciences Nuremberg": [
+      "DE"
+    ],
+    "George Mason University": [
+      "US"
+    ],
+    "George Washington University": [
+      "US"
+    ],
+    "Georgia Institute of Technology": [
+      "US"
+    ],
+    "Georgia Southern University": [
+      "US"
+    ],
+    "Georgia State University": [
+      "US"
+    ],
+    "German Jordanian University": [
+      "JO"
+    ],
+    "German Sport University Cologne": [
+      "DE"
+    ],
+    "Ghana Communication Technology University": [
+      "GH"
+    ],
+    "Ghazi University": [
+      "PK"
+    ],
+    "Ghent University": [
+      "BE"
+    ],
+    "Goethe University Frankfurt": [
+      "DE"
+    ],
+    "Goldsmiths University of London": [
+      "GB"
+    ],
+    "Golpayegan University of Engineering": [
+      "IR"
+    ],
+    "Gopalganj Science and Technology University": [
+      "BD"
+    ],
+    "Government College University, Lahore": [
+      "PK"
+    ],
+    "Govind Ballabh Pant University of Agriculture and Technology": [
+      "IN"
+    ],
+    "Graphic Era Hill University": [
+      "IN"
+    ],
+    "Graphic Era University": [
+      "IN"
+    ],
+    "Graz University of Technology": [
+      "AT"
+    ],
+    "Green University of Bangladesh": [
+      "BD"
+    ],
+    "Griffith University": [
+      "AU"
+    ],
+    "Guangdong University of Petrochemical Technology": [
+      "CN"
+    ],
+    "Guangxi University of Science and Technology": [
+      "CN"
+    ],
+    "Gulf University for Science & Technology": [
+      "KW"
+    ],
+    "Gunma University": [
+      "JP"
+    ],
+    "Gurudas College": [
+      "IN"
+    ],
+    "Gwangju Institute of Science and Technology": [
+      "KR"
+    ],
+    "Gyeongsang National University": [
+      "KR"
+    ],
+    "HES-SO Arc": [
+      "CH"
+    ],
+    "HES-SO University of Applied Sciences and Arts Western Switzerland": [
+      "CH"
+    ],
+    "HMU Health and Medical University": [
+      "DE"
+    ],
+    "Halmstad University": [
+      "SE"
+    ],
+    "Hamamatsu University School of Medicine": [
+      "JP"
+    ],
+    "Hanbat National University": [
+      "KR"
+    ],
+    "Hangzhou Medical College": [
+      "CN"
+    ],
+    "Hangzhou Normal University": [
+      "CN"
+    ],
+    "Hankyong National University": [
+      "KR"
+    ],
+    "Hanoi University of Science and Technology": [
+      "VN"
+    ],
+    "Hanyang University": [
+      "KR"
+    ],
+    "Harbin Sport University": [
+      "CN"
+    ],
+    "Harper Adams University": [
+      "GB"
+    ],
+    "Harvard University": [
+      "US"
+    ],
+    "Harvard–MIT Division of Health Sciences and Technology": [
+      "US"
+    ],
+    "Hashemite University": [
+      "JO"
+    ],
+    "Hasselt University": [
+      "BE"
+    ],
+    "Hawassa University": [
+      "ET"
+    ],
+    "Hebrew University of Jerusalem": [
+      "IL"
+    ],
+    "Hefei University of Technology": [
+      "CN"
+    ],
+    "Heidelberg University": [
+      "DE"
+    ],
+    "Heinrich Heine University Düsseldorf": [
+      "DE"
+    ],
+    "Helmut Schmidt University": [
+      "DE"
+    ],
+    "Henan Polytechnic University": [
+      "CN"
+    ],
+    "Henan University": [
+      "CN"
+    ],
+    "Henan University of Science and Technology": [
+      "CN"
+    ],
+    "Henan Vocational College of Water Conservancy and Environment": [
+      "CN"
+    ],
+    "Heriot-Watt University": [
+      "GB"
+    ],
+    "Heriot-Watt University Dubai": [
+      "AE"
+    ],
+    "Higher Colleges of Technology": [
+      "AE"
+    ],
+    "Higher Technological Institute": [
+      "EG"
+    ],
+    "Hiroshima City University": [
+      "JP"
+    ],
+    "Hiroshima University": [
+      "JP"
+    ],
+    "Hitit Üniversitesi": [
+      "TR"
+    ],
+    "Ho Chi Minh City University of Science": [
+      "VN"
+    ],
+    "Ho Chi Minh City University of Technology and Engineering": [
+      "VN"
+    ],
+    "Hochschule Bonn-Rhein-Sieg": [
+      "DE"
+    ],
+    "Hochschule Mittweida": [
+      "DE"
+    ],
+    "Hochschule Wiener Neustadt": [
+      "AT"
+    ],
+    "Hochschule für Technik und Wirtschaft des Saarlandes": [
+      "DE"
+    ],
+    "Hohai University": [
+      "CN"
+    ],
+    "Hokkaido University": [
+      "JP"
+    ],
+    "Holy Spirit University of Kaslik": [
+      "LB"
+    ],
+    "Hong Kong Baptist University": [
+      "HK"
+    ],
+    "Hong Kong Polytechnic University": [
+      "HK"
+    ],
+    "Hong Kong University of Science and Technology": [
+      "HK"
+    ],
+    "Hongik University": [
+      "KR"
+    ],
+    "Hotchkiss Brain Institute": [
+      "CA"
+    ],
+    "Huazhong University of Science and Technology": [
+      "CN"
+    ],
+    "Hubei Normal University": [
+      "CN"
+    ],
+    "Humanitas University": [
+      "IT"
+    ],
+    "Humboldt-Universität zu Berlin": [
+      "DE"
+    ],
+    "Hunan Mechanical And Electrical Polytechnic": [
+      "CN"
+    ],
+    "Hunan University": [
+      "CN"
+    ],
+    "Hunan University of Information Technology": [
+      "CN"
+    ],
+    "Hunan University of Science and Technology": [
+      "CN"
+    ],
+    "Hunter College": [
+      "US"
+    ],
+    "Huzhou College": [
+      "CN"
+    ],
+    "Huzhou Normal University": [
+      "CN"
+    ],
+    "IMC University of Applied Sciences Krems": [
+      "AT"
+    ],
+    "IMT Atlantique": [
+      "FR"
+    ],
+    "IMT School for Advanced Studies Lucca": [
+      "IT"
+    ],
+    "INSA Hauts-de-France": [
+      "FR"
+    ],
+    "INTI International University": [
+      "MY"
+    ],
+    "ISPA - Instituto Universitário": [
+      "PT"
+    ],
+    "IT University of Copenhagen": [
+      "DK"
+    ],
+    "ITMO University": [
+      "RU"
+    ],
+    "Icahn School of Medicine at Mount Sinai": [
+      "US"
+    ],
+    "Illinois Institute of Technology": [
+      "US"
+    ],
+    "Imam Mohammad ibn Saud Islamic University": [
+      "SA"
+    ],
+    "Imperial College London": [
+      "GB"
+    ],
+    "Incheon National University": [
+      "KR"
+    ],
+    "Indian Institute of Information Technology, Sonepat": [
+      "IN"
+    ],
+    "Indian Institute of Science Bangalore": [
+      "IN"
+    ],
+    "Indian Institute of Technology BHU": [
+      "IN"
+    ],
+    "Indian Institute of Technology Bombay": [
+      "IN"
+    ],
+    "Indian Institute of Technology Delhi": [
+      "IN"
+    ],
+    "Indian Institute of Technology Dhanbad": [
+      "IN"
+    ],
+    "Indian Institute of Technology Hyderabad": [
+      "IN"
+    ],
+    "Indian Institute of Technology Kanpur": [
+      "IN"
+    ],
+    "Indian Institute of Technology Kharagpur": [
+      "IN"
+    ],
+    "Indian Institute of Technology Madras": [
+      "IN"
+    ],
+    "Indian Institute of Technology Mandi": [
+      "IN"
+    ],
+    "Indian Institute of Technology Roorkee": [
+      "IN"
+    ],
+    "Indian Institute of Technology Ropar": [
+      "IN"
+    ],
+    "Indiana University": [
+      "US"
+    ],
+    "Indiana University Bloomington": [
+      "US"
+    ],
+    "Indiana University Indianapolis": [
+      "US"
+    ],
+    "Indiana University School of Medicine": [
+      "US"
+    ],
+    "Indiana University – Purdue University Indianapolis": [
+      "US"
+    ],
+    "Inha University": [
+      "KR"
+    ],
+    "Innovative Genomics Institute": [
+      "US"
+    ],
+    "Innsbruck Medical University": [
+      "AT"
+    ],
+    "Insigneo": [
+      "GB"
+    ],
+    "Institución Universitaria ITM": [
+      "CO"
+    ],
+    "Institut Catholique d'Arts et Métiers": [
+      "FR"
+    ],
+    "Institut Nacional d'Educació Física de Catalunya": [
+      "ES"
+    ],
+    "Institut National de la Recherche Scientifique": [
+      "CA"
+    ],
+    "Institut National des Sciences Appliquées Centre Val de Loire": [
+      "FR"
+    ],
+    "Institut National des Sciences Appliquées Rouen Normandie": [
+      "FR"
+    ],
+    "Institut National des Sciences Appliquées de Lyon": [
+      "FR"
+    ],
+    "Institut National des Sciences Appliquées de Toulouse": [
+      "FR"
+    ],
+    "Institut Polytechnique de Bordeaux": [
+      "FR"
+    ],
+    "Institut Polytechnique de Paris": [
+      "FR"
+    ],
+    "Institut Polytechnique des Sciences Avancées": [
+      "FR"
+    ],
+    "Institut Químic de Sarrià": [
+      "ES"
+    ],
+    "Institut Supérieur de Techniques Appliquées": [
+      "CD"
+    ],
+    "Institut Supérieur de l'Aéronautique et de l'Espace (ISAE-SUPAERO)": [
+      "FR"
+    ],
+    "Institut Universitaire de France": [
+      "FR"
+    ],
+    "Institut für Medizinische Psychologie": [
+      "DE"
+    ],
+    "Institut polytechnique de Grenoble": [
+      "FR"
+    ],
+    "Institute of Biological, Environmental and Rural Sciences": [
+      "GB"
+    ],
+    "Institute of Cancer Research": [
+      "GB"
+    ],
+    "Institute of Science Tokyo": [
+      "JP"
+    ],
+    "Institute of Science and Technology Austria": [
+      "AT"
+    ],
+    "Instituto Federal do Rio Grande do Norte": [
+      "BR"
+    ],
+    "Instituto Piaget": [
+      "PT"
+    ],
+    "Instituto Superior Politecnico de Tete": [
+      "MZ"
+    ],
+    "Instituto Superior Técnico": [
+      "PT"
+    ],
+    "Instituto Tecnológico de Aeronáutica": [
+      "BR"
+    ],
+    "Instituto Tecnológico de Hermosillo": [
+      "MX"
+    ],
+    "Instituto Tecnológico de Querétaro": [
+      "MX"
+    ],
+    "Instituto de Ciências Biomédicas Albel Salazar": [
+      "PT"
+    ],
+    "Instituto de Física de São Carlos": [
+      "BR"
+    ],
+    "Instituto de Innovación y Sostenibilidad en la Cadena Agroalimentaria": [
+      "ES"
+    ],
+    "Instituto de Investigación Multidisciplinar en Biología Aplicada": [
+      "ES"
+    ],
+    "Instituto de Investigación en Ingeniería de Aragón": [
+      "ES"
+    ],
+    "Instituto de Smart Cities": [
+      "ES"
+    ],
+    "Institutt for Eksperimentell Medisinsk Forskning": [
+      "NO"
+    ],
+    "International Hellenic University": [
+      "GR"
+    ],
+    "International Institute of Information Technology, Hyderabad": [
+      "IN"
+    ],
+    "International Islamic University Malaysia": [
+      "MY"
+    ],
+    "International University of Business Agriculture and Technology": [
+      "BD"
+    ],
+    "International University of Rabat": [
+      "MA"
+    ],
+    "Iran University of Medical Sciences": [
+      "IR"
+    ],
+    "Irkutsk National Research Technical University": [
+      "RU"
+    ],
+    "Isfahan University of Technology": [
+      "IR"
+    ],
+    "Ishinomaki Senshu University": [
+      "JP"
+    ],
+    "Islamia University of Bahawalpur": [
+      "PK"
+    ],
+    "Islamic Azad University": [
+      "IR"
+    ],
+    "Islamic Azad University Kerman": [
+      "IR"
+    ],
+    "Islamic Azad University of Shiraz": [
+      "IR"
+    ],
+    "Islamic Azad University, Dezful Branch": [
+      "IR"
+    ],
+    "Islamic Azad University, Firuzabad Branch": [
+      "IR"
+    ],
+    "Islamic Azad University, Mashhad": [
+      "IR"
+    ],
+    "Islamic Azad University, Science and Research Branch": [
+      "IR"
+    ],
+    "Islamic University of Madinah": [
+      "SA"
+    ],
+    "Islamic University of Najaf": [
+      "IQ"
+    ],
+    "Islamic University of Technology": [
+      "BD"
+    ],
+    "Istanbul Bilgi University": [
+      "TR"
+    ],
+    "Istanbul Commerce University": [
+      "TR"
+    ],
+    "Iwate Medical University": [
+      "JP"
+    ],
+    "Iwate Prefectural University": [
+      "JP"
+    ],
+    "JUNIA": [
+      "FR"
+    ],
+    "Jadara University": [
+      "JO"
+    ],
+    "Jagiellonian University": [
+      "PL"
+    ],
+    "Jaipuria Institute of Management": [
+      "IN"
+    ],
+    "Japan Electronics College": [
+      "JP"
+    ],
+    "Jawaharlal Nehru University": [
+      "IN"
+    ],
+    "Jazan University": [
+      "SA"
+    ],
+    "Jenderal Soedirman University": [
+      "ID"
+    ],
+    "Jeonbuk National University": [
+      "KR"
+    ],
+    "Ji'an Career Technical College": [
+      "CN"
+    ],
+    "Jiangsu University": [
+      "CN"
+    ],
+    "Jikei University School of Medicine": [
+      "JP"
+    ],
+    "Jilin Jianzhu University": [
+      "CN"
+    ],
+    "Jilin University": [
+      "CN"
+    ],
+    "Jimma University": [
+      "ET"
+    ],
+    "Jizzakh Polytechnic Institute": [
+      "UZ"
+    ],
+    "Johannes Gutenberg University Mainz": [
+      "DE"
+    ],
+    "Johannes Kepler University of Linz": [
+      "AT"
+    ],
+    "Johns Hopkins University": [
+      "US"
+    ],
+    "Jomo Kenyatta University of Agriculture and Technology": [
+      "KE"
+    ],
+    "Joseph Sarwuan Tarka University Makurdi": [
+      "NG"
+    ],
+    "Jubail Industrial College": [
+      "SA"
+    ],
+    "Juntendo University": [
+      "JP"
+    ],
+    "Justus-Liebig-Universität Gießen": [
+      "DE"
+    ],
+    "K. N. Toosi University of Technology": [
+      "IR"
+    ],
+    "KIIT University": [
+      "IN"
+    ],
+    "KIOS Research and Innovation Center of Excellence": [
+      "CY"
+    ],
+    "KTH Royal Institute of Technology": [
+      "SE"
+    ],
+    "KU Leuven": [
+      "BE"
+    ],
+    "Kabul Education University": [
+      "AF"
+    ],
+    "Kabul University": [
+      "AF"
+    ],
+    "Kagoshima University": [
+      "JP"
+    ],
+    "Kampala International University": [
+      "UG"
+    ],
+    "Kanagawa University": [
+      "JP"
+    ],
+    "Kangwon National University": [
+      "KR"
+    ],
+    "Kannur University": [
+      "IN"
+    ],
+    "Karabük University": [
+      "TR"
+    ],
+    "Karlsruhe Institute of Technology": [
+      "DE"
+    ],
+    "Karolinska Institutet": [
+      "SE"
+    ],
+    "Karpagam Academy of Higher Education": [
+      "IN"
+    ],
+    "Kaywon University of Art & Design": [
+      "KR"
+    ],
+    "Kazan Federal University": [
+      "RU"
+    ],
+    "Kebri Dehar University": [
+      "ET"
+    ],
+    "Keimyung University": [
+      "KR"
+    ],
+    "Keio University": [
+      "JP"
+    ],
+    "Kennedy Institute of Rheumatology": [
+      "GB"
+    ],
+    "Kent State University": [
+      "US"
+    ],
+    "Khalifa University of Science and Technology": [
+      "AE"
+    ],
+    "Kharazmi University": [
+      "IR"
+    ],
+    "Khazar University": [
+      "AZ"
+    ],
+    "Khulna University": [
+      "BD"
+    ],
+    "Khulna University of Engineering and Technology": [
+      "BD"
+    ],
+    "Khushal Khan Khattak University Karak": [
+      "PK"
+    ],
+    "Khwaja Fareed University of Engineering and Information Technology": [
+      "PK"
+    ],
+    "King Abdulaziz University": [
+      "SA"
+    ],
+    "King Faisal University": [
+      "SA"
+    ],
+    "King Khalid University": [
+      "SA"
+    ],
+    "King Mongkut's University of Technology Thonburi": [
+      "TH"
+    ],
+    "King Salman International University": [
+      "EG"
+    ],
+    "King Saud University": [
+      "SA"
+    ],
+    "King's College London": [
+      "GB"
+    ],
+    "Kobe University": [
+      "JP"
+    ],
+    "Kochi University of Technology": [
+      "JP"
+    ],
+    "Kogakuin University": [
+      "JP"
+    ],
+    "Kokugakuin University": [
+      "JP"
+    ],
+    "Kokushikan University": [
+      "JP"
+    ],
+    "Koneru Lakshmaiah Education Foundation": [
+      "IN"
+    ],
+    "Kongju National University": [
+      "KR"
+    ],
+    "Kookmin University": [
+      "KR"
+    ],
+    "Korea Advanced Institute of Science and Technology": [
+      "KR"
+    ],
+    "Korea Aerospace University": [
+      "KR"
+    ],
+    "Korea University": [
+      "KR"
+    ],
+    "Korea University of Technology and Education": [
+      "KR"
+    ],
+    "Koç University": [
+      "TR"
+    ],
+    "Kunsan National University": [
+      "KR"
+    ],
+    "Kuwait College of Science and Technology": [
+      "KW"
+    ],
+    "Kwame Nkrumah University of Science and Technology": [
+      "GH"
+    ],
+    "Kwangwoon University": [
+      "KR"
+    ],
+    "Kyoto College of Medical Science": [
+      "JP"
+    ],
+    "Kyoto University": [
+      "JP"
+    ],
+    "Kyung Hee University": [
+      "KR"
+    ],
+    "Kyungpook National University": [
+      "KR"
+    ],
+    "Kyushu Institute of Technology": [
+      "JP"
+    ],
+    "Kyushu University": [
+      "JP"
+    ],
+    "Károli Gáspár University of the Reformed Church in Hungary": [
+      "HU"
+    ],
+    "LUNEX": [
+      "LU"
+    ],
+    "Laghman University": [
+      "AF"
+    ],
+    "Lamar University": [
+      "US"
+    ],
+    "Lampe Joint Department of Biomedical Engineering": [
+      "US"
+    ],
+    "Lampung University": [
+      "ID"
+    ],
+    "Lancaster University": [
+      "GB"
+    ],
+    "Lanzhou Jiaotong University": [
+      "CN"
+    ],
+    "Lanzhou University of Technology": [
+      "CN"
+    ],
+    "Larbi Ben M'hidi University of Oum El Bouaghi": [
+      "DZ"
+    ],
+    "Lebanese American University": [
+      "LB"
+    ],
+    "Lebanese French University": [
+      "IQ"
+    ],
+    "Lebanese International University": [
+      "LB",
+      "YE"
+    ],
+    "Lebanese University": [
+      "LB"
+    ],
+    "Leeds Beckett University": [
+      "GB"
+    ],
+    "Leibniz University Hannover": [
+      "DE"
+    ],
+    "Leiden University": [
+      "NL"
+    ],
+    "Leipzig University": [
+      "DE"
+    ],
+    "Leuphana University of Lüneburg": [
+      "DE"
+    ],
+    "Linköping University": [
+      "SE"
+    ],
+    "Liverpool John Moores University": [
+      "GB"
+    ],
+    "Loma Linda University": [
+      "US"
+    ],
+    "London South Bank University": [
+      "GB"
+    ],
+    "Loughborough University": [
+      "GB"
+    ],
+    "Louisiana State University": [
+      "US"
+    ],
+    "Lovely Professional University": [
+      "IN"
+    ],
+    "Loyola Marymount University": [
+      "US"
+    ],
+    "Ludwig-Maximilians-Universität München": [
+      "DE"
+    ],
+    "Luleå University of Technology": [
+      "SE"
+    ],
+    "Lund University": [
+      "SE"
+    ],
+    "Luxembourg Centre for Systems Biomedicine": [
+      "LU"
+    ],
+    "Lyon 1 Université": [
+      "FR"
+    ],
+    "M. Kumarasamy College of Engineering": [
+      "IN"
+    ],
+    "M.J.P. Rohilkhand University": [
+      "IN"
+    ],
+    "MSB Medical School Berlin": [
+      "DE"
+    ],
+    "MSH Medical School Hamburg – University of Applied Sciences and Medical University": [
+      "DE"
+    ],
+    "Maastricht University": [
+      "NL"
+    ],
+    "Mackay Medical University": [
+      "TW"
+    ],
+    "Macquarie University": [
+      "AU"
+    ],
+    "Magna Graecia University": [
+      "IT"
+    ],
+    "Malatya Turgut Özal Üniversitesi": [
+      "TR"
+    ],
+    "Malayer University": [
+      "IR"
+    ],
+    "Malla Reddy University": [
+      "IN"
+    ],
+    "Malmö University": [
+      "SE"
+    ],
+    "Manash Kozybayev North Kazakhstan University": [
+      "KZ"
+    ],
+    "Manchester Metropolitan University": [
+      "GB"
+    ],
+    "Mansoura University": [
+      "EG"
+    ],
+    "Marquette University": [
+      "US"
+    ],
+    "Martin Luther University Halle-Wittenberg": [
+      "DE"
+    ],
+    "Masaryk University": [
+      "CZ"
+    ],
+    "Mashhad University of Medical Sciences": [
+      "IR"
+    ],
+    "Massachusetts Institute of Technology": [
+      "US"
+    ],
+    "McGill University": [
+      "CA"
+    ],
+    "McMaster University": [
+      "CA"
+    ],
+    "Medical College of Wisconsin": [
+      "US"
+    ],
+    "Medical University of Białystok": [
+      "PL"
+    ],
+    "Medical University of Graz": [
+      "AT"
+    ],
+    "Medical University of Lublin": [
+      "PL"
+    ],
+    "Medical University of Vienna": [
+      "AT"
+    ],
+    "Medizinische Fakultät Mannheim": [
+      "DE"
+    ],
+    "Medizinische Hochschule Hannover": [
+      "DE"
+    ],
+    "Memorial University of Newfoundland": [
+      "CA"
+    ],
+    "Menoufia University": [
+      "EG"
+    ],
+    "Mewar University": [
+      "IN"
+    ],
+    "Michigan State University": [
+      "US"
+    ],
+    "Michigan Technological University": [
+      "US"
+    ],
+    "Mid Sweden University": [
+      "SE"
+    ],
+    "Middle East Technical University": [
+      "TR"
+    ],
+    "Middle Technical University": [
+      "IQ"
+    ],
+    "Military Technical College": [
+      "EG"
+    ],
+    "Mines Saint-Étienne": [
+      "FR"
+    ],
+    "Minia University": [
+      "EG"
+    ],
+    "Missouri University of Science and Technology": [
+      "US"
+    ],
+    "Mizoram University": [
+      "IN"
+    ],
+    "Mohammad Ali Jinnah University": [
+      "PK"
+    ],
+    "Mohammed V University": [
+      "MA"
+    ],
+    "Monash University": [
+      "AU"
+    ],
+    "Monash University Malaysia": [
+      "MY"
+    ],
+    "Mondragon Unibertsitatea": [
+      "ES"
+    ],
+    "Montanuniversität Leoben": [
+      "AT"
+    ],
+    "Moravian University": [
+      "US"
+    ],
+    "Morgan State University": [
+      "US"
+    ],
+    "Morinomiya University of Medical Sciences": [
+      "JP"
+    ],
+    "Moscow Institute of Physics and Technology": [
+      "RU"
+    ],
+    "Mouloud Mammeri University of Tizi-Ouzou": [
+      "DZ"
+    ],
+    "Mulawarman University": [
+      "ID"
+    ],
+    "Multimedia University": [
+      "MY"
+    ],
+    "Multiscale Bioimaging": [
+      "DE"
+    ],
+    "Muni University": [
+      "UG"
+    ],
+    "Munich University of Applied Sciences": [
+      "DE"
+    ],
+    "Murang'a University of Technology": [
+      "KE"
+    ],
+    "Mustansiriyah University": [
+      "IQ"
+    ],
+    "Mustaqbal University": [
+      "SA"
+    ],
+    "Mutah University": [
+      "JO"
+    ],
+    "Myongji University": [
+      "KR"
+    ],
+    "Mälardalen University": [
+      "SE"
+    ],
+    "NATO Science and Technology Organization": [
+      "BE"
+    ],
+    "NED University of Engineering and Technology": [
+      "PK"
+    ],
+    "Nagaoka University of Technology": [
+      "JP"
+    ],
+    "Nagasaki Institute of Applied Science": [
+      "JP"
+    ],
+    "Nagoya City University": [
+      "JP"
+    ],
+    "Nagoya University": [
+      "JP"
+    ],
+    "Najran University": [
+      "SA"
+    ],
+    "Nanjing Tech University": [
+      "CN"
+    ],
+    "Nanjing University": [
+      "CN"
+    ],
+    "Nanjing University of Aeronautics and Astronautics": [
+      "CN"
+    ],
+    "Nanjing University of Posts and Telecommunications": [
+      "CN"
+    ],
+    "Nankai University": [
+      "CN"
+    ],
+    "Nantes Université": [
+      "FR"
+    ],
+    "Nanyang Technological University": [
+      "SG"
+    ],
+    "Nara Institute of Science and Technology": [
+      "JP"
+    ],
+    "National Cheng Kung University": [
+      "TW"
+    ],
+    "National Chung Cheng University": [
+      "TW"
+    ],
+    "National Defence University of Malaysia": [
+      "MY"
+    ],
+    "National Defense Medical College": [
+      "JP"
+    ],
+    "National Higher School of Technology and Engineering Annaba": [
+      "DZ"
+    ],
+    "National Institute Of Technology Silchar": [
+      "IN"
+    ],
+    "National Institute for Basic Biology": [
+      "JP"
+    ],
+    "National Institute of Technology Andhra Pradesh": [
+      "IN"
+    ],
+    "National Institute of Technology Delhi": [
+      "IN"
+    ],
+    "National Institute of Technology Hamirpur": [
+      "IN"
+    ],
+    "National Institute of Technology Patna": [
+      "IN"
+    ],
+    "National Institute of Technology, Puducherry": [
+      "IN"
+    ],
+    "National Interuniversity Consortium of Materials Science and Technology": [
+      "IT"
+    ],
+    "National Pedagogical University of Uzbekistan named after Nizami": [
+      "UZ"
+    ],
+    "National Polytechnic School": [
+      "EC"
+    ],
+    "National Research Nuclear University MEPhI": [
+      "RU"
+    ],
+    "National Taipei University of Technology": [
+      "TW"
+    ],
+    "National Taiwan University": [
+      "TW"
+    ],
+    "National Tsing Hua University": [
+      "TW"
+    ],
+    "National University of Computer and Emerging Sciences": [
+      "PK"
+    ],
+    "National University of Ireland, Maynooth": [
+      "IE"
+    ],
+    "National University of Malaysia": [
+      "MY"
+    ],
+    "National University of Misiones": [
+      "AR"
+    ],
+    "National University of Rosario": [
+      "AR"
+    ],
+    "National University of San Juan": [
+      "AR"
+    ],
+    "National University of Science and Technology": [
+      "IQ"
+    ],
+    "National University of Singapore": [
+      "SG"
+    ],
+    "National University of Technology": [
+      "PK"
+    ],
+    "National University of Tucumán": [
+      "AR"
+    ],
+    "National Yang Ming Chiao Tung University": [
+      "TW"
+    ],
+    "National Yang Ming University": [
+      "TW"
+    ],
+    "National Yunlin University of Science and Technology": [
+      "TW"
+    ],
+    "National and Kapodistrian University of Athens": [
+      "GR"
+    ],
+    "Navamindradhiraj University": [
+      "TH"
+    ],
+    "Navarre Institute of Health Research": [
+      "ES"
+    ],
+    "Nazarbayev University": [
+      "KZ"
+    ],
+    "Near East University": [
+      "CY"
+    ],
+    "New Delhi Institute of Management": [
+      "IN"
+    ],
+    "New Mexico Institute of Mining and Technology": [
+      "US"
+    ],
+    "New Mexico State University": [
+      "US"
+    ],
+    "New York University": [
+      "US"
+    ],
+    "New York University Abu Dhabi": [
+      "AE"
+    ],
+    "New Zealand College of Chiropractic": [
+      "NZ"
+    ],
+    "Newcastle University": [
+      "GB"
+    ],
+    "Nicolaus Copernicus University": [
+      "PL"
+    ],
+    "Niigata University": [
+      "JP"
+    ],
+    "Niigata University of Health and Welfare": [
+      "JP"
+    ],
+    "Nile University of Nigeria": [
+      "NG"
+    ],
+    "Nnamdi Azikiwe University": [
+      "NG"
+    ],
+    "Nord University": [
+      "NO"
+    ],
+    "Normandie Université": [
+      "FR"
+    ],
+    "North Carolina Agricultural and Technical State University": [
+      "US"
+    ],
+    "North Carolina State University": [
+      "US"
+    ],
+    "North Dakota State University": [
+      "US"
+    ],
+    "North East University": [
+      "BD"
+    ],
+    "North South University": [
+      "BD"
+    ],
+    "North University of China": [
+      "CN"
+    ],
+    "North-West University": [
+      "ZA"
+    ],
+    "Northeast Electric Power University": [
+      "CN"
+    ],
+    "Northeast Forestry University": [
+      "CN"
+    ],
+    "Northeast Ohio Medical University": [
+      "US"
+    ],
+    "Northeastern University": [
+      "US"
+    ],
+    "Northern Border University": [
+      "SA"
+    ],
+    "Northern Illinois University": [
+      "US"
+    ],
+    "Northumbria University": [
+      "GB"
+    ],
+    "Northwest University": [
+      "CN"
+    ],
+    "Northwestern + Argonne Institute for Scientific and Engineering Excellence": [
+      "US"
+    ],
+    "Northwestern Polytechnical University": [
+      "CN"
+    ],
+    "Northwestern University": [
+      "US"
+    ],
+    "Norwegian University of Life Sciences": [
+      "NO"
+    ],
+    "Norwegian University of Science and Technology": [
+      "NO"
+    ],
+    "Nottingham Trent University": [
+      "GB"
+    ],
+    "O. P. Jindal Global University": [
+      "IN"
+    ],
+    "Oberlin College": [
+      "US"
+    ],
+    "Obuda University": [
+      "HU"
+    ],
+    "Ocean University of China": [
+      "CN"
+    ],
+    "October 6 University": [
+      "EG"
+    ],
+    "Offenburg University of Applied Sciences": [
+      "DE"
+    ],
+    "Ohio University": [
+      "US"
+    ],
+    "Oita University": [
+      "JP"
+    ],
+    "Okayama University": [
+      "JP"
+    ],
+    "Okinawa Institute of Science and Technology Graduate University": [
+      "JP"
+    ],
+    "Oklahoma State University": [
+      "US"
+    ],
+    "Old Dominion University": [
+      "US"
+    ],
+    "Ollscoil na Gaillimhe – University of Galway": [
+      "IE"
+    ],
+    "Ontario Tech University": [
+      "CA"
+    ],
+    "Oregon Health & Science University": [
+      "US"
+    ],
+    "Oregon State University": [
+      "US"
+    ],
+    "Osaka Metropolitan University": [
+      "JP"
+    ],
+    "Osnabrück University": [
+      "DE"
+    ],
+    "Otto-von-Guericke-Universität Magdeburg": [
+      "DE"
+    ],
+    "Oxford Brookes University": [
+      "GB"
+    ],
+    "PFH Private University of Applied Sciences": [
+      "DE"
+    ],
+    "PLA Navy Submarine Academy": [
+      "CN"
+    ],
+    "Paderborn University": [
+      "DE"
+    ],
+    "Palestine Technical University - Kadoorie": [
+      "PS"
+    ],
+    "Pan African University Institute for Basic Sciences, Technology and Innovation": [
+      "KE"
+    ],
+    "Paracelsus Medical University": [
+      "AT"
+    ],
+    "Paracelsus Medizinische Privatuniversität": [
+      "DE"
+    ],
+    "Parahyangan Catholic University": [
+      "ID"
+    ],
+    "Paris School of Economics": [
+      "FR"
+    ],
+    "Parthenope University of Naples": [
+      "IT"
+    ],
+    "Patuakhali Science and Technology University": [
+      "BD"
+    ],
+    "Pavol Jozef Šafárik University in Košice": [
+      "SK"
+    ],
+    "Peking University": [
+      "CN"
+    ],
+    "Pennsylvania State University": [
+      "US"
+    ],
+    "Philipps University of Marburg": [
+      "DE"
+    ],
+    "Pohang University of Science and Technology": [
+      "KR"
+    ],
+    "Politecnico di Milano": [
+      "IT"
+    ],
+    "Politecnico di Torino": [
+      "IT"
+    ],
+    "Polytechnic University of Bari": [
+      "IT"
+    ],
+    "Polytechnique Montréal": [
+      "CA"
+    ],
+    "Pondicherry University": [
+      "IN"
+    ],
+    "Pontificia Universidad Católica de Chile": [
+      "CL"
+    ],
+    "Pontificia Universidad Católica de Valparaíso": [
+      "CL"
+    ],
+    "Pontificia Universidad Católica del Ecuador": [
+      "EC"
+    ],
+    "Pontificia Universidad Javeriana": [
+      "CO"
+    ],
+    "Port Said University": [
+      "EG"
+    ],
+    "Poznan University of Medical Sciences": [
+      "PL"
+    ],
+    "Prairie View A&M University": [
+      "US"
+    ],
+    "Presidency University": [
+      "BD",
+      "IN"
+    ],
+    "Prince Mohammad bin Fahd University": [
+      "SA"
+    ],
+    "Prince Sattam Bin Abdulaziz University": [
+      "SA"
+    ],
+    "Prince Sultan University": [
+      "SA"
+    ],
+    "Prince of Songkla University": [
+      "TH"
+    ],
+    "Princess Nourah bint Abdulrahman University": [
+      "SA"
+    ],
+    "Princeton University": [
+      "US"
+    ],
+    "Pukyong National University": [
+      "KR"
+    ],
+    "Purdue University West Lafayette": [
+      "US"
+    ],
+    "Purdue University in Indianapolis": [
+      "US"
+    ],
+    "Pusan National University": [
+      "KR"
+    ],
+    "Qassim University": [
+      "SA"
+    ],
+    "Qatar University": [
+      "QA"
+    ],
+    "Qena University": [
+      "EG"
+    ],
+    "Quaid-e-Awam University of Engineering, Science and Technology": [
+      "PK"
+    ],
+    "Queen Mary University of London": [
+      "GB"
+    ],
+    "Queen's University": [
+      "CA"
+    ],
+    "Queen's University Belfast": [
+      "GB"
+    ],
+    "R.V. College of Engineering": [
+      "IN"
+    ],
+    "RMIT University": [
+      "AU"
+    ],
+    "RWTH Aachen University": [
+      "DE"
+    ],
+    "Rabdan Academy": [
+      "AE"
+    ],
+    "Radboud University Nijmegen": [
+      "NL"
+    ],
+    "Rajalakshmi Institute of Technology": [
+      "IN"
+    ],
+    "Rajshahi University of Engineering and Technology": [
+      "BD"
+    ],
+    "Ramkhamhaeng University": [
+      "TH"
+    ],
+    "Reed College": [
+      "US"
+    ],
+    "Renaissance Computing Institute": [
+      "US"
+    ],
+    "Rensselaer Polytechnic Institute": [
+      "US"
+    ],
+    "Reykjavík University": [
+      "IS"
+    ],
+    "Riau University": [
+      "ID"
+    ],
+    "Rice University": [
+      "US"
+    ],
+    "Rikkyo University": [
+      "JP"
+    ],
+    "Riphah International University": [
+      "PK"
+    ],
+    "Ritsumeikan University": [
+      "JP"
+    ],
+    "Rochester Institute of Technology": [
+      "US"
+    ],
+    "Rochester Institute of Technology - Dubai": [
+      "AE"
+    ],
+    "Rockefeller University": [
+      "US"
+    ],
+    "Roma Tre University": [
+      "IT"
+    ],
+    "Rosalind Franklin Institute": [
+      "GB"
+    ],
+    "Roskilde University": [
+      "DK"
+    ],
+    "Royal Academy of Music": [
+      "DK"
+    ],
+    "Royal College of Surgeons in Ireland": [
+      "IE"
+    ],
+    "Royal Holloway University of London": [
+      "GB"
+    ],
+    "Ruhr University Bochum": [
+      "DE"
+    ],
+    "Ruppin Academic Center": [
+      "IL"
+    ],
+    "Rutgers, The State University of New Jersey": [
+      "US"
+    ],
+    "SHOWA Medical University": [
+      "JP"
+    ],
+    "SR University": [
+      "IN"
+    ],
+    "SRM Institute of Science and Technology": [
+      "IN"
+    ],
+    "SRM University Delhi-NCR, Sonepat, Haryana": [
+      "IN"
+    ],
+    "SRM University, Andhra Pradesh": [
+      "IN"
+    ],
+    "SUNY New Paltz": [
+      "US"
+    ],
+    "SUNY Upstate Medical University": [
+      "US"
+    ],
+    "Saarland University": [
+      "DE"
+    ],
+    "Sahand University of Technology": [
+      "IR"
+    ],
+    "Saint Louis University": [
+      "US"
+    ],
+    "Saitama University": [
+      "JP"
+    ],
+    "Salaam University": [
+      "SO"
+    ],
+    "Salahaddin University-Erbil": [
+      "IQ"
+    ],
+    "Sam Houston State University": [
+      "US"
+    ],
+    "San Diego State University": [
+      "US"
+    ],
+    "San Francisco State University": [
+      "US"
+    ],
+    "San Jose State University": [
+      "US"
+    ],
+    "Sanaka Educational Trust’s Group of Institutions": [
+      "IN"
+    ],
+    "Santa Clara University": [
+      "US"
+    ],
+    "Sapienza University of Rome": [
+      "IT"
+    ],
+    "Sardar Patel University": [
+      "IN"
+    ],
+    "Saveetha University": [
+      "IN"
+    ],
+    "Saveh University of Medical Sciences": [
+      "IR"
+    ],
+    "Scuola Internazionale Superiore di Studi Avanzati": [
+      "IT"
+    ],
+    "Scuola Normale Superiore": [
+      "IT"
+    ],
+    "Scuola Superiore Sant'Anna": [
+      "IT"
+    ],
+    "Sechenov University": [
+      "RU"
+    ],
+    "Sefako Makgatho Health Sciences University": [
+      "ZA"
+    ],
+    "Sejong University": [
+      "KR"
+    ],
+    "Selçuk University": [
+      "TR"
+    ],
+    "Semmelweis University": [
+      "HU"
+    ],
+    "Sendai Seiyo Gakuin College": [
+      "JP"
+    ],
+    "Seoul National University": [
+      "KR"
+    ],
+    "Seoul National University of Science and Technology": [
+      "KR"
+    ],
+    "Seoul School of Integrated Sciences and Technologies": [
+      "KR"
+    ],
+    "Shaanxi University of Technology": [
+      "CN"
+    ],
+    "Shahid Beheshti University": [
+      "IR"
+    ],
+    "Shahid Rajaee Teacher Training University": [
+      "IR"
+    ],
+    "Shandong Jianzhu University": [
+      "CN"
+    ],
+    "Shandong University": [
+      "CN"
+    ],
+    "Shandong University of Technology": [
+      "CN"
+    ],
+    "Shandong Xiehe University": [
+      "CN"
+    ],
+    "Shanghai Innovation Institute": [
+      "CN"
+    ],
+    "Shanghai Jiao Tong University": [
+      "CN"
+    ],
+    "Shanghai Ocean University": [
+      "CN"
+    ],
+    "Shanghai University of Traditional Chinese Medicine": [
+      "CN"
+    ],
+    "Shanxi Medical University": [
+      "CN"
+    ],
+    "Shaoyang University": [
+      "CN"
+    ],
+    "Shaqra University": [
+      "SA"
+    ],
+    "Sharda University": [
+      "IN"
+    ],
+    "Sharif University of Technology": [
+      "IR"
+    ],
+    "Sheffield Hallam University": [
+      "GB"
+    ],
+    "Shenyang Institute of Engineering": [
+      "CN"
+    ],
+    "Shenyang Pharmaceutical University": [
+      "CN"
+    ],
+    "Shenzhen University": [
+      "CN"
+    ],
+    "Shibaura Institute of Technology": [
+      "JP"
+    ],
+    "Shiga University of Medical Science": [
+      "JP"
+    ],
+    "Shimane University": [
+      "JP"
+    ],
+    "Shinhan University": [
+      "KR"
+    ],
+    "Shizuoka University": [
+      "JP"
+    ],
+    "Shoolini University": [
+      "IN"
+    ],
+    "Siddhartha Academy of Higher Education": [
+      "IN"
+    ],
+    "Sidi Mohamed Ben Abdellah University": [
+      "MA"
+    ],
+    "Siena College": [
+      "US"
+    ],
+    "Sigmund Freud Privatuniversität - Standort Mailand": [
+      "IT"
+    ],
+    "Sigmund Freud Privatuniversität Wien": [
+      "AT"
+    ],
+    "Siirt Üniversitesi": [
+      "TR"
+    ],
+    "Sikkim Manipal University": [
+      "IN"
+    ],
+    "Simon Fraser University": [
+      "CA"
+    ],
+    "Singapore-MIT Alliance for Research and Technology": [
+      "SG"
+    ],
+    "Sir Syed CASE Institute of Technology": [
+      "PK"
+    ],
+    "Sogang University": [
+      "KR"
+    ],
+    "Sohag University": [
+      "EG"
+    ],
+    "Sona College of Technology": [
+      "IN"
+    ],
+    "Sonora Institute of Technology": [
+      "MX"
+    ],
+    "Sookmyung Women's University": [
+      "KR"
+    ],
+    "Soonchunhyang University": [
+      "KR"
+    ],
+    "Sorbonne Université": [
+      "FR"
+    ],
+    "South China Normal University": [
+      "CN"
+    ],
+    "South China University of Technology": [
+      "CN"
+    ],
+    "Southeast Community College": [
+      "US"
+    ],
+    "Southeast University": [
+      "CN"
+    ],
+    "Southern Methodist University": [
+      "US"
+    ],
+    "Southern Technical University": [
+      "IQ"
+    ],
+    "Southern University of Science and Technology": [
+      "CN"
+    ],
+    "Southwest Jiaotong University": [
+      "CN"
+    ],
+    "Sri Sai University": [
+      "IN"
+    ],
+    "Sri Sivasubramaniya Nadar College of Engineering": [
+      "IN"
+    ],
+    "Sri Venkateswara College of Engineering Tirupati": [
+      "IN"
+    ],
+    "Ss. Cyril and Methodius University in Skopje": [
+      "MK"
+    ],
+    "St George's, University of London": [
+      "GB"
+    ],
+    "St Petersburg University": [
+      "RU"
+    ],
+    "St. Francis Xavier University": [
+      "CA"
+    ],
+    "St. John's University": [
+      "US"
+    ],
+    "Stanford University": [
+      "US"
+    ],
+    "State Marine Technical University of St. Petersburg": [
+      "RU"
+    ],
+    "Stockholm University": [
+      "SE"
+    ],
+    "Stony Brook University": [
+      "US"
+    ],
+    "Stuttgart Center for Simulation Science": [
+      "DE"
+    ],
+    "Suez Canal University": [
+      "EG"
+    ],
+    "Suez University": [
+      "EG"
+    ],
+    "Sukkur IBA University": [
+      "PK"
+    ],
+    "Sungkyunkwan University": [
+      "KR"
+    ],
+    "Sunway University": [
+      "MY"
+    ],
+    "Superior University": [
+      "PK"
+    ],
+    "Swansea University": [
+      "GB"
+    ],
+    "Swedish University of Agricultural Sciences": [
+      "SE"
+    ],
+    "Swinburne University of Technology": [
+      "AU"
+    ],
+    "Swinburne University of Technology Sarawak Campus": [
+      "MY"
+    ],
+    "Symbiosis International (Deemed University)": [
+      "IN"
+    ],
+    "Syracuse University": [
+      "US"
+    ],
+    "TU Bergakademie Freiberg": [
+      "DE"
+    ],
+    "TU Dortmund University": [
+      "DE"
+    ],
+    "TU Wien": [
+      "AT"
+    ],
+    "Tafila Technical University": [
+      "JO"
+    ],
+    "Taibah University": [
+      "SA"
+    ],
+    "Taif University": [
+      "SA"
+    ],
+    "Taipei Medical University": [
+      "TW"
+    ],
+    "Taishan University": [
+      "CN"
+    ],
+    "Taiyuan University of Science and Technology": [
+      "CN"
+    ],
+    "Tallinn University of Technology": [
+      "EE"
+    ],
+    "Tampere University": [
+      "FI"
+    ],
+    "Tashkent State Technical University named after Islam Karimov": [
+      "UZ"
+    ],
+    "Tashkent State University of Economics": [
+      "UZ"
+    ],
+    "Tashkent University of Information Technology": [
+      "UZ"
+    ],
+    "Tata Institute of Fundamental Research": [
+      "IN"
+    ],
+    "Taylor's University": [
+      "MY"
+    ],
+    "Technical University of Applied Sciences Würzburg-Schweinfurt": [
+      "DE"
+    ],
+    "Technical University of Cluj-Napoca": [
+      "RO"
+    ],
+    "Technical University of Denmark": [
+      "DK"
+    ],
+    "Technical University of Munich": [
+      "DE"
+    ],
+    "Technical University of Sofia": [
+      "BG"
+    ],
+    "Technical and Vocational University": [
+      "IR"
+    ],
+    "Technion – Israel Institute of Technology": [
+      "IL"
+    ],
+    "Technische Hochschule Ingolstadt": [
+      "DE"
+    ],
+    "Technische Universität Berlin": [
+      "DE"
+    ],
+    "Technische Universität Braunschweig": [
+      "DE"
+    ],
+    "Technische Universität Darmstadt": [
+      "DE"
+    ],
+    "Technische Universität Dresden": [
+      "DE"
+    ],
+    "Technological University Dublin": [
+      "IE"
+    ],
+    "Tecnológico Nacional de México, Campus Pachuca": [
+      "MX"
+    ],
+    "Tecnológico de Monterrey": [
+      "MX"
+    ],
+    "Tehran University of Medical Sciences": [
+      "IR"
+    ],
+    "Teikyo University": [
+      "JP"
+    ],
+    "Tel Aviv University": [
+      "IL"
+    ],
+    "Telkom University": [
+      "ID"
+    ],
+    "Tennessee Technological University": [
+      "US"
+    ],
+    "Texas A&M International University": [
+      "US"
+    ],
+    "Texas A&M University": [
+      "US"
+    ],
+    "Texas A&M University – Corpus Christi": [
+      "US"
+    ],
+    "Texas Materials Institute": [
+      "US"
+    ],
+    "The Apollo University": [
+      "IN"
+    ],
+    "The Graduate Center, CUNY": [
+      "US"
+    ],
+    "The Graduate University for Advanced Studies, SOKENDAI": [
+      "JP"
+    ],
+    "The Hong Kong University of Science and Technology (Guangzhou)": [
+      "CN"
+    ],
+    "The Knowledge Hub Universities": [
+      "EG"
+    ],
+    "The Ohio State University": [
+      "US"
+    ],
+    "The Open University": [
+      "GB"
+    ],
+    "The University of Adelaide": [
+      "AU"
+    ],
+    "The University of Melbourne": [
+      "AU"
+    ],
+    "The University of Osaka": [
+      "JP"
+    ],
+    "The University of Queensland": [
+      "AU"
+    ],
+    "The University of Sydney": [
+      "AU"
+    ],
+    "The University of Texas Health Science Center at Houston": [
+      "US"
+    ],
+    "The University of Texas at Austin": [
+      "US"
+    ],
+    "The University of Texas at Dallas": [
+      "US"
+    ],
+    "The University of Texas at El Paso": [
+      "US"
+    ],
+    "The University of Texas at San Antonio": [
+      "US"
+    ],
+    "The University of Texas at Tyler": [
+      "US"
+    ],
+    "The University of Tokyo": [
+      "JP"
+    ],
+    "The University of Western Australia": [
+      "AU"
+    ],
+    "The Wallace H. Coulter Department of Biomedical Engineering": [
+      "US"
+    ],
+    "The Women University Multan": [
+      "PK"
+    ],
+    "Thomas Jefferson University": [
+      "US"
+    ],
+    "Thuyloi University": [
+      "VN"
+    ],
+    "Tiangong University": [
+      "CN"
+    ],
+    "Tianjin University": [
+      "CN"
+    ],
+    "Tianmushan Laboratory": [
+      "CN"
+    ],
+    "Tilburg University": [
+      "NL"
+    ],
+    "Tishk International University": [
+      "IQ"
+    ],
+    "Tohoku University": [
+      "JP"
+    ],
+    "Tokai University": [
+      "JP"
+    ],
+    "Tokoha University": [
+      "JP"
+    ],
+    "Tokushima University": [
+      "JP"
+    ],
+    "Tokyo City University": [
+      "JP"
+    ],
+    "Tokyo Denki University": [
+      "JP"
+    ],
+    "Tokyo Institute of Technology": [
+      "JP"
+    ],
+    "Tokyo International University": [
+      "JP"
+    ],
+    "Tokyo Medical and Dental University": [
+      "JP"
+    ],
+    "Tokyo Metropolitan University": [
+      "JP"
+    ],
+    "Tokyo University of Agriculture and Technology": [
+      "JP"
+    ],
+    "Tokyo University of Marine Science and Technology": [
+      "JP"
+    ],
+    "Tokyo University of Science": [
+      "JP"
+    ],
+    "Tokyo Women's Medical University": [
+      "JP"
+    ],
+    "Ton Duc Thang University": [
+      "VN"
+    ],
+    "Tongji University": [
+      "CN"
+    ],
+    "Torrens University Australia": [
+      "AU"
+    ],
+    "Transilvania University of Brașov": [
+      "RO"
+    ],
+    "Trier University of Applied Sciences": [
+      "DE"
+    ],
+    "Trine University": [
+      "US"
+    ],
+    "Trinity College Dublin": [
+      "IE"
+    ],
+    "Tsinghua University": [
+      "CN"
+    ],
+    "Tulane University": [
+      "US"
+    ],
+    "Tunis University": [
+      "TN"
+    ],
+    "Tunisia Polytechnic School": [
+      "TN"
+    ],
+    "Tuskegee University": [
+      "US"
+    ],
+    "Tzu Chi University": [
+      "TW"
+    ],
+    "UCL Queen Square Institute of Neurology": [
+      "GB"
+    ],
+    "UCLouvain": [
+      "BE"
+    ],
+    "UNSW Sydney": [
+      "AU"
+    ],
+    "Udon Thani Rajabhat University": [
+      "TH"
+    ],
+    "UiT The Arctic University of Norway": [
+      "NO"
+    ],
+    "Ukrainian Catholic University": [
+      "UA"
+    ],
+    "Ukrainian Engineering Pedagogics Academy": [
+      "UA"
+    ],
+    "Umeå University": [
+      "SE"
+    ],
+    "Umm al-Qura University": [
+      "SA"
+    ],
+    "UniDistance Suisse": [
+      "CH"
+    ],
+    "UniNettuno University": [
+      "IT"
+    ],
+    "Unidades Tecnológicas de Santander": [
+      "CO"
+    ],
+    "United Arab Emirates University": [
+      "AE"
+    ],
+    "United International University": [
+      "BD"
+    ],
+    "United States Coast Guard Academy": [
+      "US"
+    ],
+    "Universidad Adolfo Ibáñez": [
+      "CL"
+    ],
+    "Universidad Andrés Bello": [
+      "CL"
+    ],
+    "Universidad Autónoma Metropolitana": [
+      "MX"
+    ],
+    "Universidad Autónoma de Ciudad Juárez": [
+      "MX"
+    ],
+    "Universidad Autónoma de Madrid": [
+      "ES"
+    ],
+    "Universidad Autónoma del Estado de Hidalgo": [
+      "MX"
+    ],
+    "Universidad Azteca": [
+      "MX"
+    ],
+    "Universidad Cardenal Herrera CEU": [
+      "ES"
+    ],
+    "Universidad Carlos III de Madrid": [
+      "ES"
+    ],
+    "Universidad Católica de Murcia": [
+      "ES"
+    ],
+    "Universidad Católica del Maule": [
+      "CL"
+    ],
+    "Universidad Complutense de Madrid": [
+      "ES"
+    ],
+    "Universidad Distrital Francisco José de Caldas": [
+      "CO"
+    ],
+    "Universidad Espíritu Santo": [
+      "EC"
+    ],
+    "Universidad Estatal Península de Santa Elena": [
+      "EC"
+    ],
+    "Universidad Europea de Madrid": [
+      "ES"
+    ],
+    "Universidad Europea del Atlántico": [
+      "ES"
+    ],
+    "Universidad Indoamérica": [
+      "EC"
+    ],
+    "Universidad Indoamérica, Sede Quito": [
+      "EC"
+    ],
+    "Universidad Industrial de Santander": [
+      "CO"
+    ],
+    "Universidad Internacional Iberoamericana": [
+      "MX"
+    ],
+    "Universidad Internacional del Ecuador": [
+      "EC"
+    ],
+    "Universidad La Salle": [
+      "MX"
+    ],
+    "Universidad Nacional Autónoma de Honduras": [
+      "HN"
+    ],
+    "Universidad Nacional Autónoma de México": [
+      "MX"
+    ],
+    "Universidad Nacional Autónoma de México, Facultad de Estudios Superiores Iztacala": [
+      "MX"
+    ],
+    "Universidad Nacional de Colombia": [
+      "CO"
+    ],
+    "Universidad Nacional de Córdoba": [
+      "AR"
+    ],
+    "Universidad Nacional de Educación a Distancia": [
+      "ES"
+    ],
+    "Universidad Nacional de Entre Ríos": [
+      "AR"
+    ],
+    "Universidad Nacional de Ingeniería": [
+      "PE"
+    ],
+    "Universidad Nacional de Juliaca": [
+      "PE"
+    ],
+    "Universidad Nacional de La Plata": [
+      "AR"
+    ],
+    "Universidad Nacional de Moquegua": [
+      "PE"
+    ],
+    "Universidad Nacional del Altiplano": [
+      "PE"
+    ],
+    "Universidad Nebrija": [
+      "ES"
+    ],
+    "Universidad Pedagógica y Tecnológica de Colombia": [
+      "CO"
+    ],
+    "Universidad Politécnica de Madrid": [
+      "ES"
+    ],
+    "Universidad Pontificia Comillas": [
+      "ES"
+    ],
+    "Universidad Pública de Navarra (UPNA)": [
+      "ES"
+    ],
+    "Universidad Rey Juan Carlos": [
+      "ES"
+    ],
+    "Universidad Ricardo Palma": [
+      "PE"
+    ],
+    "Universidad San Jorge": [
+      "ES"
+    ],
+    "Universidad San Sebastián": [
+      "CL"
+    ],
+    "Universidad Santo Tomás": [
+      "CL"
+    ],
+    "Universidad Surcolombiana": [
+      "CO"
+    ],
+    "Universidad Tecnológica de Pereira": [
+      "CO"
+    ],
+    "Universidad Torcuato Di Tella": [
+      "AR"
+    ],
+    "Universidad Técnica Federico Santa María": [
+      "CL"
+    ],
+    "Universidad Técnica de Manabí": [
+      "EC"
+    ],
+    "Universidad Yachay Tech": [
+      "EC"
+    ],
+    "Universidad a Distancia de Madrid": [
+      "ES"
+    ],
+    "Universidad de Alcalá": [
+      "ES"
+    ],
+    "Universidad de Antioquia": [
+      "CO"
+    ],
+    "Universidad de Buenos Aires": [
+      "AR"
+    ],
+    "Universidad de Burgos": [
+      "ES"
+    ],
+    "Universidad de Cantabria": [
+      "ES"
+    ],
+    "Universidad de Chile": [
+      "CL"
+    ],
+    "Universidad de Córdoba": [
+      "CO"
+    ],
+    "Universidad de Extremadura": [
+      "ES"
+    ],
+    "Universidad de Granada": [
+      "ES"
+    ],
+    "Universidad de Guadalajara": [
+      "MX"
+    ],
+    "Universidad de Ingeniería y Tecnología": [
+      "PE"
+    ],
+    "Universidad de Jaén": [
+      "ES"
+    ],
+    "Universidad de La Laguna": [
+      "ES"
+    ],
+    "Universidad de Las Américas": [
+      "EC"
+    ],
+    "Universidad de Las Palmas de Gran Canaria": [
+      "ES"
+    ],
+    "Universidad de León": [
+      "ES"
+    ],
+    "Universidad de Los Andes": [
+      "CO"
+    ],
+    "Universidad de Murcia": [
+      "ES"
+    ],
+    "Universidad de Málaga": [
+      "ES"
+    ],
+    "Universidad de O'Higgins": [
+      "CL"
+    ],
+    "Universidad de Salamanca": [
+      "ES"
+    ],
+    "Universidad de Santiago de Chile": [
+      "CL"
+    ],
+    "Universidad de Sevilla": [
+      "ES"
+    ],
+    "Universidad de Talca": [
+      "CL"
+    ],
+    "Universidad de Valladolid": [
+      "ES"
+    ],
+    "Universidad de Valparaíso": [
+      "CL"
+    ],
+    "Universidad de Zaragoza": [
+      "ES"
+    ],
+    "Universidad de la Romana": [
+      "DO"
+    ],
+    "Universidad de las Fuerzas Armadas ESPE": [
+      "EC"
+    ],
+    "Universidad de los Andes": [
+      "CL"
+    ],
+    "Universidad del Bío-Bío": [
+      "CL"
+    ],
+    "Universidad del Norte": [
+      "CO"
+    ],
+    "Universidade Cidade de São Paulo": [
+      "BR"
+    ],
+    "Universidade Estadual Paulista (Unesp)": [
+      "BR"
+    ],
+    "Universidade Estadual de Campinas (UNICAMP)": [
+      "BR"
+    ],
+    "Universidade Estadual de Feira de Santana": [
+      "BR"
+    ],
+    "Universidade Estadual de Ponta Grossa": [
+      "BR"
+    ],
+    "Universidade Estadual de Santa Cruz": [
+      "BR"
+    ],
+    "Universidade Estadual do Centro-Oeste": [
+      "BR"
+    ],
+    "Universidade Federal Rural de Pernambuco": [
+      "BR"
+    ],
+    "Universidade Federal de Alagoas": [
+      "BR"
+    ],
+    "Universidade Federal de Goiás": [
+      "BR"
+    ],
+    "Universidade Federal de Itajubá": [
+      "BR"
+    ],
+    "Universidade Federal de Juiz de Fora": [
+      "BR"
+    ],
+    "Universidade Federal de Minas Gerais": [
+      "BR"
+    ],
+    "Universidade Federal de Ouro Preto": [
+      "BR"
+    ],
+    "Universidade Federal de Pernambuco": [
+      "BR"
+    ],
+    "Universidade Federal de Santa Catarina": [
+      "BR"
+    ],
+    "Universidade Federal de Santa Maria": [
+      "BR"
+    ],
+    "Universidade Federal de São Carlos": [
+      "BR"
+    ],
+    "Universidade Federal de Viçosa": [
+      "BR"
+    ],
+    "Universidade Federal do ABC": [
+      "BR"
+    ],
+    "Universidade Federal do Ceará": [
+      "BR"
+    ],
+    "Universidade Federal do Espírito Santo": [
+      "BR"
+    ],
+    "Universidade Federal do Pará": [
+      "BR"
+    ],
+    "Universidade Federal do Piauí": [
+      "BR"
+    ],
+    "Universidade Federal do Rio Grande": [
+      "BR"
+    ],
+    "Universidade Federal do Rio Grande do Norte": [
+      "BR"
+    ],
+    "Universidade Federal do Rio Grande do Sul": [
+      "BR"
+    ],
+    "Universidade Federal do Rio de Janeiro": [
+      "BR"
+    ],
+    "Universidade Internacional do Cuanza": [
+      "AO"
+    ],
+    "Universidade Lusófona de Humanidades e Tecnologias": [
+      "PT"
+    ],
+    "Universidade Nova de Lisboa": [
+      "PT"
+    ],
+    "Universidade Paulista": [
+      "BR"
+    ],
+    "Universidade Politécnica de Portalegre": [
+      "PT"
+    ],
+    "Universidade Politécnica do Cávado e do Ave": [
+      "PT"
+    ],
+    "Universidade Tecnológica Federal do Paraná": [
+      "BR"
+    ],
+    "Universidade Veiga de Almeida": [
+      "BR"
+    ],
+    "Universidade da Coruña": [
+      "ES"
+    ],
+    "Universidade de Brasília": [
+      "BR"
+    ],
+    "Universidade de Santiago de Compostela": [
+      "ES"
+    ],
+    "Universidade de São Paulo": [
+      "BR"
+    ],
+    "Universidade de Vigo": [
+      "ES"
+    ],
+    "Universidade do Estado de Santa Catarina": [
+      "BR"
+    ],
+    "Universidade do Estado do Rio de Janeiro": [
+      "BR"
+    ],
+    "Universidade do Porto": [
+      "PT"
+    ],
+    "Universidade do Sul de Santa Catarina": [
+      "BR"
+    ],
+    "Universitas Airlangga": [
+      "ID"
+    ],
+    "Universitas Syiah Kuala": [
+      "ID"
+    ],
+    "Universitas Teknokrat Indonesia": [
+      "ID"
+    ],
+    "Universitas Trisakti": [
+      "ID"
+    ],
+    "Universitat Autònoma de Barcelona": [
+      "ES"
+    ],
+    "Universitat Internacional de Catalunya": [
+      "ES"
+    ],
+    "Universitat Politècnica de Catalunya": [
+      "ES"
+    ],
+    "Universitat Politècnica de València": [
+      "ES"
+    ],
+    "Universitat Pompeu Fabra": [
+      "ES"
+    ],
+    "Universitat Ramon Llull": [
+      "ES"
+    ],
+    "Universitat Rovira i Virgili": [
+      "ES"
+    ],
+    "Universitat de Barcelona": [
+      "ES"
+    ],
+    "Universitat de Girona": [
+      "ES"
+    ],
+    "Universitat de Lleida": [
+      "ES"
+    ],
+    "Universitat de Miguel Hernández d'Elx": [
+      "ES"
+    ],
+    "Universitat de València": [
+      "ES"
+    ],
+    "Universitat de les Illes Balears": [
+      "ES"
+    ],
+    "Universitatea Din Petrosani": [
+      "RO"
+    ],
+    "Universitatea Națională de Știință și Tehnologie Politehnica București": [
+      "RO"
+    ],
+    "Universiti Brunei Darussalam": [
+      "BN"
+    ],
+    "Universiti Malaysia Perlis": [
+      "MY"
+    ],
+    "Universiti Malaysia Sarawak": [
+      "MY"
+    ],
+    "Universiti Putra Malaysia": [
+      "MY"
+    ],
+    "Universiti Teknologi Petronas": [
+      "MY"
+    ],
+    "Universiti Tenaga Nasional": [
+      "MY"
+    ],
+    "Universiti of Malaysia Sabah": [
+      "MY"
+    ],
+    "University College Cork": [
+      "IE"
+    ],
+    "University College Dublin": [
+      "IE"
+    ],
+    "University College London": [
+      "GB"
+    ],
+    "University Ferhat Abbas of Setif": [
+      "DZ"
+    ],
+    "University Frères Mentouri Constantine 1": [
+      "DZ"
+    ],
+    "University Mohamed Boudiaf of M'sila": [
+      "DZ"
+    ],
+    "University Mohamed El Bachir El Ibrahimi of Bordj Bou Arreridj": [
+      "DZ"
+    ],
+    "University Niccolò Cusano": [
+      "IT"
+    ],
+    "University Yahia Fares of Medea": [
+      "DZ"
+    ],
+    "University at Albany, State University of New York": [
+      "US"
+    ],
+    "University at Buffalo, State University of New York": [
+      "US"
+    ],
+    "University for Business and Technology": [
+      "XK"
+    ],
+    "University of Aberdeen": [
+      "GB"
+    ],
+    "University of Abou Bekr Belkaïd": [
+      "DZ"
+    ],
+    "University of Agder": [
+      "NO"
+    ],
+    "University of Agriculture Faisalabad": [
+      "PK"
+    ],
+    "University of Aizu": [
+      "JP"
+    ],
+    "University of Al-Qadisiyah": [
+      "IQ"
+    ],
+    "University of Alabama": [
+      "US"
+    ],
+    "University of Alabama at Birmingham": [
+      "US"
+    ],
+    "University of Alaska Fairbanks": [
+      "US"
+    ],
+    "University of Alberta": [
+      "CA"
+    ],
+    "University of Algarve": [
+      "PT"
+    ],
+    "University of Alicante": [
+      "ES"
+    ],
+    "University of Amsterdam": [
+      "NL"
+    ],
+    "University of Antwerp": [
+      "BE"
+    ],
+    "University of Applied Sciences St Pölten": [
+      "AT"
+    ],
+    "University of Applied Sciences Upper Austria": [
+      "AT"
+    ],
+    "University of Applied Sciences and Arts of Southern Switzerland": [
+      "CH"
+    ],
+    "University of Arizona": [
+      "US"
+    ],
+    "University of Arizona College of Medicine- Phoenix": [
+      "US"
+    ],
+    "University of Arkansas at Fayetteville": [
+      "US"
+    ],
+    "University of Auckland": [
+      "NZ"
+    ],
+    "University of Augsburg": [
+      "DE"
+    ],
+    "University of Aveiro": [
+      "PT"
+    ],
+    "University of Babylon": [
+      "IQ"
+    ],
+    "University of Baghdad": [
+      "IQ"
+    ],
+    "University of Bari Aldo Moro": [
+      "IT"
+    ],
+    "University of Basel": [
+      "CH"
+    ],
+    "University of Basrah": [
+      "IQ"
+    ],
+    "University of Bath": [
+      "GB"
+    ],
+    "University of Batna 2": [
+      "DZ"
+    ],
+    "University of Bayreuth": [
+      "DE"
+    ],
+    "University of Beira Interior": [
+      "PT"
+    ],
+    "University of Belgrade": [
+      "RS"
+    ],
+    "University of Bergamo": [
+      "IT"
+    ],
+    "University of Bergen": [
+      "NO"
+    ],
+    "University of Bern": [
+      "CH"
+    ],
+    "University of Birmingham": [
+      "GB"
+    ],
+    "University of Bisha": [
+      "SA"
+    ],
+    "University of Biskra": [
+      "DZ"
+    ],
+    "University of Blida": [
+      "DZ"
+    ],
+    "University of Bologna": [
+      "IT"
+    ],
+    "University of Bonn": [
+      "DE"
+    ],
+    "University of Bouira": [
+      "DZ"
+    ],
+    "University of Boumerdes": [
+      "DZ"
+    ],
+    "University of Brawijaya": [
+      "ID"
+    ],
+    "University of Bremen": [
+      "DE"
+    ],
+    "University of Brescia": [
+      "IT"
+    ],
+    "University of Bridgeport": [
+      "US"
+    ],
+    "University of Bristol": [
+      "GB"
+    ],
+    "University of British Columbia": [
+      "CA"
+    ],
+    "University of British Columbia, Okanagan Campus": [
+      "CA"
+    ],
+    "University of Bucharest": [
+      "RO"
+    ],
+    "University of Buner": [
+      "PK"
+    ],
+    "University of Business and Technology": [
+      "SA"
+    ],
+    "University of Béjaïa": [
+      "DZ"
+    ],
+    "University of Cagliari": [
+      "IT"
+    ],
+    "University of Calabar": [
+      "NG"
+    ],
+    "University of Calabria": [
+      "IT"
+    ],
+    "University of Calgary": [
+      "CA"
+    ],
+    "University of California San Diego": [
+      "US"
+    ],
+    "University of California System": [
+      "US"
+    ],
+    "University of California, Berkeley": [
+      "US"
+    ],
+    "University of California, Davis": [
+      "US"
+    ],
+    "University of California, Irvine": [
+      "US"
+    ],
+    "University of California, Los Angeles": [
+      "US"
+    ],
+    "University of California, Merced": [
+      "US"
+    ],
+    "University of California, Riverside": [
+      "US"
+    ],
+    "University of California, San Francisco": [
+      "US"
+    ],
+    "University of California, Santa Barbara": [
+      "US"
+    ],
+    "University of California, Santa Cruz": [
+      "US"
+    ],
+    "University of Cambridge": [
+      "GB"
+    ],
+    "University of Campania \"Luigi Vanvitelli\"": [
+      "IT"
+    ],
+    "University of Canterbury": [
+      "NZ"
+    ],
+    "University of Cape Town": [
+      "ZA"
+    ],
+    "University of Carthage": [
+      "TN"
+    ],
+    "University of Castilla-La Mancha": [
+      "ES"
+    ],
+    "University of Catania": [
+      "IT"
+    ],
+    "University of Central Florida": [
+      "US"
+    ],
+    "University of Chicago": [
+      "US"
+    ],
+    "University of Chieti-Pescara": [
+      "IT"
+    ],
+    "University of Chinese Academy of Sciences": [
+      "CN"
+    ],
+    "University of Cincinnati": [
+      "US"
+    ],
+    "University of Coimbra": [
+      "PT"
+    ],
+    "University of Cologne": [
+      "DE"
+    ],
+    "University of Colorado Anschutz": [
+      "US"
+    ],
+    "University of Colorado Boulder": [
+      "US"
+    ],
+    "University of Colorado Denver": [
+      "US"
+    ],
+    "University of Colorado System": [
+      "US"
+    ],
+    "University of Copenhagen": [
+      "DK"
+    ],
+    "University of Cyprus": [
+      "CY"
+    ],
+    "University of Debrecen": [
+      "HU"
+    ],
+    "University of Defence": [
+      "CZ"
+    ],
+    "University of Delaware": [
+      "US"
+    ],
+    "University of Delhi": [
+      "IN"
+    ],
+    "University of Derby": [
+      "GB"
+    ],
+    "University of Dhaka": [
+      "BD"
+    ],
+    "University of Doha for Science and Technology": [
+      "QA"
+    ],
+    "University of Douala": [
+      "CM"
+    ],
+    "University of Duisburg-Essen": [
+      "DE"
+    ],
+    "University of Dundee": [
+      "GB"
+    ],
+    "University of East Anglia": [
+      "GB"
+    ],
+    "University of East Sarajevo": [
+      "BA"
+    ],
+    "University of Eastern Finland": [
+      "FI"
+    ],
+    "University of Edinburgh": [
+      "GB"
+    ],
+    "University of Education": [
+      "PK"
+    ],
+    "University of Electronic Science and Technology of China": [
+      "CN"
+    ],
+    "University of Eloued": [
+      "DZ"
+    ],
+    "University of Engineering and Technology Peshawar": [
+      "PK"
+    ],
+    "University of Essex": [
+      "GB"
+    ],
+    "University of Exeter": [
+      "GB"
+    ],
+    "University of Faisalabad": [
+      "PK"
+    ],
+    "University of Florence": [
+      "IT"
+    ],
+    "University of Florida": [
+      "US"
+    ],
+    "University of Freiburg": [
+      "DE"
+    ],
+    "University of French Guiana": [
+      "GF"
+    ],
+    "University of Fribourg": [
+      "CH"
+    ],
+    "University of Gabès": [
+      "TN"
+    ],
+    "University of Gafsa": [
+      "TN"
+    ],
+    "University of Geneva": [
+      "CH"
+    ],
+    "University of Genoa": [
+      "IT"
+    ],
+    "University of Georgia": [
+      "US"
+    ],
+    "University of Glasgow": [
+      "GB"
+    ],
+    "University of Gloucestershire": [
+      "GB"
+    ],
+    "University of Gothenburg": [
+      "SE"
+    ],
+    "University of Graz": [
+      "AT"
+    ],
+    "University of Groningen": [
+      "NL"
+    ],
+    "University of Guelma": [
+      "DZ"
+    ],
+    "University of Göttingen": [
+      "DE"
+    ],
+    "University of Ha'il": [
+      "SA"
+    ],
+    "University of Hafr Al-Batin": [
+      "SA"
+    ],
+    "University of Haifa": [
+      "IL"
+    ],
+    "University of Hawaii at Hilo": [
+      "US"
+    ],
+    "University of Hawaiʻi at Mānoa": [
+      "US"
+    ],
+    "University of Helsinki": [
+      "FI"
+    ],
+    "University of Hertfordshire": [
+      "GB"
+    ],
+    "University of Hong Kong": [
+      "HK"
+    ],
+    "University of Houston": [
+      "US"
+    ],
+    "University of Hull": [
+      "GB"
+    ],
+    "University of Hyderabad": [
+      "IN"
+    ],
+    "University of Ibadan": [
+      "NG"
+    ],
+    "University of Iceland": [
+      "IS"
+    ],
+    "University of Illinois Chicago": [
+      "US"
+    ],
+    "University of Illinois Chicago, Rockford campus": [
+      "US"
+    ],
+    "University of Illinois Urbana-Champaign": [
+      "US"
+    ],
+    "University of Indianapolis": [
+      "US"
+    ],
+    "University of Indonesia": [
+      "ID"
+    ],
+    "University of Ioannina": [
+      "GR"
+    ],
+    "University of Iowa": [
+      "US"
+    ],
+    "University of Jeddah": [
+      "SA"
+    ],
+    "University of Jijel": [
+      "DZ"
+    ],
+    "University of Johannesburg": [
+      "ZA"
+    ],
+    "University of Jordan": [
+      "JO"
+    ],
+    "University of Jyväskylä": [
+      "FI"
+    ],
+    "University of Kairouan": [
+      "TN"
+    ],
+    "University of Kaiserslautern": [
+      "DE"
+    ],
+    "University of Karachi": [
+      "PK"
+    ],
+    "University of Kashmir": [
+      "IN"
+    ],
+    "University of Kassel": [
+      "DE"
+    ],
+    "University of Kent": [
+      "GB"
+    ],
+    "University of Kentucky": [
+      "US"
+    ],
+    "University of Klagenfurt": [
+      "AT"
+    ],
+    "University of Konstanz": [
+      "DE"
+    ],
+    "University of Kragujevac": [
+      "RS"
+    ],
+    "University of Kufa": [
+      "IQ"
+    ],
+    "University of KwaZulu-Natal": [
+      "ZA"
+    ],
+    "University of L'Aquila": [
+      "IT"
+    ],
+    "University of Lagos": [
+      "NG"
+    ],
+    "University of Lahore": [
+      "PK"
+    ],
+    "University of Lausanne": [
+      "CH"
+    ],
+    "University of Leeds": [
+      "GB"
+    ],
+    "University of Leicester": [
+      "GB"
+    ],
+    "University of Lethbridge": [
+      "CA"
+    ],
+    "University of Limerick": [
+      "IE"
+    ],
+    "University of Limpopo": [
+      "ZA"
+    ],
+    "University of Lincoln": [
+      "GB"
+    ],
+    "University of Lisbon": [
+      "PT"
+    ],
+    "University of Liverpool": [
+      "GB"
+    ],
+    "University of Liège": [
+      "BE"
+    ],
+    "University of Ljubljana": [
+      "SI"
+    ],
+    "University of London": [
+      "GB"
+    ],
+    "University of Luxembourg": [
+      "LU"
+    ],
+    "University of Lübeck": [
+      "DE"
+    ],
+    "University of Macau": [
+      "MO"
+    ],
+    "University of Malaya": [
+      "MY"
+    ],
+    "University of Malta": [
+      "MT"
+    ],
+    "University of Manara": [
+      "IQ"
+    ],
+    "University of Manchester": [
+      "GB"
+    ],
+    "University of Mannheim": [
+      "DE"
+    ],
+    "University of Maribor": [
+      "SI"
+    ],
+    "University of Maryland, Baltimore": [
+      "US"
+    ],
+    "University of Maryland, Baltimore County": [
+      "US"
+    ],
+    "University of Maryland, College Park": [
+      "US"
+    ],
+    "University of Massachusetts Chan Medical School": [
+      "US"
+    ],
+    "University of Massachusetts Dartmouth": [
+      "US"
+    ],
+    "University of Memphis": [
+      "US"
+    ],
+    "University of Messina": [
+      "IT"
+    ],
+    "University of Michigan": [
+      "US"
+    ],
+    "University of Michigan–Dearborn": [
+      "US"
+    ],
+    "University of Milan": [
+      "IT"
+    ],
+    "University of Milano-Bicocca": [
+      "IT"
+    ],
+    "University of Minho": [
+      "PT"
+    ],
+    "University of Minnesota": [
+      "US"
+    ],
+    "University of Misan": [
+      "IQ"
+    ],
+    "University of Missouri": [
+      "US"
+    ],
+    "University of Missouri–Kansas City": [
+      "US"
+    ],
+    "University of Miyazaki": [
+      "JP"
+    ],
+    "University of Modena and Reggio Emilia": [
+      "IT"
+    ],
+    "University of Monastir": [
+      "TN"
+    ],
+    "University of Mons": [
+      "BE"
+    ],
+    "University of Mount Union": [
+      "US"
+    ],
+    "University of Music Detmold": [
+      "DE"
+    ],
+    "University of Music and Performing Arts Graz": [
+      "AT"
+    ],
+    "University of Music and Performing Arts Vienna": [
+      "AT"
+    ],
+    "University of Münster": [
+      "DE"
+    ],
+    "University of Naples Federico II": [
+      "IT"
+    ],
+    "University of Nebraska at Omaha": [
+      "US"
+    ],
+    "University of Nebraska–Lincoln": [
+      "US"
+    ],
+    "University of Nevada, Las Vegas": [
+      "US"
+    ],
+    "University of Nevada, Reno": [
+      "US"
+    ],
+    "University of New Mexico": [
+      "US"
+    ],
+    "University of Nizwa": [
+      "OM"
+    ],
+    "University of North Carolina at Chapel Hill": [
+      "US"
+    ],
+    "University of North Carolina at Charlotte": [
+      "US"
+    ],
+    "University of North Dakota": [
+      "US"
+    ],
+    "University of North Texas": [
+      "US"
+    ],
+    "University of Northampton": [
+      "GB"
+    ],
+    "University of Notre Dame": [
+      "US"
+    ],
+    "University of Nottingham": [
+      "GB"
+    ],
+    "University of Nottingham Malaysia Campus": [
+      "MY"
+    ],
+    "University of Okara": [
+      "PK"
+    ],
+    "University of Oklahoma": [
+      "US"
+    ],
+    "University of Oslo": [
+      "NO"
+    ],
+    "University of Otago": [
+      "NZ"
+    ],
+    "University of Ottawa": [
+      "CA"
+    ],
+    "University of Oulu": [
+      "FI"
+    ],
+    "University of Oxford": [
+      "GB"
+    ],
+    "University of Padua": [
+      "IT"
+    ],
+    "University of Palermo": [
+      "IT"
+    ],
+    "University of Parma": [
+      "IT"
+    ],
+    "University of Pavia": [
+      "IT"
+    ],
+    "University of Peloponnese": [
+      "GR"
+    ],
+    "University of Pennsylvania": [
+      "US"
+    ],
+    "University of Petroleum and Energy Studies": [
+      "IN"
+    ],
+    "University of Pisa": [
+      "IT"
+    ],
+    "University of Pitesti": [
+      "RO"
+    ],
+    "University of Pittsburgh": [
+      "US"
+    ],
+    "University of Port Harcourt": [
+      "NG"
+    ],
+    "University of Portsmouth": [
+      "GB"
+    ],
+    "University of Pretoria": [
+      "ZA"
+    ],
+    "University of Puerto Rico System": [
+      "PR"
+    ],
+    "University of Puerto Rico, Medical Sciences Campus": [
+      "PR"
+    ],
+    "University of Pécs": [
+      "HU"
+    ],
+    "University of Rajshahi": [
+      "BD"
+    ],
+    "University of Raparin": [
+      "IQ"
+    ],
+    "University of Reading": [
+      "GB"
+    ],
+    "University of Regensburg": [
+      "DE"
+    ],
+    "University of Reggio Calabria": [
+      "IT"
+    ],
+    "University of Rhode Island": [
+      "US"
+    ],
+    "University of Richmond": [
+      "US"
+    ],
+    "University of Rijeka": [
+      "HR"
+    ],
+    "University of Rochester": [
+      "US"
+    ],
+    "University of Rome Tor Vergata": [
+      "IT"
+    ],
+    "University of Rostock": [
+      "DE"
+    ],
+    "University of Rwanda": [
+      "RW"
+    ],
+    "University of Salento": [
+      "IT"
+    ],
+    "University of Salerno": [
+      "IT"
+    ],
+    "University of Salford": [
+      "GB"
+    ],
+    "University of Salzburg": [
+      "AT"
+    ],
+    "University of San Andrés": [
+      "AR"
+    ],
+    "University of Sassari": [
+      "IT"
+    ],
+    "University of Science and Technology of China": [
+      "CN"
+    ],
+    "University of Seoul": [
+      "KR"
+    ],
+    "University of Sfax": [
+      "TN"
+    ],
+    "University of Shahrood": [
+      "IR"
+    ],
+    "University of Sharjah": [
+      "AE"
+    ],
+    "University of Sheffield": [
+      "GB"
+    ],
+    "University of Sindh": [
+      "PK"
+    ],
+    "University of Skikda": [
+      "DZ"
+    ],
+    "University of Sousse": [
+      "TN"
+    ],
+    "University of South Australia": [
+      "AU"
+    ],
+    "University of South Carolina": [
+      "US"
+    ],
+    "University of South Florida": [
+      "US"
+    ],
+    "University of South-Eastern Norway": [
+      "NO"
+    ],
+    "University of Southampton": [
+      "GB"
+    ],
+    "University of Southern California": [
+      "US"
+    ],
+    "University of Southern Denmark": [
+      "DK"
+    ],
+    "University of Strathclyde": [
+      "GB"
+    ],
+    "University of Stuttgart": [
+      "DE"
+    ],
+    "University of Sunderland": [
+      "GB"
+    ],
+    "University of Surrey": [
+      "GB"
+    ],
+    "University of Sussex": [
+      "GB"
+    ],
+    "University of Szeged": [
+      "HU"
+    ],
+    "University of Tampere": [
+      "FI"
+    ],
+    "University of Tartu": [
+      "EE"
+    ],
+    "University of Technology - Iraq": [
+      "IQ"
+    ],
+    "University of Technology Malaysia": [
+      "MY"
+    ],
+    "University of Technology Sydney": [
+      "AU"
+    ],
+    "University of Tehran": [
+      "IR"
+    ],
+    "University of Tennessee Health Science Center": [
+      "US"
+    ],
+    "University of Tennessee at Chattanooga": [
+      "US"
+    ],
+    "University of Tennessee at Knoxville": [
+      "US"
+    ],
+    "University of Thessaly": [
+      "GR"
+    ],
+    "University of Toronto": [
+      "CA"
+    ],
+    "University of Toronto Scarborough": [
+      "CA"
+    ],
+    "University of Toyama": [
+      "JP"
+    ],
+    "University of Trento": [
+      "IT"
+    ],
+    "University of Trieste": [
+      "IT"
+    ],
+    "University of Tulsa": [
+      "US"
+    ],
+    "University of Turin": [
+      "IT"
+    ],
+    "University of Turku": [
+      "FI"
+    ],
+    "University of Twente": [
+      "NL"
+    ],
+    "University of Tübingen": [
+      "DE"
+    ],
+    "University of Udine": [
+      "IT"
+    ],
+    "University of Ulsan": [
+      "KR"
+    ],
+    "University of Ulster": [
+      "GB"
+    ],
+    "University of Utah": [
+      "US"
+    ],
+    "University of Vermont": [
+      "US"
+    ],
+    "University of Victoria": [
+      "CA"
+    ],
+    "University of Vienna": [
+      "AT"
+    ],
+    "University of Virginia": [
+      "US"
+    ],
+    "University of Waikato": [
+      "NZ"
+    ],
+    "University of Warith Al-Anbiyaa": [
+      "IQ"
+    ],
+    "University of Warsaw": [
+      "PL"
+    ],
+    "University of Warwick": [
+      "GB"
+    ],
+    "University of Washington": [
+      "US"
+    ],
+    "University of Waterloo": [
+      "CA"
+    ],
+    "University of Wisconsin–Madison": [
+      "US"
+    ],
+    "University of Wisconsin–Milwaukee": [
+      "US"
+    ],
+    "University of Wisconsin–Platteville": [
+      "US"
+    ],
+    "University of Wollongong": [
+      "AU"
+    ],
+    "University of Würzburg": [
+      "DE"
+    ],
+    "University of York": [
+      "GB"
+    ],
+    "University of Zagreb": [
+      "HR"
+    ],
+    "University of Zenica": [
+      "BA"
+    ],
+    "University of Zimbabwe": [
+      "ZW"
+    ],
+    "University of Zurich": [
+      "CH"
+    ],
+    "University of the Basque Country": [
+      "ES"
+    ],
+    "University of the Cumberlands": [
+      "US"
+    ],
+    "University of the District of Columbia": [
+      "US"
+    ],
+    "University of the Free State": [
+      "ZA"
+    ],
+    "University of the People": [
+      "US"
+    ],
+    "University of the Punjab": [
+      "PK"
+    ],
+    "University of the Ryukyus": [
+      "JP"
+    ],
+    "University of the Sunshine Coast": [
+      "AU"
+    ],
+    "University of the West of England": [
+      "GB"
+    ],
+    "Università Campus Bio-Medico": [
+      "IT"
+    ],
+    "Università degli studi di Cassino e del Lazio Meridionale": [
+      "IT"
+    ],
+    "Università di Camerino": [
+      "IT"
+    ],
+    "Universität Greifswald": [
+      "DE"
+    ],
+    "Universität Hamburg": [
+      "DE"
+    ],
+    "Universität Innsbruck": [
+      "AT"
+    ],
+    "Universität Trier": [
+      "DE"
+    ],
+    "Universität Ulm": [
+      "DE"
+    ],
+    "Universität der Bundeswehr München": [
+      "DE"
+    ],
+    "Université Bourgogne Franche-Comté": [
+      "FR"
+    ],
+    "Université Clermont Auvergne": [
+      "FR"
+    ],
+    "Université Côte d'Azur": [
+      "FR"
+    ],
+    "Université Djilali Bounaama Khemis Miliana": [
+      "DZ"
+    ],
+    "Université Djilali de Sidi Bel Abbès": [
+      "DZ"
+    ],
+    "Université Fédérale de Toulouse Midi-Pyrénées": [
+      "FR"
+    ],
+    "Université Grenoble Alpes": [
+      "FR"
+    ],
+    "Université Gustave Eiffel": [
+      "FR"
+    ],
+    "Université IBN Khaldoun Tiaret": [
+      "DZ"
+    ],
+    "Université Ibn Zohr": [
+      "MA"
+    ],
+    "Université Jean Monnet": [
+      "FR"
+    ],
+    "Université Laval": [
+      "CA"
+    ],
+    "Université Le Havre Normandie": [
+      "FR"
+    ],
+    "Université Moulay Ismail de Meknes": [
+      "MA"
+    ],
+    "Université Nantes Angers Le Mans": [
+      "FR"
+    ],
+    "Université Paris 8": [
+      "FR"
+    ],
+    "Université Paris Cité": [
+      "FR"
+    ],
+    "Université Paris Sciences et Lettres": [
+      "FR"
+    ],
+    "Université Paris-Est Créteil": [
+      "FR"
+    ],
+    "Université Paris-Saclay": [
+      "FR"
+    ],
+    "Université Paris-Sud": [
+      "FR"
+    ],
+    "Université Pierre-et-Marie-Curie": [
+      "FR"
+    ],
+    "Université Polytechnique Hauts-de-France": [
+      "FR"
+    ],
+    "Université Rennes 1": [
+      "FR"
+    ],
+    "Université Savoie Mont Blanc": [
+      "FR"
+    ],
+    "Université Toulouse III - Paul Sabatier": [
+      "FR"
+    ],
+    "Université d'Abomey-Calavi": [
+      "BJ"
+    ],
+    "Université d'Angers": [
+      "FR"
+    ],
+    "Université d'Artois": [
+      "FR"
+    ],
+    "Université d'Orléans": [
+      "FR"
+    ],
+    "Université d'Évry Val-d'Essonne": [
+      "FR"
+    ],
+    "Université de Bordeaux": [
+      "FR"
+    ],
+    "Université de Bourgogne": [
+      "FR"
+    ],
+    "Université de Bretagne Occidentale": [
+      "FR"
+    ],
+    "Université de Caen Normandie": [
+      "FR"
+    ],
+    "Université de Haute-Alsace": [
+      "FR"
+    ],
+    "Université de Lille": [
+      "FR"
+    ],
+    "Université de Lorraine": [
+      "FR"
+    ],
+    "Université de Lyon": [
+      "FR"
+    ],
+    "Université de Moncton": [
+      "CA"
+    ],
+    "Université de Montpellier": [
+      "FR"
+    ],
+    "Université de Montréal": [
+      "CA"
+    ],
+    "Université de Nantes": [
+      "FR"
+    ],
+    "Université de Picardie Jules Verne": [
+      "FR"
+    ],
+    "Université de Poitiers": [
+      "FR"
+    ],
+    "Université de Reims Champagne-Ardenne": [
+      "FR"
+    ],
+    "Université de Rennes": [
+      "FR"
+    ],
+    "Université de Rouen Normandie": [
+      "FR"
+    ],
+    "Université de Sherbrooke": [
+      "CA"
+    ],
+    "Université de Strasbourg": [
+      "FR"
+    ],
+    "Université de Technologie de Compiègne": [
+      "FR"
+    ],
+    "Université de Toulon": [
+      "FR"
+    ],
+    "Université de Toulouse": [
+      "FR"
+    ],
+    "Université de Tours": [
+      "FR"
+    ],
+    "Université de Versailles Saint-Quentin-en-Yvelines": [
+      "FR"
+    ],
+    "Université de Yaoundé I": [
+      "CM"
+    ],
+    "Université de technologie de belfort-montbéliard": [
+      "FR"
+    ],
+    "Université des Sciences et de la Technologie d'Oran Mohamed Boudiaf": [
+      "DZ"
+    ],
+    "Université des Sciences, des Techniques et des Technologies de Bamako": [
+      "ML"
+    ],
+    "Université du Québec à Chicoutimi": [
+      "CA"
+    ],
+    "Université du Québec à Trois-Rivières": [
+      "CA"
+    ],
+    "Université libre de Bruxelles": [
+      "BE"
+    ],
+    "Uppsala University": [
+      "SE"
+    ],
+    "Ural Federal University": [
+      "RU"
+    ],
+    "Urmia University": [
+      "IR"
+    ],
+    "Utrecht University": [
+      "NL"
+    ],
+    "Uzhhorod National University": [
+      "UA"
+    ],
+    "V. N. Karazin Kharkiv National University": [
+      "UA"
+    ],
+    "VIA University College": [
+      "DK"
+    ],
+    "VNU International School": [
+      "VN"
+    ],
+    "VSB - Technical University of Ostrava": [
+      "CZ"
+    ],
+    "Valdosta State University": [
+      "US"
+    ],
+    "Vale Technological Institute": [
+      "BR"
+    ],
+    "Valencia Catholic University Saint Vincent Martyr": [
+      "ES"
+    ],
+    "Valencian International University": [
+      "ES"
+    ],
+    "Vanderbilt University": [
+      "US"
+    ],
+    "Vardhaman College of Engineering": [
+      "IN"
+    ],
+    "Vasireddy Venkatadri International Technological University": [
+      "IN"
+    ],
+    "Vassar College": [
+      "US"
+    ],
+    "Vel Tech Rangarajan Dr. Sagunthala R&D Institute of Science and Technology": [
+      "IN"
+    ],
+    "Velayat University": [
+      "IR"
+    ],
+    "Vellore Institute of Technology University": [
+      "IN"
+    ],
+    "Vels University": [
+      "IN"
+    ],
+    "Victoria University": [
+      "AU"
+    ],
+    "Victoria University of Wellington": [
+      "NZ"
+    ],
+    "Vienna University of Economics and Business": [
+      "AT"
+    ],
+    "Vietnam Aviation Academy": [
+      "VN"
+    ],
+    "Vietnam National University Ho Chi Minh City": [
+      "VN"
+    ],
+    "Vietnam National University, Hanoi": [
+      "VN"
+    ],
+    "Vignan's Foundation for Science, Technology & Research": [
+      "IN"
+    ],
+    "Vinh Long University of Technology Education": [
+      "VN"
+    ],
+    "Vinnytsia National Technical University": [
+      "UA"
+    ],
+    "Virginia Commonwealth University": [
+      "US"
+    ],
+    "Virginia State University": [
+      "US"
+    ],
+    "Virginia Tech": [
+      "US"
+    ],
+    "Vishwakarma Institute of Technology": [
+      "IN"
+    ],
+    "Vishwakarma University": [
+      "IN"
+    ],
+    "Vistula University": [
+      "PL"
+    ],
+    "Visvesvaraya Technological University": [
+      "IN"
+    ],
+    "Vita-Salute San Raffaele University": [
+      "IT"
+    ],
+    "Vrije Universiteit Amsterdam": [
+      "NL"
+    ],
+    "Vrije Universiteit Brussel": [
+      "BE"
+    ],
+    "Wageningen University & Research": [
+      "NL"
+    ],
+    "Wake Forest University": [
+      "US"
+    ],
+    "Warsaw University of Technology": [
+      "PL"
+    ],
+    "Waseda University": [
+      "JP"
+    ],
+    "Washington State University": [
+      "US"
+    ],
+    "Washington University in St. Louis": [
+      "US"
+    ],
+    "Waziri Umaru Federal Polytechnic, Birnin Kebbi": [
+      "NG"
+    ],
+    "Weill Cornell Medicine": [
+      "US"
+    ],
+    "Weizmann Institute of Science": [
+      "IL"
+    ],
+    "Wenzhou Medical University": [
+      "CN"
+    ],
+    "Wenzhou Polytechnic": [
+      "CN"
+    ],
+    "West Virginia University": [
+      "US"
+    ],
+    "Western Caspian University": [
+      "AZ"
+    ],
+    "Western Sydney University": [
+      "AU"
+    ],
+    "Western University": [
+      "CA"
+    ],
+    "Westfälische Hochschule": [
+      "DE"
+    ],
+    "Westlake University": [
+      "CN"
+    ],
+    "Woosong University": [
+      "KR"
+    ],
+    "Wright State University": [
+      "US"
+    ],
+    "Wrocław University of Science and Technology": [
+      "PL"
+    ],
+    "Wuhan Institute of Technology": [
+      "CN"
+    ],
+    "Wuhan University": [
+      "CN"
+    ],
+    "Wuhan University of Science and Technology": [
+      "CN"
+    ],
+    "Wuhan University of Technology": [
+      "CN"
+    ],
+    "Xi'an Jiaotong University": [
+      "CN"
+    ],
+    "Xi'an University of Technology": [
+      "CN"
+    ],
+    "Xihua University": [
+      "CN"
+    ],
+    "Xinzhou Teachers University": [
+      "CN"
+    ],
+    "Yaba College of Technology": [
+      "NG"
+    ],
+    "Yale University": [
+      "US"
+    ],
+    "Yanbu Industrial College": [
+      "SA"
+    ],
+    "Yangzhou University": [
+      "CN"
+    ],
+    "Yanshan University": [
+      "CN"
+    ],
+    "Yasuda Women's University": [
+      "JP"
+    ],
+    "Yazd University": [
+      "IR"
+    ],
+    "Yerevan State Medical University": [
+      "AM"
+    ],
+    "Yeshwantrao Chavan College of Engineering": [
+      "IN"
+    ],
+    "Yeungnam University": [
+      "KR"
+    ],
+    "Yibin Vocational and Technical College": [
+      "CN"
+    ],
+    "Yokohama National University": [
+      "JP"
+    ],
+    "Yonsei University": [
+      "KR"
+    ],
+    "Yonsei University Mirae Campus": [
+      "KR"
+    ],
+    "York University": [
+      "CA"
+    ],
+    "Yozgat Bozok Üniversitesi": [
+      "TR"
+    ],
+    "Yuan Ze University": [
+      "TW"
+    ],
+    "Yuhan University": [
+      "KR"
+    ],
+    "Yunnan Normal University": [
+      "CN"
+    ],
+    "Yıldız Technical University": [
+      "TR"
+    ],
+    "ZHAW Zurich University of Applied Sciences": [
+      "CH"
+    ],
+    "Zagazig University": [
+      "EG"
+    ],
+    "Zamboanga State College of Marine Sciences and Technology": [
+      "PH"
+    ],
+    "Zhejiang Normal University": [
+      "CN"
+    ],
+    "Zhejiang University": [
+      "CN"
+    ],
+    "Zhejiang University-University of Edinburgh Institute": [
+      "CN"
+    ],
+    "Zhengzhou University": [
+      "CN"
+    ],
+    "Ziane Achour University of Djelfa": [
+      "DZ"
+    ],
+    "Åbo Akademi University": [
+      "FI"
+    ],
+    "École Centrale d'Électronique": [
+      "FR"
+    ],
+    "École Centrale de Lyon": [
+      "FR"
+    ],
+    "École Centrale de Nantes": [
+      "FR"
+    ],
+    "École Nationale Supérieure d'Électrotechnique, d'Électronique, d'Informatique, d'Hydraulique et des Télécommunications": [
+      "FR"
+    ],
+    "École Nationale d'Ingénieurs de Gabès": [
+      "TN"
+    ],
+    "École Navale": [
+      "FR"
+    ],
+    "École Normale Supérieure Paris-Saclay": [
+      "FR"
+    ],
+    "École Normale Supérieure de Constantine": [
+      "DZ"
+    ],
+    "École Normale Supérieure de Lyon": [
+      "FR"
+    ],
+    "École Normale Supérieure de Tétouan": [
+      "MA"
+    ],
+    "École Polytechnique": [
+      "FR"
+    ],
+    "École Polytechnique Fédérale de Lausanne": [
+      "CH"
+    ],
+    "École Polytechnique de Thiès": [
+      "SN"
+    ],
+    "École Pratique des Hautes Études": [
+      "FR"
+    ],
+    "École Supérieure d'Ingénieurs en Génie Électrique": [
+      "FR"
+    ],
+    "École Supérieure d'Électronique de l'Ouest": [
+      "FR"
+    ],
+    "École Supérieure des Techniques Aéronautiques et de Construction Automobile": [
+      "FR"
+    ],
+    "École de Technologie Supérieure": [
+      "CA"
+    ],
+    "İstanbul Esenyurt Üniversitesi": [
+      "TR"
+    ],
+    "İstanbul Gelişim Üniversitesi": [
+      "TR"
+    ],
+    "İstanbul Nişantaşı Üniversitesi": [
+      "TR"
+    ]
+  },
+  "university_metadata_updated_at": "2026-12-17T00:53:49.393817+00:00",
   "verification_attempts": {
     "https://doi.org/10.1002/2050-7038.12891": "2026-12-16T07:00:46.069683+00:00",
     "https://doi.org/10.1002/2050-7038.12980": "2026-12-16T07:00:46.069683+00:00",

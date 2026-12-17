@@ -5,7 +5,9 @@ import pycountry
 COUNTRIES = {c.alpha_2: c.name for c in pycountry.countries}
 SEARCH_COUNTRIES = dict(sorted({'US': 'United States', 'CN': 'China', 'JP': 'Japan',
                                'KR': 'South Korea', 'DE': 'Germany', 'FR': 'France',
-                               'IT': 'Italy', 'ES': 'Spain', 'GB': 'United Kingdom'}.items(),
+                               'IT': 'Italy', 'ES': 'Spain', 'GB': 'United Kingdom',
+                               'SG': 'Singapore', 'TH': 'Thailand', 'AU': 'Australia',
+                               'NZ': 'New Zealand'}.items(),
                               key=lambda item: item[1]))
 from .taxonomy import FIELDS, normalize_topic
 
