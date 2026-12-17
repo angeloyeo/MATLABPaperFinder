@@ -14,7 +14,7 @@ PFinder is a searchable archive of academic papers that explicitly mention MATLA
 - View corresponding-author contact information when publicly verified.
 - Export matching papers as CSV.
 
-The archive is updated through recurring literature searches targeting papers published from January 1, 2021 onward. RSS updates are planned for a future release.
+The archive is updated through recurring literature searches targeting papers published from January 1, 2021 onward. Filtered RSS support is implemented through a Cloudflare Worker. See [RSS setup](rss/README.md); the subscription button becomes available after the service URL is configured.
 
 ## Sources and limitations
 

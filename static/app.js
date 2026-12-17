@@ -11,46 +11,7 @@ async function archive() {
   });
   return archivePromise;
 }
-function recentPublicationWindow(today=new Date()) {
-  const end=today.toISOString().slice(0,10);
-  const month=new Date(Date.UTC(today.getUTCFullYear(),today.getUTCMonth()-3,1));
-  const lastDay=new Date(Date.UTC(month.getUTCFullYear(),month.getUTCMonth()+1,0)).getUTCDate();
-  month.setUTCDate(Math.min(today.getUTCDate(),lastDay));
-  return {from:month.toISOString().slice(0,10),to:end};
-}
-function matching(rows, f, today=new Date()) {
-  const selected=new Set(f.countries || []);
-  const tokens=(f.query || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
-  let from=f.from || '', to=f.to || '';
-  if(f.view==='recent') {
-    const recent=recentPublicationWindow(today);
-    from=[from,recent.from].sort().pop();
-    to=to && to<recent.to?to:recent.to;
-  }
-  if(f.rolling_days) {
-    const cutoff=new Date(today); cutoff.setUTCDate(cutoff.getUTCDate()-Number(f.rolling_days));
-    from=[from,cutoff.toISOString().slice(0,10)].sort().pop();
-  }
-  const result=rows.filter(row=>{
-    if(selected.size && !row.countries.some(code=>selected.has(code))) return false;
-    if(f.topic && !row.fields.includes(f.topic)) return false;
-    if(f.product && !(row.products || []).includes(f.product)) return false;
-    if(f.account && !row.universities.includes(f.account)) return false;
-    if((from && row.publication_date<from) || (to && row.publication_date>to)) return false;
-    const roleCountries=selected.size?selected:new Set(row.countries);
-    if(f.first && !row.first_author_countries.some(code=>roleCountries.has(code))) return false;
-    if(f.corresponding && !row.corresponding_author_countries.some(code=>roleCountries.has(code))) return false;
-    const text=[row.title,row.journal,row.doi,row.quotes,row.affiliations,...row.authors,...row.universities,...row.fields].join(' ').toLowerCase();
-    return tokens.every(token=>text.includes(token));
-  });
-  const compare=(a,b)=>a<b?-1:a>b?1:0;
-  return result.sort((a,b)=>{
-    if(f.sort==='title') return compare(a.title.toLowerCase(),b.title.toLowerCase());
-    const key=f.sort==='seen_desc'?'discovered_at':'publication_date';
-    const order=compare(a[key] || '',b[key] || '') || compare(a.doi,b.doi);
-    return f.sort==='date_asc'?order:-order;
-  });
-}
+const {matching, recentPublicationWindow} = globalThis.PFinderFilters;
 async function api(path, body) {
   const data=await archive();
   if(path==='api/metadata') return data.metadata;
@@ -154,6 +115,7 @@ async function search() {
     const result=await api('api/papers',{filters:f,page});
     if(version!==searchVersion) return;
     total=result.total; pageSize=result.page_size;
+    updateRss(f);
     $('hero-query').value=f.query;
     $('papers').innerHTML=result.papers.map((row,i)=>card(row,(page-1)*pageSize+i+1)).join('');
     $('empty').hidden=total>0;
@@ -165,11 +127,24 @@ async function search() {
     try {sessionStorage.setItem('pfinder-filters',JSON.stringify(f));} catch {}
   } catch(error) {
     if(version!==searchVersion) return;
+    $('rss-updates').disabled=true;
     $('search-error').textContent=error.message;
     $('search-error').hidden=false;
     $('result-count').textContent='Search could not be completed';
     $('papers').innerHTML=''; $('empty').hidden=true;
   }
+}
+function updateRss(f) {
+  if(f.from && f.to && f.from>f.to) throw new Error('Publication date from must be on or before publication date to.');
+  $('rss-updates').disabled=!meta.rss_url;
+  if(!meta.rss_url) return;
+  const {sort, ...subscription}=f;
+  const url=new URL('/feed',meta.rss_url);
+  url.searchParams.set('filters',JSON.stringify(subscription));
+  $('rss-url').value=url.href;
+  $('rss-summary').textContent=summary(f);
+  $('rss-open').href=url.href;
+  $('rss-date-note').hidden=!f.to;
 }
 function changed() { page=1; clearTimeout(debounce); debounce=setTimeout(search,200); }
 function setView(value) {
@@ -223,6 +198,14 @@ async function init() {
       setTimeout(()=>URL.revokeObjectURL(url),1000);
     } catch(error) {toast(error.message);} finally {$('export').disabled=false;}
 
+  });
+  $('rss-updates').addEventListener('click',()=>{
+    try {updateRss(filters()); $('rss-dialog').showModal();} catch(error) {toast(error.message);}
+  });
+  $('rss-close').addEventListener('click',()=>$('rss-dialog').close());
+  $('rss-copy').addEventListener('click',async()=>{
+    try {await navigator.clipboard.writeText($('rss-url').value); toast('RSS subscription URL copied.');}
+    catch { $('rss-url').focus(); $('rss-url').select(); toast('Select and copy the subscription URL.'); }
   });
   $('hero-search').addEventListener('submit', event=>{
     event.preventDefault();

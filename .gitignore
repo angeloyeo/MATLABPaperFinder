@@ -8,3 +8,5 @@ test-artifacts/
 legacy-output/
 instance/
 .cache/
+rss/node_modules/
+rss/.wrangler/

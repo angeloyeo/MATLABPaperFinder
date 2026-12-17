@@ -232,3 +232,8 @@ dialog::backdrop { background:#0006; }
   header { height:auto; min-height:92px; flex-wrap:wrap; padding:20px 0; gap:14px; }
   .header-help { width:100%; text-align:left; }
 }
+
+#rss-dialog { max-width:640px; width:calc(100% - 48px); border:1px solid #ddd; border-radius:16px; padding:24px; }
+#rss-dialog::backdrop { background:rgba(0,0,0,.4); }
+#rss-dialog input { width:100%; box-sizing:border-box; margin:12px 0; padding:12px; }
+#rss-dialog .view-actions { flex-wrap:wrap; gap:8px; }

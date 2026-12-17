@@ -66,7 +66,22 @@ class SnapshotTests(unittest.TestCase):
         self.assertEqual(len(dataset['papers']), len(self.rows))
         self.assertEqual(len(dataset['metadata']['fields']), 16)
         self.assertFalse(dataset['metadata']['alerts_available'])
+        self.assertIn('static/filters.js?v=', html)
+        self.assertIn('id="rss-dialog"', html)
         self.assertEqual(dataset['metadata']['dataset_sha256'], self.state['dataset_sha256'])
+
+    def test_configured_rss_service_is_exposed_to_page(self):
+        from unittest.mock import patch
+        original = Path.read_text
+        def configured(path, *args, **kwargs):
+            if path.name == 'site-config.json':
+                return '{"rss_url":"https://pfinder-rss.example.workers.dev"}'
+            return original(path, *args, **kwargs)
+        with patch.object(Path, 'read_text', configured):
+            site = build(self.directory / 'rss-site')
+        dataset = json.loads((site / 'data/papers.json').read_text(encoding='utf-8'))
+        self.assertTrue(dataset['metadata']['alerts_available'])
+        self.assertEqual(dataset['metadata']['rss_url'], 'https://pfinder-rss.example.workers.dev')
 
     def test_stale_refresh_never_pushes(self):
         import os

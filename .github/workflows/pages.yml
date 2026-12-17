@@ -47,6 +47,11 @@ jobs:
         with:
           ref: main
           fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test RSS and shared filters
+        run: node --test rss/test/*.test.mjs
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'

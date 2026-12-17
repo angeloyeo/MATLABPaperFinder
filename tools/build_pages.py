@@ -16,6 +16,12 @@ from blacklight.filters import SEARCH_COUNTRIES, FIELDS
 def build(output=None):
     output = Path(output or ROOT / '_site')
     rows, state = read(ROOT / 'data')
+    rss_url = json.loads((ROOT / 'rss/site-config.json').read_text(encoding='utf-8')).get('rss_url', '')
+    if rss_url:
+        from urllib.parse import urlsplit
+        parsed = urlsplit(rss_url)
+        if parsed.scheme != 'https' or not parsed.hostname or parsed.username or parsed.password or parsed.query or parsed.fragment:
+            raise ValueError('RSS service URL must be a public HTTPS base URL.')
     output.mkdir(parents=True, exist_ok=True)
     (output / 'data').mkdir(exist_ok=True)
     shutil.copytree(ROOT / 'static', output / 'static', dirs_exist_ok=True)
@@ -33,7 +39,7 @@ def build(output=None):
                    'university_countries': state.get('university_countries', {}),
                    'archive_publication_start': min((row['publication_date'] for row in rows), default=''),
                    'archive_publication_end': max((row['publication_date'] for row in rows), default=''),
-                   'total': len(rows), 'alerts_available': False, 'collection': state.get('collection', {}),
+                   'total': len(rows), 'alerts_available': bool(rss_url), 'rss_url': rss_url, 'collection': state.get('collection', {}),
                    'source_revision': revision, 'dataset_sha256': state['dataset_sha256']}}
     (output / 'data/papers.json').write_text(json.dumps(dataset, ensure_ascii=False), encoding='utf-8')
     shutil.copy2(ROOT / 'data/collection.json', output / 'data/collection.json')
