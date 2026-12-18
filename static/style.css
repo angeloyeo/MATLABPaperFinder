@@ -238,3 +238,5 @@ dialog::backdrop { background:#0006; }
 #rss-dialog input { width:100%; box-sizing:border-box; margin:12px 0; padding:12px; }
 #rss-dialog .view-actions { flex-wrap:wrap; gap:8px; }
 
+#export, #rss-updates { display:inline-flex; align-items:center; justify-content:center; gap:7px; }
+.action-icon { width:18px; height:18px; flex:none; }
