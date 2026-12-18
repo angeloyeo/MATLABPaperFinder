@@ -23,7 +23,7 @@ async function api(path, body) {
   throw new Error('This feature is not available.');
 }
 function exportCsv(rows) {
-  const columns=['doi','title','publication_date','journal','countries','universities','authors','fields','products','corresponding_contacts','quotes','evidence_urls','checked_date'];
+  const columns=['doi','title','publication_date','journal','countries','universities','authors','fields','products','corresponding_author_names','corresponding_author_emails','quotes','evidence_urls','checked_date'];
   const cell=value=>{
     let text=Array.isArray(value)?value.join('; '):String(value || '');
     if(/^[\s]*[=+@-]/.test(text)) text="'"+text;
@@ -31,7 +31,13 @@ function exportCsv(rows) {
   };
   const lines=[columns.map(cell).join(',')];
   for(const row of rows) {
-    const values={...row,corresponding_contacts:row.corresponding_authors.map(contact=>`${contact.name} <${contact.email}>`).join('; ')};
+    const contacts=row.corresponding_authors || [];
+    const names=[...new Set([...(row.corresponding_names || []),...contacts.map(contact=>contact.name)].filter(Boolean))];
+    const pairs=names.flatMap(name=>{
+      const emails=[...new Set(contacts.filter(contact=>contact.name===name).map(contact=>contact.email || ''))];
+      return (emails.length?emails:['']).map(email=>({name,email}));
+    });
+    const values={...row,corresponding_author_names:pairs.map(pair=>pair.name),corresponding_author_emails:pairs.map(pair=>pair.email)};
     lines.push(columns.map(key=>cell(values[key])).join(','));
   }
   return '\ufeff'+lines.join('\r\n')+'\r\n';

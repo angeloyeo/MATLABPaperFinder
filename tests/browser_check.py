@@ -61,6 +61,16 @@ with sync_playwright() as p:
         exported=list(csv.DictReader(stream))
     assert len(exported)==expected_product
     assert all('Simulink' in row['products'].split('; ') for row in exported)
+    assert 'authors' in exported[0]
+    assert 'corresponding_author_names' in exported[0]
+    assert 'corresponding_author_emails' in exported[0]
+    assert 'corresponding_contacts' not in exported[0]
+    example=page.evaluate("""() => exportCsv([{authors:['All Author','Second Author'],corresponding_names:['First Contact','No Email'],corresponding_authors:[{name:'First Contact',email:'first@example.org'}]}])""")
+    import io
+    example_row=next(csv.DictReader(io.StringIO(example.lstrip('\ufeff'))))
+    assert example_row['authors']=='All Author; Second Author'
+    assert example_row['corresponding_author_names']=='First Contact; No Email'
+    assert example_row['corresponding_author_emails']=='first@example.org; '
     page.locator('#reset').click()
     page.wait_for_function("() => JSON.parse(sessionStorage.getItem('pfinder-filters') || '{}').product===''")
     assert page.locator('#product').input_value()==''
