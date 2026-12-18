@@ -189,6 +189,17 @@ async function init() {
   $('country-options').innerHTML=meta.countries.map(c=>`<label class="country-option"><input type="checkbox" value="${c.code}" ${countries.has(c.code)?'checked':''}><span>${esc(c.name)}</span></label>`).join('');
   $('country-options').querySelectorAll('input').forEach(input=>input.addEventListener('change',()=>{input.checked?countries.add(input.value):countries.delete(input.value); updateCountries(); changed();}));
   updateCountries();
+  const countryPicker=$('country-picker');
+  document.addEventListener('pointerdown',event=>{
+    if(countryPicker.open && !countryPicker.contains(event.target)) countryPicker.open=false;
+  });
+  document.addEventListener('keydown',event=>{
+    if(event.key==='Escape' && countryPicker.open) {
+      const focusInside=countryPicker.contains(document.activeElement);
+      countryPicker.open=false;
+      if(focusInside) $('country-summary').focus();
+    }
+  });
   $('country-search').addEventListener('input',()=>{const text=$('country-search').value.toLowerCase(); $('country-options').querySelectorAll('label').forEach(label=>label.hidden=!label.textContent.toLowerCase().includes(text) && !label.querySelector('input').value.toLowerCase().includes(text));});
   $('clear-countries').addEventListener('click',()=>{countries.clear(); $('country-options').querySelectorAll('input').forEach(input=>input.checked=false); updateCountries(); changed();});
   document.querySelectorAll('.tab').forEach(button=>{button.addEventListener('click',()=>{setView(button.dataset.view); changed();}); button.addEventListener('keydown',event=>{if(['ArrowLeft','ArrowRight'].includes(event.key)){event.preventDefault(); setView(view==='all'?'recent':'all'); document.querySelector(`.tab[data-view=${view}]`).focus(); changed();}});});
