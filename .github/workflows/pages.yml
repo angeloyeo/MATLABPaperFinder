@@ -3,9 +3,6 @@ name: Refresh papers and publish Pages
 on:
   push:
     branches: [main]
-  schedule:
-    # Every day at 04:00 Asia/Seoul (19:00 UTC on the preceding day).
-    - cron: '0 19 * * *'
   workflow_dispatch:
     inputs:
       refresh_data:
@@ -36,7 +33,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     env:
       PAGES_URL: https://angeloyeo.github.io/MATLABPaperFinder
-      REFRESH_DATA: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh_data) }}
+      REFRESH_DATA: ${{ github.event_name == 'workflow_dispatch' && inputs.refresh_data }}
       COLLECT_PROGRESS_FILE: .cache/collection-progress.json
       COLLECT_PUBLICATION_START: '2021-01-01'
       COLLECT_BACKFILL_MONTHS: ${{ inputs.full_backfill && '120' || '3' }}

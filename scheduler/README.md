@@ -1,6 +1,6 @@
-# Daily refresh fallback
+# Daily refresh scheduler
 
-This separate Cloudflare Worker checks the existing `pages.yml` workflow and
+This Cloudflare Worker checks the existing `pages.yml` workflow and
 dispatches a normal refresh when no queued, running, or successful refresh exists
 since 04:00 KST. Push-only deployments do not count as paper refreshes.
 Two completed unsuccessful refreshes stop further automatic attempts for the day.
@@ -8,10 +8,7 @@ It does not change the RSS service or the paper collector.
 
 Initial deployment has no Cron Triggers. After the GitHub secret is configured,
 set `triggers.crons` to `["0 19 * * *", "15 19 * * *", "30 19 * * *"]`
-and deploy. These are 04:00, 04:15, 04:30 KST. Keep the existing GitHub 04:00
-schedule. A delayed native trigger can race with a Cloudflare dispatch; the
-existing workflow concurrency group serializes jobs but does not guarantee
-exactly one collection. Neither scheduler guarantees exact start times.
+and deploy. These are 04:00, 04:15, 04:30 KST. Cloudflare sends scheduled refresh requests through the GitHub API. GitHub Actions runs the workflow via `workflow_dispatch`.
 
 Create a fine-grained GitHub personal access token for **only**
 `angeloyeo/MATLABPaperFinder`, with repository **Actions: Read and write**.
