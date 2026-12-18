@@ -89,7 +89,7 @@ with sync_playwright() as p:
     page.locator('[data-view=all]').click()
     page.wait_for_function("() => JSON.parse(sessionStorage.getItem('pfinder-filters') || '{}').view==='all'")
 
-    assert {c['code'] for c in dataset['metadata']['countries']}=={'US','CN','JP','KR','DE','FR','IT','ES','GB','SG','TH','AU','NZ'}
+    assert {c['code'] for c in dataset['metadata']['countries']}=={'US','CN','JP','KR','DE','FR','IT','ES','GB','SG','TH','AU','NZ','IN'}
     page.locator('#country-summary').click()
     page.locator('#country-options input[value=US]').check()
     page.locator('#country-summary').click()
